@@ -156,7 +156,7 @@ function GroupPage() {
   }
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-4 sm:gap-6">
       <Link
         to="/grupos"
         className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
@@ -164,30 +164,30 @@ function GroupPage() {
         <ArrowLeft className="size-4" /> Mis grupos
       </Link>
 
-      <div className="sticker flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-        <span className="flex size-16 items-center justify-center rounded-2xl border-2 border-ink bg-accent text-4xl">
+      <div className="sticker flex items-center gap-3 p-3 sm:gap-4 sm:p-5">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-accent text-3xl sm:size-16 sm:text-4xl">
           {interest?.emoji}
         </span>
-        <div className="flex-1">
-          <h1 className="text-3xl font-extrabold">{group.name}</h1>
-          <p className="text-muted-foreground">{group.description}</p>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-xl font-extrabold sm:text-3xl">{group.name}</h1>
+          <p className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2 sm:text-base">{group.description}</p>
         </div>
         {isMember ? (
-          <Button variant="outline" size="sm" onClick={leave}>
-            <LogOut /> Salir
+          <Button variant="outline" size="sm" onClick={leave} aria-label="Salir del grupo">
+            <LogOut /> <span className="hidden sm:inline">Salir</span>
           </Button>
         ) : (
           <Button onClick={join}>
-            <Plus /> Unirme al grupo
+            <Plus /> Unirme
           </Button>
         )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
-        <section className="sticker flex h-[60vh] min-h-[420px] flex-col overflow-hidden">
+        <section className="sticker flex h-[calc(100dvh-13.5rem)] min-h-[380px] flex-col overflow-hidden sm:h-[60vh] sm:min-h-[420px]">
           {isMember ? (
             <>
-              <div className="flex-1 space-y-3 overflow-y-auto p-5">
+              <div className="flex-1 space-y-3 overflow-y-auto p-3 sm:p-5">
                 {messages.length === 0 && (
                   <p className="py-10 text-center text-muted-foreground">
                     Nadie ha escrito todavía. ¡Rompe el hielo!
