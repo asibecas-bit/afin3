@@ -31,7 +31,11 @@ export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
   beforeLoad: async ({ search }) => {
     const { data } = await supabase.auth.getUser();
-    if (data.user) throw redirect({ to: safeRedirect(search.redirect) });
+    if (data.user) {
+      const stored = sessionStorage.getItem("afin-after-login") ?? undefined;
+      sessionStorage.removeItem("afin-after-login");
+      throw redirect({ href: safeRedirect(search.redirect ?? stored) });
+    }
   },
   head: () => ({
     meta: [
@@ -72,11 +76,11 @@ function AuthPage() {
         });
         if (error) throw error;
         if (!data.session) setCheckEmail(true);
-        else navigate({ to: target });
+        else navigate({ href: target });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: target });
+        navigate({ href: target });
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Algo ha fallado";
@@ -98,7 +102,7 @@ function AuthPage() {
       return;
     }
     if (result.redirected) return;
-    navigate({ to: target });
+    navigate({ href: target });
   }
 
   return (
