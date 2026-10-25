@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Heart, RotateCcw, Users, X } from "lucide-react";
@@ -43,6 +43,7 @@ export const Route = createFileRoute("/_authenticated/descubrir")({
 function Discover() {
   const { user } = Route.useRouteContext();
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const { data: interests } = useSuspenseQuery(interestsQuery);
   const { data: reactions } = useSuspenseQuery(myReactionsQuery(user.id));
   const { data: likeCounts } = useSuspenseQuery(likeCountsQuery);
@@ -81,7 +82,7 @@ function Discover() {
                 description: hadGroup
                   ? "Ya puedes saludar en el chat."
                   : "Habéis coincidido suficientes personas. Entra a presentarte.",
-                action: { label: "Ir al grupo", onClick: () => (window.location.href = `/grupos/${g.id}`) },
+                action: { label: "Ir al grupo", onClick: () => navigate({ to: "/grupos/$groupId", params: { groupId: g.id } }) },
               },
             );
           }
@@ -99,7 +100,7 @@ function Discover() {
         setBusy(false);
       }
     },
-    [busy, groupByInterest, qc, user.id],
+    [busy, groupByInterest, qc, user.id, navigate],
   );
 
   async function resetPasses() {
