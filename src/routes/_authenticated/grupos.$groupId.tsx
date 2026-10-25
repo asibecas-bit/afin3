@@ -173,7 +173,7 @@ function GroupPage() {
           <p className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2 sm:text-base">{group.description}</p>
         </div>
         {isMember ? (
-          <Button variant="outline" size="sm" onClick={leave}>
+          <Button variant="outline" size="sm" onClick={leave} aria-label="Salir del grupo">
             <LogOut /> <span className="hidden sm:inline">Salir</span>
           </Button>
         ) : (
