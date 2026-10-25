@@ -30,7 +30,7 @@ const steps = [
     icon: Heart,
     tone: "bg-primary text-primary-foreground",
     title: "Desliza temas",
-    text: "Senderismo, cerámica, ajedrez… di sí o no a cada uno.",
+    text: "F1, GT3, Turismos… di sí o no a cada simulación.",
   },
   {
     icon: Sparkles,
@@ -92,9 +92,9 @@ function Landing() {
             />
           </div>
           <div className="sticker absolute -bottom-6 -left-4 hidden animate-float items-center gap-2 px-4 py-3 sm:flex">
-            <span className="text-2xl">🥾</span>
+            <span className="text-2xl">🏎️</span>
             <div className="text-sm">
-              <p className="font-bold">Senderismo</p>
+              <p className="font-bold">Simulación de F1</p>
               <p className="text-muted-foreground">¡Nace el grupo!</p>
             </div>
           </div>
