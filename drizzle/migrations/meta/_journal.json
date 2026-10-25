@@ -8,6 +8,13 @@
       "when": 1792922551535,
       "tag": "0000_afin_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792924388263,
+      "tag": "0001_sim_racing_interests",
+      "breakpoints": true
     }
   ]
 }
