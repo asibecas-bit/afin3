@@ -15,6 +15,13 @@
       "when": 1792924388263,
       "tag": "0001_sim_racing_interests",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792925368371,
+      "tag": "0002_restrict_profile_visibility",
+      "breakpoints": true
     }
   ]
 }
