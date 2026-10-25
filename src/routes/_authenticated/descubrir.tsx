@@ -240,7 +240,7 @@ function SwipeCard({
 }: {
   interest: Interest;
   likes: number;
-  group?: { id: string };
+  group?: { id: string } | undefined;
   members: number;
   onDecide: (r: "like" | "pass") => void;
   disabled: boolean;

@@ -32,11 +32,12 @@ const AVATAR_TONES = ["bg-primary", "bg-accent", "bg-sage", "bg-secondary"] as c
 export function avatarTone(seed: string): (typeof AVATAR_TONES)[number] {
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-  return AVATAR_TONES[h % AVATAR_TONES.length];
+  return AVATAR_TONES[h % AVATAR_TONES.length] ?? "bg-accent";
 }
 
 export function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  return (parts[0][0] + (parts[1]?.[0] ?? "")).toUpperCase();
+  const first = parts[0]?.[0];
+  if (!first) return "?";
+  return (first + (parts[1]?.[0] ?? "")).toUpperCase();
 }
