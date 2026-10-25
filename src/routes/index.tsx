@@ -1,24 +1,126 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Heart, MessagesSquare, Sparkles } from "lucide-react";
+import heroImg from "@/assets/hero-tribus.jpg";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "afín — encuentra a tu gente por lo que te gusta" },
+      {
+        name: "description",
+        content:
+          "Desliza temas que te interesan. Cuando 3 personas coinciden, afín crea el grupo y os abre un chat.",
+      },
+      { property: "og:title", content: "afín — encuentra a tu gente" },
+      {
+        property: "og:description",
+        content: "Grupos que nacen solos a partir de lo que te gusta.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Landing,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const steps = [
+  {
+    icon: Heart,
+    tone: "bg-primary text-primary-foreground",
+    title: "Desliza temas",
+    text: "Senderismo, cerámica, ajedrez… di sí o no a cada uno.",
+  },
+  {
+    icon: Sparkles,
+    tone: "bg-accent text-accent-foreground",
+    title: "Coincidís",
+    text: "Cuando 3 personas comparten un interés, el grupo nace solo.",
+  },
+  {
+    icon: MessagesSquare,
+    tone: "bg-sage text-sage-foreground",
+    title: "Habláis",
+    text: "Entras directo al chat del grupo para conoceros y quedar.",
+  },
+];
+
+function Landing() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen">
+      <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Logo />
+        <Button asChild variant="outline" size="sm">
+          <Link to="/auth">Entrar</Link>
+        </Button>
+      </header>
+
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-6 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:pt-12">
+        <div className="animate-pop-in">
+          <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-print-sm">
+            <Sparkles className="size-3.5" /> Grupos que nacen solos
+          </span>
+          <h1 className="mt-6 text-5xl font-extrabold leading-[0.95] sm:text-7xl">
+            Lo que te gusta te lleva a{" "}
+            <span className="relative inline-block">
+              <span className="relative z-10">tu gente</span>
+              <span className="absolute inset-x-0 bottom-1 -z-0 h-4 rounded-full bg-primary/40 sm:h-6" />
+            </span>
+            .
+          </h1>
+          <p className="mt-6 max-w-md text-lg text-muted-foreground">
+            Dinos qué te interesa y afín te une automáticamente con personas que sienten lo mismo.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link to="/descubrir">
+                Empezar a descubrir <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+
+        <div className="relative">
+          <div className="sticker-lg overflow-hidden">
+            <img
+              src={heroImg}
+              alt="Grupos de personas compartiendo aficiones: senderismo, música, lectura, plantas y ajedrez"
+              width={1536}
+              height={1024}
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="sticker absolute -bottom-6 -left-4 hidden animate-float items-center gap-2 px-4 py-3 sm:flex">
+            <span className="text-2xl">🥾</span>
+            <div className="text-sm">
+              <p className="font-bold">Senderismo</p>
+              <p className="text-muted-foreground">¡Nace el grupo!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+        <div className="grid gap-5 sm:grid-cols-3">
+          {steps.map((s, i) => (
+            <div key={s.title} className="sticker p-6">
+              <div className="flex items-center gap-3">
+                <span
+                  className={`inline-flex size-11 items-center justify-center rounded-full border-2 border-ink ${s.tone}`}
+                >
+                  <s.icon className="size-5" />
+                </span>
+                <span className="font-display text-sm font-bold text-muted-foreground">
+                  0{i + 1}
+                </span>
+              </div>
+              <h3 className="mt-4 text-2xl font-bold">{s.title}</h3>
+              <p className="mt-2 text-muted-foreground">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
