@@ -1,0 +1,273 @@
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, LogOut, Plus, Send } from "lucide-react";
+import { toast } from "sonner";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { PersonAvatar } from "@/components/Avatar";
+import {
+  groupMembersQuery,
+  messagesQuery,
+  myMembershipsQuery,
+  reactToInterest,
+  type Message,
+} from "@/lib/queries";
+
+const groupQuery = (groupId: string) =>
+  queryOptions({
+    queryKey: ["group", groupId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("groups")
+        .select("*, interests(name, emoji, category)")
+        .eq("id", groupId)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const Route = createFileRoute("/_authenticated/grupos/$groupId")({
+  loader: async ({ context, params }) => {
+    const group = await context.queryClient.ensureQueryData(groupQuery(params.groupId));
+    if (!group) throw notFound();
+    await Promise.all([
+      context.queryClient.ensureQueryData(myMembershipsQuery(context.user.id)),
+      context.queryClient.ensureQueryData(groupMembersQuery(params.groupId)),
+      context.queryClient.ensureQueryData(messagesQuery(params.groupId)),
+    ]);
+    return { name: group.name };
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.name ?? "Grupo"} — afín` },
+      { name: "description", content: `Chat del grupo ${loaderData?.name ?? ""} en afín.` },
+      { property: "og:title", content: `${loaderData?.name ?? "Grupo"} — afín` },
+      { property: "og:description", content: "Un grupo nacido de intereses compartidos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  notFoundComponent: () => (
+    <div className="sticker mx-auto max-w-md p-8 text-center">
+      <h1 className="text-2xl font-bold">Este grupo no existe</h1>
+      <Button asChild className="mt-4">
+        <Link to="/grupos">Volver a mis grupos</Link>
+      </Button>
+    </div>
+  ),
+  component: GroupPage,
+});
+
+function GroupPage() {
+  const { groupId } = Route.useParams();
+  const { user } = Route.useRouteContext();
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  const { data: group } = useSuspenseQuery(groupQuery(groupId));
+  const { data: memberships } = useSuspenseQuery(myMembershipsQuery(user.id));
+  const { data: members } = useSuspenseQuery(groupMembersQuery(groupId));
+  const { data: messages } = useSuspenseQuery(messagesQuery(groupId));
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const isMember = memberships.has(groupId);
+
+  const nameById = new Map(members.map((m) => [m.id, m.display_name]));
+
+  useEffect(() => {
+    if (!isMember) return;
+    const channel = supabase
+      .channel(`messages-${groupId}-${Math.random().toString(36).slice(2)}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "messages", filter: `group_id=eq.${groupId}` },
+        (payload) => {
+          const msg = payload.new as Message;
+          qc.setQueryData<Message[]>(["messages", groupId], (old = []) =>
+            old.some((m) => m.id === msg.id) ? old : [...old, msg],
+          );
+          if (msg.user_id && !nameById.has(msg.user_id)) {
+            qc.invalidateQueries({ queryKey: ["group-members", groupId] });
+          }
+        },
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [groupId, isMember, qc]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages.length]);
+
+  if (!group) return null;
+  const interest = group.interests;
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault();
+    const content = text.trim();
+    if (!content) return;
+    setSending(true);
+    const { data, error } = await supabase
+      .from("messages")
+      .insert({ group_id: groupId, user_id: user.id, content })
+      .select()
+      .single();
+    setSending(false);
+    if (error) {
+      toast.error("No se pudo enviar el mensaje");
+      return;
+    }
+    setText("");
+    qc.setQueryData<Message[]>(["messages", groupId], (old = []) =>
+      old.some((m) => m.id === data.id) ? old : [...old, data],
+    );
+  }
+
+  async function refreshAll() {
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["my-memberships", user.id] }),
+      qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
+      qc.invalidateQueries({ queryKey: ["group-members", groupId] }),
+      qc.invalidateQueries({ queryKey: ["messages", groupId] }),
+      qc.invalidateQueries({ queryKey: ["member-counts"] }),
+      qc.invalidateQueries({ queryKey: ["like-counts"] }),
+    ]);
+  }
+
+  async function join() {
+    await reactToInterest(user.id, group!.interest_id, "like");
+    await refreshAll();
+    toast.success(`Te has unido a ${group!.name}`);
+  }
+
+  async function leave() {
+    await reactToInterest(user.id, group!.interest_id, "pass");
+    await refreshAll();
+    toast("Has salido del grupo");
+    navigate({ to: "/grupos" });
+  }
+
+  return (
+    <div className="grid gap-6">
+      <Link
+        to="/grupos"
+        className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" /> Mis grupos
+      </Link>
+
+      <div className="sticker flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+        <span className="flex size-16 items-center justify-center rounded-2xl border-2 border-ink bg-accent text-4xl">
+          {interest?.emoji}
+        </span>
+        <div className="flex-1">
+          <h1 className="text-3xl font-extrabold">{group.name}</h1>
+          <p className="text-muted-foreground">{group.description}</p>
+        </div>
+        {isMember ? (
+          <Button variant="outline" size="sm" onClick={leave}>
+            <LogOut /> Salir
+          </Button>
+        ) : (
+          <Button onClick={join}>
+            <Plus /> Unirme al grupo
+          </Button>
+        )}
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
+        <section className="sticker flex h-[60vh] min-h-[420px] flex-col overflow-hidden">
+          {isMember ? (
+            <>
+              <div className="flex-1 space-y-3 overflow-y-auto p-5">
+                {messages.length === 0 && (
+                  <p className="py-10 text-center text-muted-foreground">
+                    Nadie ha escrito todavía. ¡Rompe el hielo!
+                  </p>
+                )}
+                {messages.map((m) => {
+                  if (m.is_system) {
+                    return (
+                      <div key={m.id} className="flex justify-center">
+                        <span className="rounded-full border-2 border-ink bg-accent px-4 py-1.5 text-center text-sm font-semibold">
+                          {m.content}
+                        </span>
+                      </div>
+                    );
+                  }
+                  const mineMsg = m.user_id === user.id;
+                  const name = nameById.get(m.user_id ?? "") ?? "Alguien";
+                  return (
+                    <div key={m.id} className={`flex items-end gap-2 ${mineMsg ? "flex-row-reverse" : ""}`}>
+                      <PersonAvatar id={m.user_id ?? m.id} name={name} className="size-8" />
+                      <div className={`max-w-[75%] ${mineMsg ? "text-right" : ""}`}>
+                        <p className="mb-0.5 text-xs text-muted-foreground">
+                          {mineMsg ? "Tú" : name} · {format(new Date(m.created_at), "HH:mm", { locale: es })}
+                        </p>
+                        <p
+                          className={`inline-block whitespace-pre-wrap break-words rounded-2xl border-2 border-ink px-4 py-2 text-left ${
+                            mineMsg ? "bg-primary text-primary-foreground" : "bg-card"
+                          }`}
+                        >
+                          {m.content}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+                <div ref={bottomRef} />
+              </div>
+              <form onSubmit={send} className="flex gap-2 border-t-2 border-ink bg-muted p-3">
+                <Input
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  placeholder="Escribe algo al grupo…"
+                  maxLength={2000}
+                  aria-label="Mensaje"
+                />
+                <Button type="submit" size="icon" disabled={sending || !text.trim()} aria-label="Enviar">
+                  <Send />
+                </Button>
+              </form>
+            </>
+          ) : (
+            <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
+              <p className="text-5xl">🔒</p>
+              <h2 className="mt-3 text-xl font-bold">Únete para leer el chat</h2>
+              <p className="mt-1 text-muted-foreground">Las conversaciones son solo para miembros.</p>
+            </div>
+          )}
+        </section>
+
+        <aside className="sticker h-fit p-5">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            Miembros · {members.length}
+          </p>
+          {isMember ? (
+            <ul className="mt-4 grid gap-3">
+              {members.map((m) => (
+                <li key={m.id} className="flex items-center gap-3">
+                  <PersonAvatar id={m.id} name={m.display_name} />
+                  <span className="font-semibold">
+                    {m.display_name}
+                    {m.id === user.id && <span className="text-muted-foreground"> (tú)</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-sm text-muted-foreground">Únete para ver quién está.</p>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,124 @@
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
+
+export type Interest = Tables<"interests">;
+export type Group = Tables<"groups">;
+export type Message = Tables<"messages">;
+export type Profile = Tables<"profiles">;
+
+export const interestsQuery = queryOptions({
+  queryKey: ["interests"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("interests").select("*").order("name");
+    if (error) throw error;
+    return data;
+  },
+  staleTime: 5 * 60_000,
+});
+
+export const myReactionsQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["my-reactions", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_interests")
+        .select("interest_id, reaction")
+        .eq("user_id", userId);
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const likeCountsQuery = queryOptions({
+  queryKey: ["like-counts"],
+  queryFn: async () => {
+    const { data, error } = await supabase.rpc("interest_like_counts");
+    if (error) throw error;
+    return Object.fromEntries(data.map((r) => [r.interest_id, r.likes])) as Record<string, number>;
+  },
+});
+
+export const groupsQuery = queryOptions({
+  queryKey: ["groups"],
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("groups")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+});
+
+export const memberCountsQuery = queryOptions({
+  queryKey: ["member-counts"],
+  queryFn: async () => {
+    const { data, error } = await supabase.rpc("group_member_counts");
+    if (error) throw error;
+    return Object.fromEntries(data.map((r) => [r.group_id, r.members])) as Record<string, number>;
+  },
+});
+
+export const myMembershipsQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["my-memberships", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("group_members")
+        .select("group_id")
+        .eq("user_id", userId);
+      if (error) throw error;
+      return new Set(data.map((r) => r.group_id));
+    },
+  });
+
+export const groupMembersQuery = (groupId: string) =>
+  queryOptions({
+    queryKey: ["group-members", groupId],
+    queryFn: async () => {
+      const { data: members, error } = await supabase
+        .from("group_members")
+        .select("user_id, joined_at")
+        .eq("group_id", groupId)
+        .order("joined_at");
+      if (error) throw error;
+      const ids = members.map((m) => m.user_id);
+      if (ids.length === 0) return [] as Profile[];
+      const { data: profiles, error: pErr } = await supabase
+        .from("profiles")
+        .select("*")
+        .in("id", ids);
+      if (pErr) throw pErr;
+      const byId = new Map(profiles.map((p) => [p.id, p]));
+      return ids
+        .map((id) => byId.get(id))
+        .filter((p): p is Profile => Boolean(p));
+    },
+  });
+
+export const messagesQuery = (groupId: string) =>
+  queryOptions({
+    queryKey: ["messages", groupId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("messages")
+        .select("*")
+        .eq("group_id", groupId)
+        .order("created_at", { ascending: true })
+        .limit(500);
+      if (error) throw error;
+      return data;
+    },
+  });
+
+/** Like / pass an interest. A like joins (or helps create) the group; a pass leaves it. */
+export async function reactToInterest(userId: string, interestId: string, reaction: "like" | "pass") {
+  const { error } = await supabase
+    .from("user_interests")
+    .upsert(
+      { user_id: userId, interest_id: interestId, reaction, updated_at: new Date().toISOString() },
+      { onConflict: "user_id,interest_id" },
+    );
+  if (error) throw error;
+}
