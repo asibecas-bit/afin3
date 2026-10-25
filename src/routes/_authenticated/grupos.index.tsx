@@ -167,7 +167,7 @@ function GroupsPage() {
                     onClick={() => withdraw(i.id, i.name)}
                     aria-label={`Quitarme de ${i.name}`}
                   >
-                    <X /> <span className="hidden sm:inline">Quitarme</span>
+                    <X /> Quitarme
                   </Button>
                 </div>
               );
