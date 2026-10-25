@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowRight, Plus, Sparkles } from "lucide-react";
+import { ArrowRight, Plus, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { groupProgress, progressLabel } from "@/lib/groups";
@@ -79,6 +79,22 @@ function GroupsPage() {
     }
   }
 
+  async function withdraw(interestId: string, name: string) {
+    setJoining(interestId);
+    try {
+      await reactToInterest(user.id, interestId, "pass");
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
+        qc.invalidateQueries({ queryKey: ["like-counts"] }),
+      ]);
+      toast(`Ya no estás apuntado a ${name}`);
+    } catch {
+      toast.error("No se pudo quitar. Inténtalo de nuevo.");
+    } finally {
+      setJoining(null);
+    }
+  }
+
   return (
     <div className="grid gap-12">
       <section>
@@ -144,6 +160,15 @@ function GroupsPage() {
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{progressLabel(likes)}</p>
                   </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={joining === i.id}
+                    onClick={() => withdraw(i.id, i.name)}
+                    aria-label={`Quitarme de ${i.name}`}
+                  >
+                    <X /> <span className="hidden sm:inline">Quitarme</span>
+                  </Button>
                 </div>
               );
             })}
