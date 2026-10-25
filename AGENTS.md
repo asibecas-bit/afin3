@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- Group formation lives in the database trigger `handle_interest_reaction` on `user_interests` (like joins/creates the group, pass leaves it); the client only upserts reactions, so membership can never drift from interactions.
+- The group-size threshold is defined in SQL `public.group_threshold()` and mirrored in `src/lib/groups.ts` `GROUP_THRESHOLD`; change both together.
+- Who-liked-what stays private (own-rows RLS); aggregate counts are exposed only via security-definer RPCs (`interest_like_counts`, `group_member_counts`).
+- Signed-in pages live under `src/routes/_authenticated/` (client-only gate, redirects to `/auth`); data is read with the browser client + RLS via query options in `src/lib/queries.ts`.
