@@ -18,7 +18,7 @@ function AuthenticatedLayout() {
   return (
     <div className="min-h-screen">
       <AppHeader />
-      <main className="mx-auto w-full max-w-5xl px-4 pb-20 pt-6 sm:px-6">
+      <main className="mx-auto w-full max-w-5xl px-4 pb-10 pt-4 sm:px-6 sm:pb-20 sm:pt-6">
         <Outlet />
       </main>
     </div>

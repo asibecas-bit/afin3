@@ -113,16 +113,16 @@ function Discover() {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
       <section>
-        <div className="mb-6">
-          <h1 className="text-4xl font-extrabold sm:text-5xl">¿Te interesa?</h1>
-          <p className="mt-2 text-muted-foreground">
+        <div className="mb-4 sm:mb-6">
+          <h1 className="text-3xl font-extrabold sm:text-5xl">¿Te interesa?</h1>
+          <p className="mt-1 text-sm text-muted-foreground sm:mt-2 sm:text-base">
             Desliza o pulsa. Cuando 3 personas coincidís, nace un grupo.
           </p>
         </div>
 
         {current ? (
           <div className="mx-auto max-w-md">
-            <div className="relative h-[440px]">
+            <div className="relative h-[52dvh] max-h-[440px] min-h-[340px]">
               {next && (
                 <div className="sticker absolute inset-0 translate-y-3 scale-[0.96] opacity-60" aria-hidden />
               )}
@@ -136,7 +136,7 @@ function Discover() {
                 disabled={busy}
               />
             </div>
-            <div className="mt-8 flex items-center justify-center gap-6">
+            <div className="mt-6 flex items-center justify-center gap-6 sm:mt-8">
               <Button
                 variant="outline"
                 size="icon-xl"
@@ -158,7 +158,7 @@ function Discover() {
                 <Heart />
               </Button>
             </div>
-            <p className="mt-4 text-center text-xs text-muted-foreground">
+            <p className="mt-4 hidden text-center text-xs text-muted-foreground sm:block">
               Atajos: ← pasar · → me interesa
             </p>
           </div>
@@ -269,7 +269,7 @@ function SwipeCard({
 
   return (
     <div
-      className="sticker-lg absolute inset-0 flex cursor-grab touch-none select-none flex-col p-7 active:cursor-grabbing animate-pop-in"
+      className="sticker-lg absolute inset-0 flex cursor-grab touch-none select-none flex-col p-5 active:cursor-grabbing animate-pop-in sm:p-7"
       style={{
         transform: `translateX(${dx}px) rotate(${dx / 18}deg)`,
         transition: start.current === null ? "transform 0.25s ease" : "none",
@@ -299,9 +299,9 @@ function SwipeCard({
         {interest.category}
       </span>
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <span className="text-8xl drop-shadow-sm">{interest.emoji}</span>
-        <h2 className="mt-5 text-4xl font-extrabold">{interest.name}</h2>
-        <p className="mt-3 max-w-xs text-muted-foreground">{interest.description}</p>
+        <span className="text-7xl drop-shadow-sm sm:text-8xl">{interest.emoji}</span>
+        <h2 className="mt-3 text-3xl font-extrabold sm:mt-5 sm:text-4xl">{interest.name}</h2>
+        <p className="mt-2 max-w-xs text-sm text-muted-foreground sm:mt-3 sm:text-base">{interest.description}</p>
       </div>
       <div className="rounded-xl border-2 border-ink bg-muted p-3">
         {group ? (
