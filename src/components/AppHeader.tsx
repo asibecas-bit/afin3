@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Sparkles, Users } from "lucide-react";
+import { LogOut, Sparkles, Users, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
@@ -27,18 +27,33 @@ export function AppHeader() {
           <Logo />
         </Link>
         <nav className="flex items-center gap-1">
-          <Link to="/descubrir" className={linkCls} activeProps={{ className: activeCls }}>
+          <Link
+            to="/descubrir"
+            aria-label="Descubrir"
+            className={linkCls}
+            activeProps={{ className: activeCls }}
+          >
             <Sparkles className="size-4" />
             <span className="hidden sm:inline">Descubrir</span>
           </Link>
           <Link
             to="/grupos"
+            aria-label="Mis grupos"
             className={linkCls}
             activeProps={{ className: activeCls }}
             activeOptions={{ exact: false }}
           >
             <Users className="size-4" />
             <span className="hidden sm:inline">Mis grupos</span>
+          </Link>
+          <Link
+            to="/cuenta"
+            aria-label="Mi cuenta"
+            className={linkCls}
+            activeProps={{ className: activeCls }}
+          >
+            <UserRound className="size-4" />
+            <span className="hidden sm:inline">Mi cuenta</span>
           </Link>
           <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Cerrar sesión">
             <LogOut />

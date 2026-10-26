@@ -1,26 +1,38 @@
-# Kindred Interest Circles
+# afín — Kindred Interest Circles
 
-crea una pp que a traves de las intercciones de los usuarios , se creen grupos de gente con un mismo inters. Q
+Aplicación para descubrir aficiones, formar grupos automáticamente cuando coinciden tres personas y conversar en sus chats.
 
-This project was built with [Lovable](https://lovable.dev).
+## Desarrollo desde el repositorio
 
-**Live app**: https://kindred-interest-circles.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/afeb96d3-5595-5dea-a9a4-d52dc8b96300).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+No es necesario usar el editor ni créditos de Lovable para modificar y probar este código.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm ci
+npm run dev -- --host 127.0.0.1
+npm test
+npx tsc --noEmit
+npm run build
 ```
+
+La configuración de compilación y el proveedor de OAuth conservan paquetes de Lovable. La base de datos y el acceso existentes siguen utilizando el backend configurado. Este cambio no migra usuarios, datos ni hosting a otro proveedor.
+
+Variables públicas del cliente: `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Las claves privilegiadas nunca deben exponerse en variables `VITE_*`. Para independizar la infraestructura, será necesario disponer de un proyecto Supabase propio, migrar los datos y configurar sus proveedores de autenticación y URLs de retorno.
+
+## Cuentas y planes
+
+- `/planes`: comparación pública. Gratuita está disponible; Pro y Premium están pendientes de precios y ventajas. No hay checkout ni cobros.
+- `/cuenta`: perfil editable y consulta de la suscripción propia. La página muestra un error si no puede consultar el plan.
+- `/recuperar` y `/restablecer`: solicitud de enlace y actualización de contraseña.
+
+Todas las cuentas nuevas y existentes reciben el plan `free` mediante la migración `drizzle/migrations/0003_account_subscriptions.sql`. La suscripción está separada del perfil y no admite escrituras de usuarios autenticados. Solo un proceso privilegiado futuro podrá gestionar planes de pago.
+
+## Antes de activar estos cambios en producción
+
+1. Aplicar la migración 0003 con el proceso de migraciones de la base de datos existente. El desarrollo local y la publicación de código no la aplican automáticamente.
+2. Autorizar la URL completa `https://<dominio>/restablecer` en la lista de redirecciones de Supabase Auth, también para el entorno de prueba que se use.
+3. Comprobar con una cuenta de prueba el envío real de email, el enlace de recuperación y el acceso con Google en móvil. Las pruebas locales no validan el envío de correos ni la configuración del proveedor.
+4. Revisar visualmente escritorio y móvil antes de publicar.
+
+Las pruebas de permisos ejecutan la migración de suscripciones en PostgreSQL embebido (PGlite) con usuarios y roles simulados. Verifican el backfill, que los metadatos de registro no asignan planes de pago, el aislamiento de lecturas y el rechazo de escrituras y accesos anónimos.
+
+Los cambios se preparan en una rama para revisión. Se conserva el historial del proyecto; consulta `AGENTS.md` antes de contribuir.

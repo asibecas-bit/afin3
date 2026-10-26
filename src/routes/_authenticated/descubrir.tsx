@@ -54,10 +54,7 @@ function Discover() {
   const reacted = useMemo(() => new Set(reactions.map((r) => r.interest_id)), [reactions]);
   const likedCount = reactions.filter((r) => r.reaction === "like").length;
   const passedCount = reactions.length - likedCount;
-  const groupByInterest = useMemo(
-    () => new Map(groups.map((g) => [g.interest_id, g])),
-    [groups],
-  );
+  const groupByInterest = useMemo(() => new Map(groups.map((g) => [g.interest_id, g])), [groups]);
   const deck = useMemo(() => interests.filter((i) => !reacted.has(i.id)), [interests, reacted]);
   const current = deck[0];
   const next = deck[1];
@@ -77,12 +74,17 @@ function Discover() {
             .maybeSingle();
           if (g) {
             toast.success(
-              hadGroup ? `Te has unido a ${interest.emoji} ${g.name}` : `¡Nace el grupo ${interest.emoji} ${g.name}!`,
+              hadGroup
+                ? `Te has unido a ${interest.emoji} ${g.name}`
+                : `¡Nace el grupo ${interest.emoji} ${g.name}!`,
               {
                 description: hadGroup
                   ? "Ya puedes saludar en el chat."
                   : "Habéis coincidido suficientes personas. Entra a presentarte.",
-                action: { label: "Ir al grupo", onClick: () => navigate({ to: "/grupos/$groupId", params: { groupId: g.id } }) },
+                action: {
+                  label: "Ir al grupo",
+                  onClick: () => navigate({ to: "/grupos/$groupId", params: { groupId: g.id } }),
+                },
               },
             );
           }
@@ -105,9 +107,19 @@ function Discover() {
 
   async function resetPasses() {
     setBusy(true);
-    await supabase.from("user_interests").delete().eq("user_id", user.id).eq("reaction", "pass");
-    await qc.invalidateQueries({ queryKey: ["my-reactions", user.id] });
-    setBusy(false);
+    try {
+      const { error } = await supabase
+        .from("user_interests")
+        .delete()
+        .eq("user_id", user.id)
+        .eq("reaction", "pass");
+      if (error) throw error;
+      await qc.invalidateQueries({ queryKey: ["my-reactions", user.id] });
+    } catch {
+      toast.error("No se pudieron recuperar los temas. Inténtalo de nuevo.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -124,7 +136,10 @@ function Discover() {
           <div className="mx-auto max-w-md">
             <div className="relative h-[52dvh] max-h-[440px] min-h-[340px]">
               {next && (
-                <div className="sticker absolute inset-0 translate-y-3 scale-[0.96] opacity-60" aria-hidden />
+                <div
+                  className="sticker absolute inset-0 translate-y-3 scale-[0.96] opacity-60"
+                  aria-hidden
+                />
               )}
               <SwipeCard
                 key={current.id}
@@ -167,7 +182,7 @@ function Discover() {
             <p className="text-5xl">🎉</p>
             <h2 className="mt-4 text-2xl font-bold">Has visto todos los temas</h2>
             <p className="mt-2 text-muted-foreground">
-              Te avisaremos en tus grupos cuando se forme alguno nuevo.
+              Consulta tus grupos para ver cuáles se han formado.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Button asChild>
@@ -187,10 +202,20 @@ function Discover() {
 
       <aside className="grid content-start gap-4">
         <div className="sticker p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Tu actividad</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            Tu actividad
+          </p>
           <div className="mt-3 grid grid-cols-2 gap-3">
-            <Stat value={likedCount} label="me interesan" tone="bg-primary text-primary-foreground" />
-            <Stat value={passedCount} label="pasados" tone="bg-secondary text-secondary-foreground" />
+            <Stat
+              value={likedCount}
+              label="me interesan"
+              tone="bg-primary text-primary-foreground"
+            />
+            <Stat
+              value={passedCount}
+              label="pasados"
+              tone="bg-secondary text-secondary-foreground"
+            />
           </div>
         </div>
         <div className="sticker p-5">
@@ -251,7 +276,14 @@ function SwipeCard({
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (disabled) return;
+      if (disabled || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (
+        e.target instanceof HTMLElement &&
+        e.target.closest(
+          "input, textarea, select, button, a, [contenteditable='true'], [role='dialog']",
+        )
+      )
+        return;
       if (e.key === "ArrowRight") onDecide("like");
       if (e.key === "ArrowLeft") onDecide("pass");
     }
@@ -283,7 +315,10 @@ function SwipeCard({
         if (start.current !== null) setDx(e.clientX - start.current);
       }}
       onPointerUp={end}
-      onPointerCancel={end}
+      onPointerCancel={() => {
+        start.current = null;
+        setDx(0);
+      }}
     >
       {dx > 40 && (
         <span className="absolute right-6 top-6 rotate-12 rounded-lg border-2 border-ink bg-primary px-3 py-1 font-display font-extrabold text-primary-foreground">
@@ -301,7 +336,9 @@ function SwipeCard({
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <span className="text-7xl drop-shadow-sm sm:text-8xl">{interest.emoji}</span>
         <h2 className="mt-3 text-3xl font-extrabold sm:mt-5 sm:text-4xl">{interest.name}</h2>
-        <p className="mt-2 max-w-xs text-sm text-muted-foreground sm:mt-3 sm:text-base">{interest.description}</p>
+        <p className="mt-2 max-w-xs text-sm text-muted-foreground sm:mt-3 sm:text-base">
+          {interest.description}
+        </p>
       </div>
       <div className="rounded-xl border-2 border-ink bg-muted p-3">
         {group ? (

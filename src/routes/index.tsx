@@ -30,7 +30,7 @@ const steps = [
     icon: Heart,
     tone: "bg-primary text-primary-foreground",
     title: "Desliza temas",
-    text: "F1, GT3, Turismos… di sí o no a cada simulación.",
+    text: "Simulación, música, senderismo… di sí o no a cada afición.",
   },
   {
     icon: Sparkles,
@@ -51,9 +51,14 @@ function Landing() {
     <div className="min-h-screen">
       <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
-        <Button asChild variant="outline" size="sm">
-          <Link to="/auth">Entrar</Link>
-        </Button>
+        <div className="flex items-center gap-3">
+          <Link to="/planes" className="text-sm font-semibold">
+            Planes
+          </Link>
+          <Button asChild variant="outline" size="sm">
+            <Link to="/auth">Entrar</Link>
+          </Button>
+        </div>
       </header>
 
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-6 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:pt-12">

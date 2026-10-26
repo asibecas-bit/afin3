@@ -14,6 +14,12 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_subscriptions: {
+        Row: { user_id: string; plan: string; status: string; created_at: string; updated_at: string }
+        Insert: { user_id: string; plan?: string; status?: string; created_at?: string; updated_at?: string }
+        Update: { plan?: string; status?: string; updated_at?: string }
+        Relationships: []
+      }
       group_members: {
         Row: {
           group_id: string
@@ -347,3 +353,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+
