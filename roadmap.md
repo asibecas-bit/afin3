@@ -13,7 +13,7 @@
 - [x] Pruebas de permisos de suscripciones en PostgreSQL embebido
 - [x] Solicitud de recuperación y pantalla de actualización de contraseña
 - [x] Gestión de errores al repasar temas, cancelación de gestos y etiquetas del menú móvil
-- [ ] Aplicar migración 0003 al backend y validar con usuarios de prueba
+- [x] Crear backend independiente y validar permisos y triggers con datos de prueba revertidos
 - [ ] Configurar URL de recuperación y verificar emails reales y OAuth móvil
 - [ ] Revisar visualmente en móvil y escritorio
 - [ ] Definir ventajas y precios de Pro y Premium

@@ -14,7 +14,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-La configuración de compilación y el proveedor de OAuth conservan paquetes de Lovable. La base de datos y el acceso existentes siguen utilizando el backend configurado. Este cambio no migra usuarios, datos ni hosting a otro proveedor.
+La rama utiliza el proyecto Supabase independiente `afin` para datos y autenticación. La configuración de compilación conserva un paquete de Lovable. El hosting publicado anterior sigue sin cambios. Consulta `INDEPENDENT_BACKEND.md` para ver recursos creados, validación y configuración pendiente.
 
 Variables públicas del cliente: `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Las claves privilegiadas nunca deben exponerse en variables `VITE_*`. Para independizar la infraestructura, será necesario disponer de un proyecto Supabase propio, migrar los datos y configurar sus proveedores de autenticación y URLs de retorno.
 
@@ -28,7 +28,7 @@ Todas las cuentas nuevas y existentes reciben el plan `free` mediante la migraci
 
 ## Antes de activar estos cambios en producción
 
-1. Aplicar la migración 0003 con el proceso de migraciones de la base de datos existente. El desarrollo local y la publicación de código no la aplican automáticamente.
+1. Las migraciones de `supabase/migrations/` ya están aplicadas en el nuevo proyecto. No volver a ejecutar las migraciones históricas de `drizzle/migrations/` allí.
 2. Autorizar la URL completa `https://<dominio>/restablecer` en la lista de redirecciones de Supabase Auth, también para el entorno de prueba que se use.
 3. Comprobar con una cuenta de prueba el envío real de email, el enlace de recuperación y el acceso con Google en móvil. Las pruebas locales no validan el envío de correos ni la configuración del proveedor.
 4. Revisar visualmente escritorio y móvil antes de publicar.

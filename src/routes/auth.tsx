@@ -141,16 +141,20 @@ function AuthPage() {
                 : "Entra para ver tus grupos."}
             </p>
 
-            <div className="mt-6 grid gap-3">
-              <Button variant="outline" size="lg" onClick={oauth} disabled={loading}>
-                <GoogleIcon /> Continuar con Google
-              </Button>
-            </div>
+            {import.meta.env["VITE_GOOGLE_AUTH_ENABLED"] === "true" && (
+              <>
+                <div className="mt-6 grid gap-3">
+                  <Button variant="outline" size="lg" onClick={oauth} disabled={loading}>
+                    <GoogleIcon /> Continuar con Google
+                  </Button>
+                </div>
 
-            <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <span className="h-0.5 flex-1 bg-ink/15" /> o con email{" "}
-              <span className="h-0.5 flex-1 bg-ink/15" />
-            </div>
+                <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="h-0.5 flex-1 bg-ink/15" /> o con email{" "}
+                  <span className="h-0.5 flex-1 bg-ink/15" />
+                </div>
+              </>
+            )}
 
             <form onSubmit={onSubmit} className="grid gap-4">
               {mode === "signup" && (

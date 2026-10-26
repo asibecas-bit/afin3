@@ -1,18 +1,37 @@
-# Backend independiente — pendiente de crear el proyecto
+# Backend independiente de afín
 
-El código de acceso usa directamente Supabase Auth para email/contraseña y Google, sin el intermediario de OAuth de Lovable. El cliente guarda la sesión en su almacenamiento normal.
+## Recursos creados
 
-Todavía no se ha creado un proyecto independiente ni sustituido la configuración del backend existente. No publicar esta rama hasta completar la configuración y las pruebas.
+- Proyecto Supabase: `afin`
+- Referencia: `ljvikmquxalyinblmehz`
+- API: https://ljvikmquxalyinblmehz.supabase.co
+- Región: `eu-west-1`
+- Coste de creación cotizado por Supabase: 0 USD/mes en la organización Free. Esta cotización no es garantía de capacidad ilimitada.
+- El código de la rama usa este proyecto mediante variables públicas. No se almacenan claves privilegiadas en el cliente.
+- Las migraciones de `supabase/migrations/` están aplicadas al nuevo proyecto. Las de `drizzle/migrations/` se conservan como historial del sistema anterior: no ejecutarlas de nuevo en el proyecto nuevo.
 
-## Preparación del proyecto nuevo
+Hay siete tablas con RLS: profiles, interests, user_interests, groups, group_members, messages y account_subscriptions. El catálogo conserva las 30 aficiones del esquema original y añade los tres temas de simracing, sin borrar registros.
 
-1. Crear un proyecto Supabase en la cuenta del propietario.
-2. Aplicar, en orden, las migraciones 0000 a 0003 de `drizzle/migrations` en una base de datos vacía. Incluyen perfiles, intereses, grupos, mensajes, políticas de acceso y suscripciones. No contienen usuarios ni conversaciones del sistema anterior.
-3. Configurar autenticación por email y la URL de la aplicación. Autorizar sus rutas de retorno `/auth`, `/descubrir`, `/cuenta` y `/restablecer`, incluidas las query strings del retorno OAuth según las reglas del proveedor.
-4. Configurar el proveedor Google con credenciales OAuth del propietario, guardadas exclusivamente en el panel seguro de Supabase. No añadir secretos al repositorio.
-5. Sustituir las variables del entorno de despliegue por las del proyecto nuevo. Usar `.env.example` como referencia; la configuración antigua del repositorio no apunta al backend nuevo.
-6. Crear dos cuentas de prueba y verificar email, confirmación de cuenta, Google, recuperación de contraseña, aislamiento de perfiles, grupos y chat. Comprobar creación gratuita y rechazo de modificaciones del plan.
+## Acceso
 
-Las cuentas, contraseñas y mensajes del backend anterior no se copian automáticamente. Las cuentas nuevas comienzan en Gratuita. Pro y Premium siguen sin precios ni pagos activos.
+El registro por email está habilitado y requiere confirmación. Se verificó mediante el endpoint de configuración de Auth; no se ha comprobado todavía el envío y recepción de emails reales.
 
-La configuración de compilación aún usa un paquete de Lovable. Esto no requiere utilizar su editor para desarrollar; retirar ese paquete y trasladar hosting son tareas separadas de la creación del backend.
+El acceso usa directamente Supabase Auth. Google está deshabilitado en la interfaz mientras el proveedor no esté configurado. No se han trasladado usuarios, contraseñas ni chats del proyecto anterior.
+
+Las cuentas nuevas reciben `free`, incluso si incluyen un plan de pago en los metadatos de registro. La tabla de suscripciones no admite escrituras de usuarios autenticados. Pro y Premium no tienen precios ni pagos activos.
+
+## Validación realizada
+
+`supabase/tests/access_rollback.sql` pasó en la base real: triggers de alta, plan gratuito, aislamiento de perfiles, denegación de cambios de suscripción, formación automática de grupos a partir de tres usuarios, privacidad del chat, rechazo de membresías directas y salida de grupos. La prueba se ejecutó en una transacción revertida; no dejó usuarios ni mensajes de prueba.
+
+Los asesores detectaron avisos de rendimiento de RLS y un search_path mutable; se corrigieron mediante la segunda migración. Las cuatro funciones SECURITY DEFINER de consultas son deliberadas: solo permiten acceso autenticado, entregan agregados o comprueban pertenencia respecto del usuario actual. Los triggers privilegiados no son ejecutables mediante roles de cliente.
+
+## Pendiente para el uso desde la web
+
+1. Elegir y desplegar la URL independiente de la aplicación. El cambio de esta rama aún no está publicado.
+2. Configurar Site URL y las rutas de retorno de email/OAuth/recuperación en el panel de Supabase. Sus herramientas conectadas no ofrecen edición de estos ajustes; el panel requiere iniciar sesión.
+3. Verificar confirmación de cuenta y recuperación con email real. Si el envío integrado no permite los destinatarios necesarios, configurar un proveedor SMTP propio.
+4. Si se desea Google, configurar sus credenciales OAuth en el panel seguro, probarlo y activar `VITE_GOOGLE_AUTH_ENABLED=true`. No compartir secretos en chat ni Git.
+5. Revisar móvil y escritorio antes de fusionar/publicar.
+
+El paquete de configuración de compilación aún procede de Lovable, pero editar y probar el repositorio no consume créditos de su editor. El hosting anterior sigue sin modificarse.
