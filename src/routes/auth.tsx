@@ -2,9 +2,7 @@ import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-ro
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import "@lovable.dev/cloud-auth-js/styles.css";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -90,17 +88,21 @@ function AuthPage() {
     }
   }
 
-  async function oauth(provider: "google" | "lovable") {
-    sessionStorage.setItem("afin-after-login", target);
-    const result = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: window.location.origin + "/auth",
-    });
-    if (result.error) {
-      toast.error("No se pudo iniciar sesión");
-      return;
+  async function oauth() {
+    if (loading) return;
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + "/auth?redirect=" + encodeURIComponent(target),
+        },
+      });
+      if (error) throw error;
+    } catch {
+      toast.error("No se pudo iniciar sesión con Google. Inténtalo de nuevo.");
+      setLoading(false);
     }
-    if (result.redirected) return;
-    navigate({ href: target });
   }
 
   return (
@@ -140,16 +142,9 @@ function AuthPage() {
             </p>
 
             <div className="mt-6 grid gap-3">
-              <Button variant="outline" size="lg" onClick={() => oauth("google")}>
+              <Button variant="outline" size="lg" onClick={oauth} disabled={loading}>
                 <GoogleIcon /> Continuar con Google
               </Button>
-              <button
-                type="button"
-                className="lovable-auth-button"
-                onClick={() => oauth("lovable")}
-              >
-                Continue with Lovable
-              </button>
             </div>
 
             <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
