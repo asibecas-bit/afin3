@@ -64,11 +64,12 @@ function AuthPage() {
     setLoading(true);
     try {
       if (mode === "signup") {
+        sessionStorage.setItem("afin-after-login", target);
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: window.location.origin + target,
+            emailRedirectTo: window.location.origin + "/auth",
             data: { display_name: name.trim() },
           },
         });
@@ -92,10 +93,11 @@ function AuthPage() {
     if (loading) return;
     setLoading(true);
     try {
+      sessionStorage.setItem("afin-after-login", target);
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: window.location.origin + "/auth?redirect=" + encodeURIComponent(target),
+          redirectTo: window.location.origin + "/auth",
         },
       });
       if (error) throw error;

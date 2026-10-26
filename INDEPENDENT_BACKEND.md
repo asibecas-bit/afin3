@@ -28,10 +28,10 @@ Los asesores detectaron avisos de rendimiento de RLS y un search_path mutable; s
 
 ## Pendiente para el uso desde la web
 
-1. Elegir y desplegar la URL independiente de la aplicación. El cambio de esta rama aún no está publicado.
-2. Configurar Site URL y las rutas de retorno de email/OAuth/recuperación en el panel de Supabase. Sus herramientas conectadas no ofrecen edición de estos ajustes; el panel requiere iniciar sesión.
-3. Verificar confirmación de cuenta y recuperación con email real. Si el envío integrado no permite los destinatarios necesarios, configurar un proveedor SMTP propio.
+1. La dirección independiente de la aplicación es https://afin-intereses.deeprain14.chatgpt.site. El despliegue se gestiona mediante Sites; comienza con acceso privado del propietario.
+2. Site URL y las rutas exactas /auth y /restablecer ya están configuradas y verificadas en el panel de Supabase.
+3. El SMTP propio está desactivado. El envío integrado de Supabase solo admite destinatarios del equipo; para registrar usuarios externos hace falta configurar SMTP propio. No se ha comprobado entrega real de emails.
 4. Si se desea Google, configurar sus credenciales OAuth en el panel seguro, probarlo y activar `VITE_GOOGLE_AUTH_ENABLED=true`. No compartir secretos en chat ni Git.
 5. Revisar móvil y escritorio antes de fusionar/publicar.
 
-El paquete de configuración de compilación aún procede de Lovable, pero editar y probar el repositorio no consume créditos de su editor. El hosting anterior sigue sin modificarse.
+La compilación usa directamente Vite, TanStack Start y Nitro. Se han retirado los paquetes de Lovable, su intermediario de acceso, su almacenamiento de sesión para previews y sus hooks de telemetría. El hosting anterior sigue sin modificarse.

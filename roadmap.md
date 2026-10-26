@@ -18,4 +18,6 @@
 - [ ] Revisar visualmente en móvil y escritorio
 - [ ] Definir ventajas y precios de Pro y Premium
 - [ ] Integrar pagos y validar suscripciones en servidor mediante webhooks
-- [ ] Migrar infraestructura y proveedores de autenticación para independizarlos de Lovable
+- [x] Backend independiente y compilación sin paquetes de Lovable
+- [x] Site URL y retornos de acceso configurados para la nueva dirección
+- [ ] Configurar SMTP para el registro de usuarios externos

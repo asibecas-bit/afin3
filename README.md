@@ -14,7 +14,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-La rama utiliza el proyecto Supabase independiente `afin` para datos y autenticación. La configuración de compilación conserva un paquete de Lovable. El hosting publicado anterior sigue sin cambios. Consulta `INDEPENDENT_BACKEND.md` para ver recursos creados, validación y configuración pendiente.
+La rama utiliza el proyecto Supabase independiente `afin` para datos y autenticación. La compilación usa Vite, TanStack Start y Nitro directamente, sin paquetes de Lovable. El hosting publicado anterior sigue sin cambios. Consulta `INDEPENDENT_BACKEND.md` para ver recursos creados, validación y configuración pendiente.
 
 Variables públicas del cliente: `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Las claves privilegiadas nunca deben exponerse en variables `VITE_*`. Para independizar la infraestructura, será necesario disponer de un proyecto Supabase propio, migrar los datos y configurar sus proveedores de autenticación y URLs de retorno.
 
