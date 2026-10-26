@@ -2,32 +2,64 @@ export const plans = [
   {
     id: "free",
     name: "Gratuita",
-    price: "0 €",
-    description: "Encuentra tu gente y comparte tus aficiones.",
-    features: [
-      "Descubrir intereses",
-      "Unirte a grupos por intereses compartidos",
-      "Conversar en los chats de tus grupos",
-    ],
+    monthlyCents: 0,
+    yearlyCents: 0,
+    groupLimit: 1,
+    description: "Empieza a encontrar tu gente.",
+    features: ["Crear o participar en 1 grupo", "Descubrir intereses", "Chat en tu grupo"],
     available: true,
   },
   {
     id: "pro",
     name: "Pro",
-    price: "Por definir",
-    description: "Estamos preparando el siguiente paso para afín.",
-    features: ["Ventajas y condiciones pendientes de definir"],
+    monthlyCents: 100,
+    yearlyCents: 1000,
+    groupLimit: 3,
+    description: "Más grupos para compartir tus aficiones.",
+    features: [
+      "Crear o participar en hasta 3 grupos",
+      "Descubrir intereses",
+      "Chat en todos tus grupos",
+    ],
     available: false,
   },
   {
     id: "premium",
     name: "Premium",
-    price: "Por definir",
-    description: "Una nueva opción que llegará más adelante.",
-    features: ["Ventajas y condiciones pendientes de definir"],
+    monthlyCents: 300,
+    yearlyCents: 3000,
+    groupLimit: null,
+    description: "Un espacio para cada una de tus aficiones.",
+    features: [
+      "Crear o participar en grupos ilimitados",
+      "Descubrir intereses",
+      "Chat en todos tus grupos",
+    ],
     available: false,
   },
 ] as const;
+
+export type BillingPeriod = "monthly" | "yearly";
+
+export function formatPlanPrice(cents: number) {
+  return new Intl.NumberFormat("es-ES", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  }).format(cents / 100);
+}
+
+export const GROUP_LIMIT_MESSAGE =
+  "Has alcanzado el límite de grupos de tu plan. Sal de un grupo o retira un interés en formación desde Mis grupos para liberar una plaza.";
+
+export function reactionErrorMessage(error: unknown, fallback: string) {
+  return error &&
+    typeof error === "object" &&
+    "message" in error &&
+    error.message === "AFIN_GROUP_LIMIT"
+    ? GROUP_LIMIT_MESSAGE
+    : fallback;
+}
 
 export type PlanId = (typeof plans)[number]["id"];
 

@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
-import { plans } from "@/lib/plans";
+import { useState } from "react";
+import { formatPlanPrice, plans, type BillingPeriod } from "@/lib/plans";
 
 export const Route = createFileRoute("/planes")({
   head: () => ({ meta: [{ title: "Planes — afín" }] }),
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/planes")({
 });
 
 export function PlansPage() {
+  const [period, setPeriod] = useState<BillingPeriod>("monthly");
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-8 sm:px-6">
       <header className="flex items-center justify-between gap-4">
@@ -28,9 +30,25 @@ export function PlansPage() {
         </span>
         <h1 className="mt-6 text-4xl font-extrabold sm:text-6xl">Tu gente empieza aquí.</h1>
         <p className="mt-4 text-muted-foreground">
-          Empieza gratis. Estamos preparando Pro y Premium; sus precios y ventajas todavía no están
-          definidos.
+          Un grupo para empezar, tres para descubrir más o todos los que quieras. Elige el ritmo que
+          va contigo.
         </p>
+      </div>
+      <div className="mb-8 flex justify-center" role="group" aria-label="Periodo de facturación">
+        <div className="inline-flex gap-1 rounded-full border-2 border-ink bg-card p-1">
+          {(["monthly", "yearly"] as const).map((value) => (
+            <Button
+              key={value}
+              type="button"
+              variant={period === value ? "default" : "ghost"}
+              className="rounded-full"
+              aria-pressed={period === value}
+              onClick={() => setPeriod(value)}
+            >
+              {value === "monthly" ? "Mensual" : "Anual"}
+            </Button>
+          ))}
+        </div>
       </div>
       <div className="grid gap-6 md:grid-cols-3">
         {plans.map((plan) => (
@@ -39,7 +57,19 @@ export function PlansPage() {
               {plan.available ? "Disponible" : "Próximamente"}
             </p>
             <h2 className="mt-3 text-3xl font-extrabold">{plan.name}</h2>
-            <p className="mt-5 text-3xl font-bold">{plan.price}</p>
+            <p className="mt-5 text-4xl font-extrabold">
+              {formatPlanPrice(period === "monthly" ? plan.monthlyCents : plan.yearlyCents)}
+              <span className="text-base font-semibold text-muted-foreground">
+                {period === "monthly" ? " / mes" : " / año"}
+              </span>
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {plan.id === "free"
+                ? "Sin suscripción de pago"
+                : period === "monthly"
+                  ? `O ${formatPlanPrice(plan.yearlyCents)} al año`
+                  : `Un pago anual de ${formatPlanPrice(plan.yearlyCents)}`}
+            </p>
             <p className="mt-3 text-muted-foreground">{plan.description}</p>
             <ul className="my-6 grid flex-1 content-start gap-3">
               {plan.features.map((feature) => (
@@ -64,8 +94,8 @@ export function PlansPage() {
         ))}
       </div>
       <p className="mx-auto mt-8 max-w-xl text-center text-sm text-muted-foreground">
-        Pro y Premium aún no se pueden contratar. Tu cuenta conserva las funciones gratuitas
-        actuales y no se realizará ningún cobro.
+        Los límites incluyen los grupos activos y en formación, tanto al crearlos como al unirte.
+        Pro y Premium aún no se pueden contratar; los precios mostrados son los previstos.
       </p>
     </main>
   );

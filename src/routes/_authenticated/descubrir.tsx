@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Heart, RotateCcw, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { GroupAllowance } from "@/components/GroupAllowance";
+import { reactionErrorMessage } from "@/lib/plans";
 import { supabase } from "@/integrations/supabase/client";
 import { groupProgress, progressLabel } from "@/lib/groups";
 import {
@@ -96,8 +98,8 @@ function Discover() {
           qc.invalidateQueries({ queryKey: ["member-counts"] }),
           qc.invalidateQueries({ queryKey: ["my-memberships", user.id] }),
         ]);
-      } catch {
-        toast.error("No se pudo guardar. Inténtalo de nuevo.");
+      } catch (error) {
+        toast.error(reactionErrorMessage(error, "No se pudo guardar. Inténtalo de nuevo."));
       } finally {
         setBusy(false);
       }
@@ -201,6 +203,7 @@ function Discover() {
       </section>
 
       <aside className="grid content-start gap-4">
+        <GroupAllowance userId={user.id} />
         <div className="sticker p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Tu actividad

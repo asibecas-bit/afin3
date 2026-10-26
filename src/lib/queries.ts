@@ -91,9 +91,7 @@ export const groupMembersQuery = (groupId: string) =>
         .in("id", ids);
       if (pErr) throw pErr;
       const byId = new Map(profiles.map((p) => [p.id, p]));
-      return ids
-        .map((id) => byId.get(id))
-        .filter((p): p is Profile => Boolean(p));
+      return ids.map((id) => byId.get(id)).filter((p): p is Profile => Boolean(p));
     },
   });
 
@@ -113,7 +111,11 @@ export const messagesQuery = (groupId: string) =>
   });
 
 /** Like / pass an interest. A like joins (or helps create) the group; a pass leaves it. */
-export async function reactToInterest(userId: string, interestId: string, reaction: "like" | "pass") {
+export async function reactToInterest(
+  userId: string,
+  interestId: string,
+  reaction: "like" | "pass",
+) {
   const { error } = await supabase
     .from("user_interests")
     .upsert(
@@ -122,3 +124,17 @@ export async function reactToInterest(userId: string, interestId: string, reacti
     );
   if (error) throw error;
 }
+
+export const mySubscriptionQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["my-subscription", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("account_subscriptions")
+        .select("plan, status")
+        .eq("user_id", userId)
+        .single();
+      if (error) throw error;
+      return data;
+    },
+  });

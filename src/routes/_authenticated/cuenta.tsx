@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { effectivePlan, plans } from "@/lib/plans";
+import { mySubscriptionQuery } from "@/lib/queries";
+import { GroupAllowance } from "@/components/GroupAllowance";
 
 export const Route = createFileRoute("/_authenticated/cuenta")({
   head: () => ({ meta: [{ title: "Mi cuenta — afín" }] }),
@@ -29,18 +31,7 @@ function AccountPage() {
       return data;
     },
   });
-  const subscription = useQuery({
-    queryKey: ["my-subscription", user.id],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("account_subscriptions")
-        .select("plan, status")
-        .eq("user_id", user.id)
-        .single();
-      if (error) throw error;
-      return data;
-    },
-  });
+  const subscription = useQuery(mySubscriptionQuery(user.id));
   const save = useMutation({
     mutationFn: async () => {
       const value = (name ?? profile.data?.display_name ?? "").trim();
@@ -135,8 +126,12 @@ function AccountPage() {
         ) : (
           <p className="mt-4 text-xl font-bold">{plan?.name}</p>
         )}
+        <div className="mt-4">
+          <GroupAllowance userId={user.id} />
+        </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Pro y Premium están en preparación. Todavía no se pueden contratar.
+          Pro: 1 € al mes o 10 € al año. Premium: 3 € al mes o 30 € al año. La contratación de estos
+          planes estará disponible próximamente.
         </p>
         <Button asChild variant="outline" className="mt-5">
           <Link to="/planes">Ver planes</Link>

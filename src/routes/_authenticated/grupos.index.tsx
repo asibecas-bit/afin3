@@ -4,6 +4,8 @@ import { useState } from "react";
 import { ArrowRight, Plus, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { GroupAllowance } from "@/components/GroupAllowance";
+import { reactionErrorMessage } from "@/lib/plans";
 import { groupProgress, progressLabel } from "@/lib/groups";
 import {
   groupsQuery,
@@ -19,7 +21,10 @@ export const Route = createFileRoute("/_authenticated/grupos/")({
   head: () => ({
     meta: [
       { title: "Mis grupos — afín" },
-      { name: "description", content: "Tus grupos, los que están a punto de nacer y otros para explorar." },
+      {
+        name: "description",
+        content: "Tus grupos, los que están a punto de nacer y otros para explorar.",
+      },
       { property: "og:title", content: "Mis grupos — afín" },
       { property: "og:description", content: "Tus grupos por intereses en afín." },
       { property: "og:type", content: "website" },
@@ -72,8 +77,8 @@ function GroupsPage() {
         qc.invalidateQueries({ queryKey: ["like-counts"] }),
       ]);
       toast.success(`Te has unido a ${name}`);
-    } catch {
-      toast.error("No se pudo unir al grupo");
+    } catch (error) {
+      toast.error(reactionErrorMessage(error, "No se pudo unir al grupo"));
     } finally {
       setJoining(null);
     }
@@ -99,6 +104,9 @@ function GroupsPage() {
     <div className="grid gap-12">
       <section>
         <h1 className="text-4xl font-extrabold sm:text-5xl">Mis grupos</h1>
+        <div className="mt-5">
+          <GroupAllowance userId={user.id} />
+        </div>
         {mine.length === 0 ? (
           <div className="sticker mt-6 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -130,7 +138,8 @@ function GroupsPage() {
                   <div className="mt-4 flex items-center justify-between text-sm font-semibold">
                     <span>{memberCounts[g.id] ?? 0} miembros</span>
                     <span className="inline-flex items-center gap-1 text-primary">
-                      Abrir chat <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                      Abrir chat{" "}
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -179,7 +188,9 @@ function GroupsPage() {
       {others.length > 0 && (
         <section>
           <h2 className="text-2xl font-extrabold">Otros grupos activos</h2>
-          <p className="text-muted-foreground">Comunidades que ya existen. Puedes unirte cuando quieras.</p>
+          <p className="text-muted-foreground">
+            Comunidades que ya existen. Puedes unirte si tienes una plaza disponible en tu plan.
+          </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((g) => {
               const i = interestById.get(g.interest_id);
@@ -188,7 +199,9 @@ function GroupsPage() {
                   <span className="text-3xl">{i?.emoji}</span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">{g.name}</p>
-                    <p className="text-xs text-muted-foreground">{memberCounts[g.id] ?? 0} miembros</p>
+                    <p className="text-xs text-muted-foreground">
+                      {memberCounts[g.id] ?? 0} miembros
+                    </p>
                   </div>
                   <Button
                     size="sm"
