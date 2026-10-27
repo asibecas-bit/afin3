@@ -5,6 +5,7 @@ import { ArrowRight, Plus, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
+import { LocationMatches } from "@/components/LocationMatches";
 import { GroupAllowance } from "@/components/GroupAllowance";
 import { reactionErrorMessage } from "@/lib/plans";
 import { groupProgress, progressLabel } from "@/lib/groups";
@@ -149,6 +150,8 @@ function GroupsPage() {
           </div>
         )}
       </section>
+
+      <LocationMatches userId={user.id} />
 
       {pending.length > 0 && (
         <section>

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { effectivePlan, plans } from "@/lib/plans";
 import { mySubscriptionQuery } from "@/lib/queries";
+import { LocationSettings } from "@/components/LocationSettings";
 import { GroupAllowance } from "@/components/GroupAllowance";
 
 export const Route = createFileRoute("/_authenticated/cuenta")({
@@ -110,6 +111,7 @@ function AccountPage() {
           </form>
         )}
       </section>
+      <LocationSettings userId={user.id} />
       <section className="sticker mt-6 p-6">
         <h2 className="text-2xl font-bold">Tu plan</h2>
         {subscription.isPending ? (

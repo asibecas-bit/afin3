@@ -138,3 +138,26 @@ export const mySubscriptionQuery = (userId: string) =>
       return data;
     },
   });
+
+export const myLocationQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["my-location", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("location_preferences")
+        .select("*")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+export const locationMatchesQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["location-matches", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("location_interest_matches");
+      if (error) throw error;
+      return data;
+    },
+  });

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Heart, RotateCcw, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { LocationMatches } from "@/components/LocationMatches";
 import { GroupAllowance } from "@/components/GroupAllowance";
 import { reactionErrorMessage } from "@/lib/plans";
 import { supabase } from "@/integrations/supabase/client";
@@ -203,6 +204,7 @@ function Discover() {
       </section>
 
       <aside className="grid content-start gap-4">
+        <LocationMatches userId={user.id} />
         <GroupAllowance userId={user.id} />
         <div className="sticker p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">

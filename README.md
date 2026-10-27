@@ -38,3 +38,5 @@ Las pruebas de permisos ejecutan la migración de suscripciones en PostgreSQL em
 Los cambios se preparan en una rama para revisión. Se conserva el historial del proyecto; consulta `AGENTS.md` antes de contribuir.
 
 Los miembros pueden invitar desde el botón «Invitar» de cada grupo: copia un enlace directo y permite compartirlo con el menú del dispositivo cuando está disponible. El visitante debe autenticarse y confirmar «Unirme»; se mantienen RLS y los límites de su plan. El acceso del sitio debe permitir a ese visitante entrar: la publicación actual sigue privada.
+
+Location preferences are optional under Mi cuenta. Users choose local, online or both; local matching compares normalized municipality, region and country (no GPS or distance radius). Preferences have owner-only RLS, independent of shared-group profile visibility, and can be deleted. Online-only saves no geographic fields. The location RPC returns only interest-level counts of other opted-in people; likes and group formation/quotas remain unchanged. Existing chats are shared across locations, which the UI explicitly states.

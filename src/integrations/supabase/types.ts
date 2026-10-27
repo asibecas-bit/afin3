@@ -8,6 +8,30 @@ export type Database = {
   };
   public: {
     Tables: {
+      location_preferences: {
+        Row: {
+          user_id: string;
+          participation: string;
+          country_code: string | null;
+          region: string | null;
+          city: string | null;
+        };
+        Insert: {
+          user_id: string;
+          participation: string;
+          country_code?: string | null;
+          region?: string | null;
+          city?: string | null;
+        };
+        Update: {
+          user_id?: string;
+          participation?: string;
+          country_code?: string | null;
+          region?: string | null;
+          city?: string | null;
+        };
+        Relationships: [];
+      };
       account_subscriptions: {
         Row: {
           created_at: string;
@@ -210,6 +234,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      location_interest_matches: {
+        Args: never;
+        Returns: { interest_id: string; local_people: number; online_people: number }[];
+      };
       group_member_counts: {
         Args: never;
         Returns: {

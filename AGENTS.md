@@ -15,3 +15,6 @@
 - Who-liked-what stays private (own-rows RLS); aggregate counts are exposed only via security-definer RPCs (`interest_like_counts`, `group_member_counts`).
 - Profiles are readable only by their owner and people sharing a group (`shares_group_with`); interests and groups are an intentional catalog readable by every signed-in user so they can browse and join.
 - Signed-in pages live under `src/routes/_authenticated/` (client-only gate, redirects to `/auth`); data is read with the browser client + RLS via query options in `src/lib/queries.ts`.
+
+
+- Location preferences live in `location_preferences` with owner-only RLS, never on shared profiles. Keep geographic fields NULL for online-only preferences. `location_interest_matches` returns only aggregate interest counts for the caller's saved settings, excludes self, and does not change membership or imply city-exclusive chats.
