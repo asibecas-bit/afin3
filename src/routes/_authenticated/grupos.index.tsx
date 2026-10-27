@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { LocationMatches } from "@/components/LocationMatches";
+import { CreateGroupButton } from "@/components/CreateGroupButton";
+import { groupMeetingLabel } from "@/lib/custom-groups";
 import { GroupAllowance } from "@/components/GroupAllowance";
 import { reactionErrorMessage } from "@/lib/plans";
 import { groupProgress, progressLabel } from "@/lib/groups";
@@ -105,7 +107,10 @@ function GroupsPage() {
   return (
     <div className="grid gap-12">
       <section>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">Mis grupos</h1>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-4xl font-extrabold sm:text-5xl">Mis grupos</h1>
+          <CreateGroupButton userId={user.id} />
+        </div>
         <div className="mt-5">
           <GroupAllowance userId={user.id} />
         </div>
@@ -114,7 +119,7 @@ function GroupsPage() {
             <div>
               <h2 className="text-xl font-bold">Aún no estás en ningún grupo</h2>
               <p className="text-muted-foreground">
-                Marca temas que te interesan y te uniremos cuando haya coincidencias.
+                Crea un grupo sobre lo que quieras o descubre temas para encontrar tu gente.
               </p>
             </div>
             <Button asChild>
@@ -137,6 +142,7 @@ function GroupsPage() {
                   <span className="text-5xl">{i?.emoji}</span>
                   <h3 className="mt-3 text-2xl font-bold">{g.name}</h3>
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{g.description}</p>
+                  <p className="mt-2 text-xs font-semibold">{groupMeetingLabel(g)}</p>
                   <div className="mt-4 flex items-center justify-between text-sm font-semibold">
                     <span>{memberCounts[g.id] ?? 0} miembros</span>
                     <span className="inline-flex items-center gap-1 text-primary">
@@ -209,6 +215,7 @@ function GroupsPage() {
                     <p className="text-xs text-muted-foreground">
                       {memberCounts[g.id] ?? 0} miembros
                     </p>
+                    <p className="text-xs text-muted-foreground">{groupMeetingLabel(g)}</p>
                   </div>
                   <Button
                     size="sm"

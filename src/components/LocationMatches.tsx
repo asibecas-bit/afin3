@@ -104,8 +104,8 @@ export function LocationMatches({ userId }: { userId: string }) {
             </ul>
           )}
           <p className="mt-4 text-xs text-muted-foreground">
-            Son coincidencias de intereses, no grupos exclusivos de tu ciudad. Los chats actuales
-            reúnen a personas de distintas zonas.
+            Las coincidencias no limitan quién puede unirse. Consulta la zona indicada en cada
+            grupo.
           </p>
           <Link to="/cuenta" className="mt-3 inline-block text-sm underline">
             Cambiar ubicación o modalidad

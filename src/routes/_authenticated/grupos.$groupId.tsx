@@ -8,6 +8,7 @@ import { es } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
+import { groupMeetingLabel } from "@/lib/custom-groups";
 import { reactionErrorMessage } from "@/lib/plans";
 import { Input } from "@/components/ui/input";
 import { PersonAvatar } from "@/components/Avatar";
@@ -179,6 +180,9 @@ function GroupPage() {
           <h1 className="truncate text-xl font-extrabold sm:text-3xl">{group.name}</h1>
           <p className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2 sm:text-base">
             {group.description}
+          </p>
+          <p className="mt-1 text-xs font-semibold text-muted-foreground">
+            {groupMeetingLabel(group)}
           </p>
         </div>
         {isMember ? (

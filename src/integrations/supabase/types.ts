@@ -84,6 +84,10 @@ export type Database = {
       };
       groups: {
         Row: {
+          meeting_mode: string;
+          country_code: string | null;
+          region: string | null;
+          city: string | null;
           created_at: string;
           description: string;
           id: string;
@@ -91,6 +95,10 @@ export type Database = {
           name: string;
         };
         Insert: {
+          meeting_mode?: string;
+          country_code?: string | null;
+          region?: string | null;
+          city?: string | null;
           created_at?: string;
           description: string;
           id?: string;
@@ -98,6 +106,10 @@ export type Database = {
           name: string;
         };
         Update: {
+          meeting_mode?: string;
+          country_code?: string | null;
+          region?: string | null;
+          city?: string | null;
           created_at?: string;
           description?: string;
           id?: string;
@@ -234,6 +246,19 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      create_custom_group: {
+        Args: {
+          p_request_id: string;
+          p_name: string;
+          p_description: string;
+          p_category: string;
+          p_mode: string;
+          p_country_code: string | null;
+          p_region: string | null;
+          p_city: string | null;
+        };
+        Returns: string;
+      };
       location_interest_matches: {
         Args: never;
         Returns: { interest_id: string; local_people: number; online_people: number }[];

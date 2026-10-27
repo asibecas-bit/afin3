@@ -5,6 +5,7 @@ import { Heart, RotateCcw, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { LocationMatches } from "@/components/LocationMatches";
+import { CreateGroupButton } from "@/components/CreateGroupButton";
 import { GroupAllowance } from "@/components/GroupAllowance";
 import { reactionErrorMessage } from "@/lib/plans";
 import { supabase } from "@/integrations/supabase/client";
@@ -129,9 +130,13 @@ function Discover() {
     <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
       <section>
         <div className="mb-4 sm:mb-6">
-          <h1 className="text-3xl font-extrabold sm:text-5xl">¿Te interesa?</h1>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h1 className="text-3xl font-extrabold sm:text-5xl">¿Te interesa?</h1>
+            <CreateGroupButton userId={user.id} />
+          </div>
           <p className="mt-1 text-sm text-muted-foreground sm:mt-2 sm:text-base">
-            Desliza o pulsa. Cuando 3 personas coincidís, nace un grupo.
+            Desliza o pulsa. Los temas sin grupo se convierten en uno al coincidir 3 personas.
+            También puedes crear el tuyo.
           </p>
         </div>
 

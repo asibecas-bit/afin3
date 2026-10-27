@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { GroupAllowance } from "@/components/GroupAllowance";
 import { groupProgress, progressLabel } from "@/lib/groups";
+import { groupMeetingLabel } from "@/lib/custom-groups";
 import { reactionErrorMessage } from "@/lib/plans";
 import {
   interestsQuery,
@@ -76,7 +77,10 @@ function InterestInvitation() {
         <h1 className="text-3xl font-extrabold">Te invitan a {interest.name}</h1>
         <p>{interest.description}</p>
         {group ? (
-          <p>Este grupo ya está formado.</p>
+          <div>
+            <p>Este grupo ya está formado.</p>
+            <p className="mt-1 font-semibold">{groupMeetingLabel(group)}</p>
+          </div>
         ) : (
           <div>
             <p>{progressLabel(likes)}</p>
