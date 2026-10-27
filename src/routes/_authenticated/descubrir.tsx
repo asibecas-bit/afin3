@@ -1,3 +1,4 @@
+import { InterestSearch } from "@/components/InterestSearch";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -143,72 +144,80 @@ function Discover() {
           </p>
         </div>
 
-        {current ? (
-          <div className="mx-auto max-w-md">
-            <div className="relative h-[52dvh] max-h-[440px] min-h-[340px]">
-              {next && (
-                <div
-                  className="sticker absolute inset-0 translate-y-3 scale-[0.96] opacity-60"
-                  aria-hidden
+        <InterestSearch
+          interests={interests}
+          reactions={reactions}
+          groups={groups}
+          counts={likeCounts}
+          members={memberCounts}
+        >
+          {current ? (
+            <div className="mx-auto max-w-md">
+              <div className="relative h-[52dvh] max-h-[440px] min-h-[340px]">
+                {next && (
+                  <div
+                    className="sticker absolute inset-0 translate-y-3 scale-[0.96] opacity-60"
+                    aria-hidden
+                  />
+                )}
+                <SwipeCard
+                  key={current.id}
+                  interest={current}
+                  likes={likeCounts[current.id] ?? 0}
+                  group={groupByInterest.get(current.id)}
+                  members={memberCounts[groupByInterest.get(current.id)?.id ?? ""] ?? 0}
+                  onDecide={(r) => react(current, r)}
+                  disabled={busy}
                 />
-              )}
-              <SwipeCard
-                key={current.id}
-                interest={current}
-                likes={likeCounts[current.id] ?? 0}
-                group={groupByInterest.get(current.id)}
-                members={memberCounts[groupByInterest.get(current.id)?.id ?? ""] ?? 0}
-                onDecide={(r) => react(current, r)}
-                disabled={busy}
-              />
-            </div>
-            <div className="mt-6 flex items-center justify-center gap-6 sm:mt-8">
-              <Button
-                variant="outline"
-                size="icon-xl"
-                aria-label="Pasar"
-                disabled={busy}
-                onClick={() => react(current, "pass")}
-              >
-                <X />
-              </Button>
-              <span className="text-sm font-semibold text-muted-foreground">
-                {deck.length} por ver
-              </span>
-              <Button
-                size="icon-xl"
-                aria-label="Me interesa"
-                disabled={busy}
-                onClick={() => react(current, "like")}
-              >
-                <Heart />
-              </Button>
-            </div>
-            <p className="mt-4 hidden text-center text-xs text-muted-foreground sm:block">
-              Atajos: ← pasar · → me interesa
-            </p>
-          </div>
-        ) : (
-          <div className="sticker mx-auto max-w-md p-8 text-center">
-            <p className="text-5xl">🎉</p>
-            <h2 className="mt-4 text-2xl font-bold">Has visto todos los temas</h2>
-            <p className="mt-2 text-muted-foreground">
-              Consulta tus grupos para ver cuáles se han formado.
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Button asChild>
-                <Link to="/grupos">
-                  <Users /> Ver mis grupos
-                </Link>
-              </Button>
-              {passedCount > 0 && (
-                <Button variant="outline" onClick={resetPasses} disabled={busy}>
-                  <RotateCcw /> Repasar los {passedCount} que pasé
+              </div>
+              <div className="mt-6 flex items-center justify-center gap-6 sm:mt-8">
+                <Button
+                  variant="outline"
+                  size="icon-xl"
+                  aria-label="Pasar"
+                  disabled={busy}
+                  onClick={() => react(current, "pass")}
+                >
+                  <X />
                 </Button>
-              )}
+                <span className="text-sm font-semibold text-muted-foreground">
+                  {deck.length} por ver
+                </span>
+                <Button
+                  size="icon-xl"
+                  aria-label="Me interesa"
+                  disabled={busy}
+                  onClick={() => react(current, "like")}
+                >
+                  <Heart />
+                </Button>
+              </div>
+              <p className="mt-4 hidden text-center text-xs text-muted-foreground sm:block">
+                Atajos: ← pasar · → me interesa
+              </p>
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="sticker mx-auto max-w-md p-8 text-center">
+              <p className="text-5xl">🎉</p>
+              <h2 className="mt-4 text-2xl font-bold">Has visto todos los temas</h2>
+              <p className="mt-2 text-muted-foreground">
+                Consulta tus grupos para ver cuáles se han formado.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Button asChild>
+                  <Link to="/grupos">
+                    <Users /> Ver mis grupos
+                  </Link>
+                </Button>
+                {passedCount > 0 && (
+                  <Button variant="outline" onClick={resetPasses} disabled={busy}>
+                    <RotateCcw /> Repasar los {passedCount} que pasé
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
+        </InterestSearch>
       </section>
 
       <aside className="grid content-start gap-4">

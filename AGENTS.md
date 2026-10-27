@@ -31,3 +31,6 @@ Blocking and reporting: the member/message menu supports personal blocking and p
 
 
 Brief introductions are optional structured profile arrays (looking_for, interest_tags, availability). Only predefined values are accepted by database CHECK constraints; there are no free text/contact fields in introductions. Existing owner-write and owner/co-member read RLS is preserved. Interests are explicitly chosen presentation tags, never a disclosure of private likes. Availability is broad time windows, not a calendar. Mi cuenta supports preview, save and clearing; group members open the presentation from the member list. Never widen profile visibility for discovery.
+
+
+Descubrir includes an accent-insensitive search over topic name/description/category and combined category, active/forming group, and own reaction filters. Results include previously viewed topics and link to the existing topic detail/join flow; filtering never writes reactions. Lists render 24 results with Show more. Switching back to cards clears filters. Catalog topic/group reads page through the API row cap with deterministic ordering; existing authentication, RLS and plan limits remain unchanged.

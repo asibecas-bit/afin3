@@ -10,9 +10,18 @@ export type Profile = Tables<"profiles">;
 export const interestsQuery = queryOptions({
   queryKey: ["interests"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("interests").select("*").order("name");
-    if (error) throw error;
-    return data;
+    const all: Interest[] = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await supabase
+        .from("interests")
+        .select("*")
+        .order("name")
+        .order("id")
+        .range(offset, offset + 999);
+      if (error) throw error;
+      all.push(...data);
+      if (data.length < 1000) return all;
+    }
   },
   staleTime: 5 * 60_000,
 });
@@ -42,12 +51,18 @@ export const likeCountsQuery = queryOptions({
 export const groupsQuery = queryOptions({
   queryKey: ["groups"],
   queryFn: async () => {
-    const { data, error } = await supabase
-      .from("groups")
-      .select("*")
-      .order("created_at", { ascending: false });
-    if (error) throw error;
-    return data;
+    const all: Group[] = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await supabase
+        .from("groups")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .order("id")
+        .range(offset, offset + 999);
+      if (error) throw error;
+      all.push(...data);
+      if (data.length < 1000) return all;
+    }
   },
 });
 
