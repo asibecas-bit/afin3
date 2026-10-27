@@ -89,6 +89,7 @@ export function CreateGroupButton({ userId }: { userId: string }) {
           "member-counts",
           "like-counts",
           "location-matches",
+          "shared-groups",
         ].map((key) => qc.invalidateQueries({ queryKey: [key] })),
       );
       setOpen(false);

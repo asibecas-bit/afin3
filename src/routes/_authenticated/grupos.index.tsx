@@ -8,6 +8,7 @@ import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { LocationMatches } from "@/components/LocationMatches";
 import { CreateGroupButton } from "@/components/CreateGroupButton";
 import { groupMeetingLabel } from "@/lib/custom-groups";
+import { SharedGroupsNotice } from "@/components/SharedGroupsNotice";
 import { GroupAllowance } from "@/components/GroupAllowance";
 import { reactionErrorMessage } from "@/lib/plans";
 import { groupProgress, progressLabel } from "@/lib/groups";
@@ -79,6 +80,7 @@ function GroupsPage() {
         qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
         qc.invalidateQueries({ queryKey: ["member-counts"] }),
         qc.invalidateQueries({ queryKey: ["like-counts"] }),
+        qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
       ]);
       toast.success(`Te has unido a ${name}`);
     } catch (error) {
@@ -95,6 +97,7 @@ function GroupsPage() {
       await Promise.all([
         qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
         qc.invalidateQueries({ queryKey: ["like-counts"] }),
+        qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
       ]);
       toast(`Ya no estás apuntado a ${name}`);
     } catch {
@@ -157,6 +160,7 @@ function GroupsPage() {
         )}
       </section>
 
+      <SharedGroupsNotice userId={user.id} />
       <LocationMatches userId={user.id} />
 
       {pending.length > 0 && (

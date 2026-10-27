@@ -77,6 +77,7 @@ export function DeleteGroupButton({
         "member-counts",
         "like-counts",
         "location-matches",
+        "shared-groups",
       ].map((key) => qc.invalidateQueries({ queryKey: [key] })),
     );
   }

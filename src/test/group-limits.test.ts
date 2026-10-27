@@ -407,3 +407,39 @@ describe("creator-only custom group deletion", () => {
     await db.exec("ROLLBACK TO anon_delete; RELEASE anon_delete");
   });
 });
+
+describe("shared-group membership privacy", () => {
+  it("exposes co-members only in viewer-owned memberships and hides their unrelated groups", async () => {
+    const first = await createCustom(21, alice);
+    const second = await createCustom(22, alice);
+    const hidden = await createCustom(23, bob);
+    await createCustom(24, carol);
+    for (const id of [first, second]) {
+      const topic = (
+        await db.query<{ interest_id: string }>(
+          "select interest_id from public.groups where id=$1",
+          [id],
+        )
+      ).rows[0]!.interest_id;
+      await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+      await db.query(
+        "insert into public.user_interests(user_id,interest_id,reaction) values($1,$2,'like')",
+        [bob, topic],
+      );
+    }
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    const memberships = (
+      await db.query<{ group_id: string; user_id: string }>(
+        "select group_id,user_id from public.group_members",
+      )
+    ).rows;
+    expect(memberships.filter((m) => m.user_id === alice)).toHaveLength(2);
+    expect(memberships.filter((m) => m.user_id === bob)).toHaveLength(2);
+    expect(memberships.some((m) => m.group_id === hidden || m.user_id === carol)).toBe(false);
+    expect(
+      (await db.query<{ id: string }>("select id from public.profiles")).rows
+        .map((p) => p.id)
+        .sort(),
+    ).toEqual([alice, bob]);
+  });
+});

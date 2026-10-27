@@ -56,9 +56,14 @@ function InterestInvitation() {
     try {
       await reactToInterest(user.id, interestId, "like");
       await Promise.all(
-        ["my-reactions", "my-memberships", "groups", "like-counts", "member-counts"].map((key) =>
-          qc.invalidateQueries({ queryKey: [key] }),
-        ),
+        [
+          "my-reactions",
+          "my-memberships",
+          "groups",
+          "like-counts",
+          "member-counts",
+          "shared-groups",
+        ].map((key) => qc.invalidateQueries({ queryKey: [key] })),
       );
       toast.success(`Te has apuntado a ${interest.name}`);
       await navigate({ to: "/grupos" });

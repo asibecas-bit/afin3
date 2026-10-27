@@ -173,3 +173,53 @@ export const canDeleteGroupQuery = (userId: string, groupId: string) =>
       return data === true;
     },
   });
+
+export const sharedGroupsQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["shared-groups", userId],
+    queryFn: async () => {
+      const { allRows, sharedGroupsByPerson, sharedConnections } =
+        await import("@/lib/shared-groups");
+      const own = await allRows((from, to) =>
+        supabase
+          .from("group_members")
+          .select("group_id")
+          .eq("user_id", userId)
+          .order("group_id")
+          .range(from, to),
+      );
+      if (own.length < 2) return [];
+      const ownIds = new Set(own.map((r) => r.group_id));
+      const ids = [...ownIds];
+      const memberships: import("@/lib/shared-groups").SharedMembership[] = [];
+      for (let offset = 0; offset < ids.length; offset += 100) {
+        const chunk = ids.slice(offset, offset + 100);
+        memberships.push(
+          ...(await allRows((from, to) =>
+            supabase
+              .from("group_members")
+              .select("user_id,group_id,groups(name)")
+              .in("group_id", chunk)
+              .neq("user_id", userId)
+              .order("group_id")
+              .order("user_id")
+              .range(from, to),
+          )),
+        );
+      }
+      const people = sharedGroupsByPerson(userId, ownIds, memberships);
+      const personIds = [...people.keys()];
+      const profiles: { id: string; display_name: string }[] = [];
+      for (let offset = 0; offset < personIds.length; offset += 100) {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id,display_name")
+          .in("id", personIds.slice(offset, offset + 100));
+        if (error) throw error;
+        profiles.push(...data);
+      }
+      return sharedConnections(people, profiles);
+    },
+    // Also pick up joins/leaves by other people while the notice is on screen.
+    refetchInterval: 30_000,
+  });

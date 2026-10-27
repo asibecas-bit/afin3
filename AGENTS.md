@@ -21,3 +21,5 @@
 - Location preferences live in `location_preferences` with owner-only RLS, never on shared profiles. Keep geographic fields NULL for online-only preferences. `location_interest_matches` returns only aggregate interest counts for the caller's saved settings, excludes self, and does not change membership or imply city-exclusive chats.
 
 - Custom group deletion uses `delete_custom_group` with server-checked creator ownership from the private request registry and a matching-name confirmation. Delete the custom interest root atomically so chat, reactions and memberships cascade; keep the request tombstone to block resurrection by delayed creation retries. Do not grant direct catalog DELETE to clients.
+
+- Shared-group notices must only count distinct groups the viewer belongs to, exclude self, and resolve names under existing profile RLS. Keep the `shared-groups` cache invalidated by join/leave/create/delete. Never query someone's unrelated memberships or widen RLS for notices.

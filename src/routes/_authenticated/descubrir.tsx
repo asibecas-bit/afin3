@@ -96,6 +96,7 @@ function Discover() {
         await Promise.all([
           qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
           qc.invalidateQueries({ queryKey: ["like-counts"] }),
+          qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
           qc.invalidateQueries({ queryKey: ["groups"] }),
           qc.invalidateQueries({ queryKey: ["member-counts"] }),
           qc.invalidateQueries({ queryKey: ["my-memberships", user.id] }),

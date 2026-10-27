@@ -8,6 +8,7 @@ import { es } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { DeleteGroupButton } from "@/components/DeleteGroupButton";
+import { SharedGroupsNotice } from "@/components/SharedGroupsNotice";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { groupMeetingLabel } from "@/lib/custom-groups";
 import { reactionErrorMessage } from "@/lib/plans";
@@ -144,6 +145,7 @@ function GroupPage() {
       qc.invalidateQueries({ queryKey: ["messages", groupId] }),
       qc.invalidateQueries({ queryKey: ["member-counts"] }),
       qc.invalidateQueries({ queryKey: ["like-counts"] }),
+      qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
     ]);
   }
 
@@ -213,6 +215,8 @@ function GroupPage() {
           />
         </div>
       </div>
+
+      {isMember && <SharedGroupsNotice userId={user.id} groupId={groupId} />}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
         <section className="sticker flex h-[calc(100dvh-13.5rem)] min-h-[380px] flex-col overflow-hidden sm:h-[60vh] sm:min-h-[420px]">
