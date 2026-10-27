@@ -12,6 +12,8 @@ import { ModerationLink } from "@/components/ModerationLink";
 import { LocationSettings } from "@/components/LocationSettings";
 import { GroupAllowance } from "@/components/GroupAllowance";
 
+import { ProfileIntroduction } from "@/components/ProfileIntroduction";
+
 export const Route = createFileRoute("/_authenticated/cuenta")({
   head: () => ({ meta: [{ title: "Mi cuenta — afín" }] }),
   component: AccountPage,
@@ -124,6 +126,7 @@ function AccountPage() {
           <ModerationLink userId={user.id} />
         </div>
       </section>
+      <ProfileIntroduction userId={user.id} />
       <LocationSettings userId={user.id} />
       <section className="sticker mt-6 p-6">
         <h2 className="text-2xl font-bold">Tu plan</h2>

@@ -294,16 +294,25 @@ export type Database = {
       };
       profiles: {
         Row: {
+          availability: string[];
+          interest_tags: string[];
+          looking_for: string[];
           created_at: string;
           display_name: string;
           id: string;
         };
         Insert: {
+          availability?: string[];
+          interest_tags?: string[];
+          looking_for?: string[];
           created_at?: string;
           display_name?: string;
           id: string;
         };
         Update: {
+          availability?: string[];
+          interest_tags?: string[];
+          looking_for?: string[];
           created_at?: string;
           display_name?: string;
           id?: string;

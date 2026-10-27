@@ -29,6 +29,7 @@ beforeAll(async () => {
     "20261027174930_group_notifications_and_activities.sql",
     "20261027181931_notify_new_group_catalog.sql",
     "20261027183425_blocking_reporting_and_moderation.sql",
+    "20261027221452_brief_profile.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -822,5 +823,65 @@ describe("blocking and moderation security", () => {
     expect((await db.query("select * from public.moderation_reports('open',0)")).rows).toHaveLength(
       1,
     );
+  });
+});
+
+describe("brief profile privacy", () => {
+  it("keeps introductions owner-editable and readable only by co-members", async () => {
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true)`,
+    );
+    await db.query(
+      "update public.profiles set looking_for=ARRAY['Hacer planes'],interest_tags=ARRAY['Fotografía'],availability=ARRAY['Horario flexible'] where id=$1",
+      [alice],
+    );
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    expect(
+      (await db.query("select looking_for from public.profiles where id=$1", [alice])).rows,
+    ).toHaveLength(0);
+    await safetyGroup(80);
+    expect(
+      (
+        await db.query<{ looking_for: string[] }>(
+          "select looking_for from public.profiles where id=$1",
+          [alice],
+        )
+      ).rows[0]!.looking_for,
+    ).toEqual(["Hacer planes"]);
+    expect(
+      (
+        await db.query("update public.profiles set looking_for='{}' where id=$1 returning id", [
+          alice,
+        ])
+      ).rows,
+    ).toHaveLength(0);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    await db.query(
+      "update public.profiles set looking_for='{}',interest_tags='{}',availability='{}' where id=$1",
+      [alice],
+    );
+    expect(
+      (
+        await db.query<{ looking_for: string[] }>(
+          "select looking_for from public.profiles where id=$1",
+          [alice],
+        )
+      ).rows[0]!.looking_for,
+    ).toEqual([]);
+    await db.exec("SET LOCAL ROLE anon");
+    await expect(db.query("select looking_for from public.profiles")).rejects.toThrow(
+      /permission denied/,
+    );
+  });
+  it("rejects contact details or arbitrary values even outside the form", async () => {
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true)`,
+    );
+    await expect(
+      db.query(
+        "update public.profiles set interest_tags=ARRAY['test@example.invalid'] where id=$1",
+        [alice],
+      ),
+    ).rejects.toThrow(/check constraint/);
   });
 });

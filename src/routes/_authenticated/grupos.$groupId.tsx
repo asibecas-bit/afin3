@@ -1,3 +1,4 @@
+import { MemberIntroduction } from "@/components/ProfileIntroduction";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -337,10 +338,15 @@ function GroupPage() {
               {members.map((m) => (
                 <li key={m.id} className="flex items-center gap-3">
                   <PersonAvatar id={m.id} name={m.display_name} />
-                  <span className="font-semibold">
-                    {m.display_name}
-                    {m.id === user.id && <span className="text-muted-foreground"> (tú)</span>}
-                  </span>
+                  <div className="min-w-0 flex-1">
+                    <span className="font-semibold">
+                      {m.display_name}
+                      {m.id === user.id && <span className="text-muted-foreground"> (tú)</span>}
+                    </span>
+                    <div>
+                      <MemberIntroduction profile={m} />
+                    </div>
+                  </div>
                   {m.id !== user.id && (
                     <UserSafetyMenu
                       userId={user.id}
