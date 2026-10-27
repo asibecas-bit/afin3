@@ -25,6 +25,7 @@ beforeAll(async () => {
     "20261027161701_increase_free_and_pro_group_limits.sql",
     "20261027165800_add_private_location_preferences.sql",
     "20261027170801_create_custom_groups.sql",
+    "20261027172548_delete_owned_custom_groups.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -301,5 +302,108 @@ describe("custom group creation", () => {
     expect((await db.query("select count(*)::int as n from public.groups")).rows).toEqual([
       { n: 0 },
     ]);
+  });
+});
+
+describe("creator-only custom group deletion", () => {
+  it("removes the group, chat, topic and all reactions, freeing members' slots", async () => {
+    const id = await createCustom(11);
+    const interest = (
+      await db.query<{ interest_id: string }>("select interest_id from public.groups where id=$1", [
+        id,
+      ])
+    ).rows[0]!.interest_id;
+    await db.query("insert into public.messages(group_id,user_id,content) values($1,$2,'Hola')", [
+      id,
+      alice,
+    ]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    await db.query(
+      "insert into public.user_interests(user_id,interest_id,reaction) values($1,$2,'like')",
+      [bob, interest],
+    );
+    expect(
+      (await db.query("select public.can_delete_custom_group($1) as allowed", [id])).rows,
+    ).toEqual([{ allowed: false }]);
+    await db.exec("SAVEPOINT wrong_owner");
+    await expect(
+      db.query("select public.delete_custom_group($1,$2)", [id, "Fotografía al atardecer"]),
+    ).rejects.toThrow("AFIN_GROUP_DELETE_FORBIDDEN");
+    await db.exec(
+      `ROLLBACK TO wrong_owner; RELEASE wrong_owner; SELECT set_config('request.jwt.claim.sub','${alice}',true)`,
+    );
+    expect(
+      (await db.query("select public.can_delete_custom_group($1) as allowed", [id])).rows,
+    ).toEqual([{ allowed: true }]);
+    await db.query("select public.delete_custom_group($1,$2)", [id, "Fotografía al atardecer"]);
+    await db.exec("RESET ROLE");
+    for (const table of ["groups", "group_members", "messages", "user_interests"]) {
+      expect((await db.query(`select count(*)::int as n from public.${table}`)).rows).toEqual([
+        { n: 0 },
+      ]);
+    }
+    expect(
+      (await db.query("select id from public.interests where id=$1", [interest])).rows,
+    ).toEqual([]);
+    expect(
+      (
+        await db.query("select group_id from private.group_creation_requests where request_id=$1", [
+          id,
+        ])
+      ).rows,
+    ).toEqual([{ group_id: null }]);
+  });
+  it("requires the matching name on the server and allows a creator who already left to delete", async () => {
+    const id = await createCustom(12);
+    await db.exec("SAVEPOINT confirmation");
+    await expect(
+      db.query("select public.delete_custom_group($1,'wrong name')", [id]),
+    ).rejects.toThrow("AFIN_GROUP_CONFIRMATION");
+    await db.exec("ROLLBACK TO confirmation; RELEASE confirmation");
+    await db.query("update public.user_interests set reaction='pass' where user_id=$1", [alice]);
+    expect(
+      (await db.query("select public.can_delete_custom_group($1) as allowed", [id])).rows,
+    ).toEqual([{ allowed: true }]);
+    await db.query("select public.delete_custom_group($1,$2)", [id, "Fotografía al atardecer"]);
+    expect((await db.query("select id from public.groups where id=$1", [id])).rows).toEqual([]);
+  });
+  it("does not resurrect a deleted group when a creation request is replayed", async () => {
+    const id = await createCustom(13);
+    await db.query("select public.delete_custom_group($1,$2)", [id, "Fotografía al atardecer"]);
+    await db.exec("SAVEPOINT resurrection");
+    await expect(createCustom(13)).rejects.toThrow("AFIN_GROUP_ALREADY_DELETED");
+    await db.exec("ROLLBACK TO resurrection; RELEASE resurrection");
+    expect((await db.query("select count(*)::int as n from public.groups")).rows).toEqual([
+      { n: 0 },
+    ]);
+    await createCustom(14);
+  });
+  it("cannot delete automatic catalog groups", async () => {
+    await like(0, alice);
+    await like(0, bob);
+    await like(0, carol);
+    const id = (await db.query<{ id: string }>("select id from public.groups")).rows[0]!.id;
+    expect(
+      (await db.query("select public.can_delete_custom_group($1) as allowed", [id])).rows,
+    ).toEqual([{ allowed: false }]);
+    await db.exec("SAVEPOINT automatic");
+    await expect(
+      db.query("select public.delete_custom_group($1,'Senderismo')", [id]),
+    ).rejects.toThrow("AFIN_GROUP_DELETE_FORBIDDEN");
+    await db.exec("ROLLBACK TO automatic; RELEASE automatic");
+  });
+  it("denies anonymous deletion and callers with no user identity", async () => {
+    const id = await createCustom(15);
+    await db.exec("SELECT set_config('request.jwt.claim.sub','',true); SAVEPOINT missing_auth");
+    await expect(
+      db.query("select public.delete_custom_group($1,$2)", [id, "Fotografía al atardecer"]),
+    ).rejects.toThrow("AFIN_AUTH_REQUIRED");
+    await db.exec(
+      "ROLLBACK TO missing_auth; RELEASE missing_auth; RESET ROLE; SET LOCAL ROLE anon; SAVEPOINT anon_delete",
+    );
+    await expect(
+      db.query("select public.delete_custom_group($1,$2)", [id, "Fotografía al atardecer"]),
+    ).rejects.toThrow();
+    await db.exec("ROLLBACK TO anon_delete; RELEASE anon_delete");
   });
 });

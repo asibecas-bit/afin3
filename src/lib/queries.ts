@@ -161,3 +161,15 @@ export const locationMatchesQuery = (userId: string) =>
       return data;
     },
   });
+
+export const canDeleteGroupQuery = (userId: string, groupId: string) =>
+  queryOptions({
+    queryKey: ["can-delete-group", userId, groupId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("can_delete_custom_group", {
+        p_group_id: groupId,
+      });
+      if (error) throw error;
+      return data === true;
+    },
+  });

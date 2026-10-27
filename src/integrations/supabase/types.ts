@@ -246,6 +246,11 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      can_delete_custom_group: { Args: { p_group_id: string }; Returns: boolean };
+      delete_custom_group: {
+        Args: { p_group_id: string; p_confirmation: string };
+        Returns: boolean;
+      };
       create_custom_group: {
         Args: {
           p_request_id: string;

@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { DeleteGroupButton } from "@/components/DeleteGroupButton";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { groupMeetingLabel } from "@/lib/custom-groups";
 import { reactionErrorMessage } from "@/lib/plans";
@@ -185,24 +186,32 @@ function GroupPage() {
             {groupMeetingLabel(group)}
           </p>
         </div>
-        {isMember ? (
-          <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
-            <GroupInviteButton groupId={groupId} groupName={group.name} />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => changeMembership("pass")}
-              disabled={membershipBusy}
-              aria-label="Salir del grupo"
-            >
-              <LogOut /> <span className="hidden sm:inline">Salir</span>
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
+          {isMember ? (
+            <div className="flex items-center gap-2">
+              <GroupInviteButton groupId={groupId} groupName={group.name} />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => changeMembership("pass")}
+                disabled={membershipBusy}
+                aria-label="Salir del grupo"
+              >
+                <LogOut /> <span className="hidden sm:inline">Salir</span>
+              </Button>
+            </div>
+          ) : (
+            <Button onClick={() => changeMembership("like")} disabled={membershipBusy}>
+              <Plus /> Unirme
             </Button>
-          </div>
-        ) : (
-          <Button onClick={() => changeMembership("like")} disabled={membershipBusy}>
-            <Plus /> Unirme
-          </Button>
-        )}
+          )}
+          <DeleteGroupButton
+            userId={user.id}
+            groupId={groupId}
+            interestId={group.interest_id}
+            groupName={group.name}
+          />
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_260px]">

@@ -211,7 +211,13 @@ function GroupsPage() {
                 <div key={g.id} className="sticker flex items-center gap-3 p-4">
                   <span className="text-3xl">{i?.emoji}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold">{g.name}</p>
+                    <Link
+                      to="/grupos/$groupId"
+                      params={{ groupId: g.id }}
+                      className="block truncate font-bold underline-offset-4 hover:underline"
+                    >
+                      {g.name}
+                    </Link>
                     <p className="text-xs text-muted-foreground">
                       {memberCounts[g.id] ?? 0} miembros
                     </p>
