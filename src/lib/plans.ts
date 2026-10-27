@@ -57,6 +57,13 @@ export const GROUP_LIMIT_MESSAGE =
   "Has alcanzado el límite de grupos de tu plan. Sal de un grupo o retira un interés en formación desde Mis grupos para liberar una plaza.";
 
 export function reactionErrorMessage(error: unknown, fallback: string) {
+  if (
+    error &&
+    typeof error === "object" &&
+    "message" in error &&
+    error.message === "AFIN_GROUP_BANNED"
+  )
+    return "Tu acceso a este grupo ha sido restringido por moderación.";
   return error &&
     typeof error === "object" &&
     "message" in error &&

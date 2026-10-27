@@ -62,6 +62,7 @@ export const memberCountsQuery = queryOptions({
 
 export const myMembershipsQuery = (userId: string) =>
   queryOptions({
+    refetchInterval: 30000,
     queryKey: ["my-memberships", userId],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -75,6 +76,7 @@ export const myMembershipsQuery = (userId: string) =>
 
 export const groupMembersQuery = (groupId: string) =>
   queryOptions({
+    refetchInterval: 30000,
     queryKey: ["group-members", groupId],
     queryFn: async () => {
       const { data: members, error } = await supabase
@@ -97,6 +99,7 @@ export const groupMembersQuery = (groupId: string) =>
 
 export const messagesQuery = (groupId: string) =>
   queryOptions({
+    refetchInterval: 15000,
     queryKey: ["messages", groupId],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -208,7 +211,17 @@ export const sharedGroupsQuery = (userId: string) =>
           )),
         );
       }
-      const people = sharedGroupsByPerson(userId, ownIds, memberships);
+      const { data: blocks, error: blockError } = await supabase
+        .from("user_blocks")
+        .select("blocked_id")
+        .eq("blocker_id", userId);
+      if (blockError) throw blockError;
+      const blockedIds = new Set(blocks.map((b) => b.blocked_id));
+      const people = sharedGroupsByPerson(
+        userId,
+        ownIds,
+        memberships.filter((m) => !blockedIds.has(m.user_id)),
+      );
       const personIds = [...people.keys()];
       const profiles: { id: string; display_name: string }[] = [];
       for (let offset = 0; offset < personIds.length; offset += 100) {

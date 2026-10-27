@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "@tanstack/react-router";
 import { CalendarPlus, MapPin } from "lucide-react";
 import { toast } from "sonner";
@@ -17,10 +17,13 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { activitiesQuery } from "@/lib/notifications";
+import { myBlocksQuery } from "@/lib/safety";
 import { newRequestId } from "@/lib/ids";
 
 export function GroupActivities({ userId, groupId }: { userId: string; groupId: string }) {
   const query = useInfiniteQuery(activitiesQuery(groupId));
+  const blocks = useQuery(myBlocksQuery(userId));
+  const blocked = new Set(blocks.data?.map((b) => b.blocked_id));
   const hash = useLocation({ select: (location) => location.hash });
   const lastScrolled = useRef("");
   useEffect(() => {
@@ -102,7 +105,9 @@ export function GroupActivities({ userId, groupId }: { userId: string; groupId: 
       setBusy(false);
     }
   }
-  const rows = [...new Map(query.data?.pages.flat().map((a) => [a.id, a])).values()];
+  const rows = [...new Map(query.data?.pages.flat().map((a) => [a.id, a])).values()].filter(
+    (a) => !a.created_by || !blocked.has(a.created_by),
+  );
   return (
     <section className="sticker grid gap-4 p-4 sm:p-5" aria-label="Actividades del grupo">
       <div className="flex flex-wrap items-center justify-between gap-3">

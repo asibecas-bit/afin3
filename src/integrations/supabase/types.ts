@@ -8,6 +8,22 @@ export type Database = {
   };
   public: {
     Tables: {
+      user_blocks: {
+        Row: { blocker_id: string; blocked_id: string; blocked_name: string; created_at: string };
+        Insert: {
+          blocker_id: string;
+          blocked_id: string;
+          blocked_name: string;
+          created_at?: string;
+        };
+        Update: {
+          blocker_id?: string;
+          blocked_id?: string;
+          blocked_name?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       activities: {
         Row: {
           id: string;
@@ -51,6 +67,7 @@ export type Database = {
       };
       notifications: {
         Row: {
+          actor_id: string | null;
           id: string;
           recipient_id: string;
           group_id: string;
@@ -60,6 +77,7 @@ export type Database = {
           read_at: string | null;
         };
         Insert: {
+          actor_id?: string | null;
           id?: string;
           recipient_id: string;
           group_id: string;
@@ -69,6 +87,7 @@ export type Database = {
           read_at?: string | null;
         };
         Update: {
+          actor_id?: string | null;
           id?: string;
           recipient_id?: string;
           group_id?: string;
@@ -237,6 +256,7 @@ export type Database = {
       };
       messages: {
         Row: {
+          removed_at: string | null;
           content: string;
           created_at: string;
           group_id: string;
@@ -245,6 +265,7 @@ export type Database = {
           user_id: string | null;
         };
         Insert: {
+          removed_at?: string | null;
           content: string;
           created_at?: string;
           group_id: string;
@@ -253,6 +274,7 @@ export type Database = {
           user_id?: string | null;
         };
         Update: {
+          removed_at?: string | null;
           content?: string;
           created_at?: string;
           group_id?: string;
@@ -325,6 +347,61 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      moderation_bans: {
+        Args: { p_offset: number };
+        Returns: {
+          group_id: string;
+          user_id: string;
+          group_name: string;
+          target_name: string;
+          created_at: string;
+        }[];
+      };
+      lift_group_ban: { Args: { p_group: string; p_target: string }; Returns: boolean };
+      has_blocked: { Args: { p_target: string }; Returns: boolean };
+      set_user_block: { Args: { p_target: string; p_block: boolean }; Returns: boolean };
+      moderation_access: { Args: never; Returns: boolean };
+      group_moderation_access: { Args: { p_group: string }; Returns: boolean };
+      report_user: {
+        Args: {
+          p_group: string;
+          p_target: string | null;
+          p_message: string | null;
+          p_reason: string;
+          p_details: string;
+        };
+        Returns: string;
+      };
+      my_safety_reports: {
+        Args: never;
+        Returns: {
+          id: string;
+          group_name: string;
+          reason: string;
+          status: string;
+          created_at: string;
+        }[];
+      };
+      moderation_reports: {
+        Args: { p_status: string; p_offset: number };
+        Returns: {
+          id: string;
+          target_id: string | null;
+          group_id: string | null;
+          message_id: string | null;
+          group_name: string;
+          target_name: string;
+          message_snapshot: string | null;
+          reason: string;
+          details: string;
+          status: string;
+          created_at: string;
+        }[];
+      };
+      review_safety_report: {
+        Args: { p_report: string; p_action: string; p_notes: string };
+        Returns: boolean;
+      };
       can_delete_custom_group: { Args: { p_group_id: string }; Returns: boolean };
       delete_custom_group: {
         Args: { p_group_id: string; p_confirmation: string };

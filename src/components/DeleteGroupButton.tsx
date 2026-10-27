@@ -103,7 +103,8 @@ export function DeleteGroupButton({
           <DialogDescription>
             Se eliminarán definitivamente el grupo y todos sus mensajes para todas las personas. Se
             quitará de los intereses y se liberará la plaza que ocupa en los planes de sus miembros.
-            Esta acción no se puede deshacer.
+            Las copias incluidas en denuncias podrán conservarse para revisión de moderación. Esta
+            acción no se puede deshacer.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={remove} className="grid gap-4">

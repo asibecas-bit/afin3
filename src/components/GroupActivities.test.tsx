@@ -9,6 +9,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 function setup() {
   const c = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+  c.setQueryData(["my-blocks", "viewer"], []);
   c.setQueryData(["activities", "group"], { pages: [[]], pageParams: [0] });
   vi.spyOn(c, "invalidateQueries").mockResolvedValue();
   render(

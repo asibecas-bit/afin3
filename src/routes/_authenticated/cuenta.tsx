@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { effectivePlan, plans } from "@/lib/plans";
 import { mySubscriptionQuery } from "@/lib/queries";
+import { ModerationLink } from "@/components/ModerationLink";
 import { LocationSettings } from "@/components/LocationSettings";
 import { GroupAllowance } from "@/components/GroupAllowance";
 
@@ -110,6 +111,18 @@ function AccountPage() {
             </Button>
           </form>
         )}
+      </section>
+      <section className="sticker mt-6 grid gap-4 p-6">
+        <h2 className="text-2xl font-bold">Seguridad y convivencia</h2>
+        <p className="text-sm text-muted-foreground">
+          Gestiona tus bloqueos y consulta el estado de tus denuncias.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline">
+            <Link to="/seguridad">Bloqueos y denuncias</Link>
+          </Button>
+          <ModerationLink userId={user.id} />
+        </div>
       </section>
       <LocationSettings userId={user.id} />
       <section className="sticker mt-6 p-6">

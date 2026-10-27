@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, LogOut, Plus, Send } from "lucide-react";
 import { toast } from "sonner";
@@ -10,6 +10,9 @@ import { Button } from "@/components/ui/button";
 import { DeleteGroupButton } from "@/components/DeleteGroupButton";
 import { SharedGroupsNotice } from "@/components/SharedGroupsNotice";
 import { GroupActivities } from "@/components/GroupActivities";
+import { UserSafetyMenu } from "@/components/UserSafetyMenu";
+import { ModerationLink } from "@/components/ModerationLink";
+import { myBlocksQuery } from "@/lib/safety";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { groupMeetingLabel } from "@/lib/custom-groups";
 import { reactionErrorMessage } from "@/lib/plans";
@@ -78,6 +81,11 @@ function GroupPage() {
   const { data: memberships } = useSuspenseQuery(myMembershipsQuery(user.id));
   const { data: members } = useSuspenseQuery(groupMembersQuery(groupId));
   const { data: messages } = useSuspenseQuery(messagesQuery(groupId));
+  const blocks = useQuery(myBlocksQuery(user.id));
+  const blocked = new Set(blocks.data?.map((b) => b.blocked_id));
+  const blockedRef = useRef(blocked);
+  blockedRef.current = blocked;
+  const visibleMessages = messages.filter((m) => !m.user_id || !blocked.has(m.user_id));
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [membershipBusy, setMembershipBusy] = useState(false);
@@ -95,6 +103,7 @@ function GroupPage() {
         { event: "INSERT", schema: "public", table: "messages", filter: `group_id=eq.${groupId}` },
         (payload) => {
           const msg = payload.new as Message;
+          if (msg.user_id && blockedRef.current.has(msg.user_id)) return;
           qc.setQueryData<Message[]>(["messages", groupId], (old = []) =>
             old.some((m) => m.id === msg.id) ? old : [...old, msg],
           );
@@ -102,6 +111,16 @@ function GroupPage() {
             qc.invalidateQueries({ queryKey: ["group-members", groupId] });
           }
         },
+      )
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "messages", filter: `group_id=eq.${groupId}` },
+        () => qc.invalidateQueries({ queryKey: ["messages", groupId] }),
+      )
+      .on(
+        "postgres_changes",
+        { event: "DELETE", schema: "public", table: "messages", filter: `group_id=eq.${groupId}` },
+        () => qc.invalidateQueries({ queryKey: ["messages", groupId] }),
       )
       .subscribe();
     return () => {
@@ -212,6 +231,7 @@ function GroupPage() {
               <Plus /> Unirme
             </Button>
           )}
+          <ModerationLink userId={user.id} groupId={groupId} />
           <DeleteGroupButton
             userId={user.id}
             groupId={groupId}
@@ -229,12 +249,12 @@ function GroupPage() {
           {isMember ? (
             <>
               <div className="flex-1 space-y-3 overflow-y-auto p-3 sm:p-5">
-                {messages.length === 0 && (
+                {visibleMessages.length === 0 && (
                   <p className="py-10 text-center text-muted-foreground">
                     Nadie ha escrito todavía. ¡Rompe el hielo!
                   </p>
                 )}
-                {messages.map((m) => {
+                {visibleMessages.map((m) => {
                   if (m.is_system) {
                     return (
                       <div key={m.id} className="flex justify-center">
@@ -256,6 +276,15 @@ function GroupPage() {
                         <p className="mb-0.5 text-xs text-muted-foreground">
                           {mineMsg ? "Tú" : name} ·{" "}
                           {format(new Date(m.created_at), "HH:mm", { locale: es })}
+                          {!mineMsg && !m.removed_at && (
+                            <UserSafetyMenu
+                              userId={user.id}
+                              targetId={m.user_id}
+                              targetName={name}
+                              groupId={groupId}
+                              messageId={m.id}
+                            />
+                          )}
                         </p>
                         <p
                           className={`inline-block whitespace-pre-wrap break-words rounded-2xl border-2 border-ink px-4 py-2 text-left ${
@@ -312,6 +341,14 @@ function GroupPage() {
                     {m.display_name}
                     {m.id === user.id && <span className="text-muted-foreground"> (tú)</span>}
                   </span>
+                  {m.id !== user.id && (
+                    <UserSafetyMenu
+                      userId={user.id}
+                      targetId={m.id}
+                      targetName={m.display_name}
+                      groupId={groupId}
+                    />
+                  )}
                 </li>
               ))}
             </ul>

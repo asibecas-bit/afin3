@@ -28,6 +28,7 @@ beforeAll(async () => {
     "20261027172548_delete_owned_custom_groups.sql",
     "20261027174930_group_notifications_and_activities.sql",
     "20261027181931_notify_new_group_catalog.sql",
+    "20261027183425_blocking_reporting_and_moderation.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -618,5 +619,208 @@ describe("new-group catalog notifications", () => {
       { kind: "group_created", n: 1 },
       { kind: "group_ready", n: 3 },
     ]);
+  });
+});
+
+async function safetyGroup(index: number) {
+  const id = await createCustom(index, alice);
+  const interest = (
+    await db.query<{ interest_id: string }>("select interest_id from public.groups where id=$1", [
+      id,
+    ])
+  ).rows[0]!.interest_id;
+  for (const user of [bob, carol]) {
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${user}',true)`);
+    await db.query(
+      "insert into public.user_interests(user_id,interest_id,reaction) values($1,$2,'like')",
+      [user, interest],
+    );
+  }
+  await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+  const message = (
+    await db.query<{ id: string }>(
+      "insert into public.messages(group_id,user_id,content) values($1,$2,'Contenido de prueba') returning id",
+      [id, bob],
+    )
+  ).rows[0]!.id;
+  return { id, interest, message };
+}
+describe("blocking and moderation security", () => {
+  it("hides blocked messages and activities, suppresses notices and keeps the block list private", async () => {
+    const { id, message } = await safetyGroup(51);
+    await db.query(
+      "insert into public.activities(group_id,created_by,title,starts_at,place) values($1,$2,'Actividad',now()+interval '1 day','Plaza')",
+      [id, bob],
+    );
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    await db.query("select public.set_user_block($1,true)", [bob]);
+    expect((await db.query("select id from public.messages where id=$1", [message])).rows).toEqual(
+      [],
+    );
+    expect((await db.query("select id from public.activities")).rows).toEqual([]);
+    expect(
+      (await db.query("select id from public.notifications where kind in ('message','activity')"))
+        .rows,
+    ).toEqual([]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    expect((await db.query("select * from public.user_blocks")).rows).toEqual([]);
+    await db.query(
+      "insert into public.messages(group_id,user_id,content) values($1,$2,'Otro mensaje')",
+      [id, bob],
+    );
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    expect(
+      (await db.query("select id from public.notifications where kind='message'")).rows,
+    ).toEqual([]);
+    await db.query("select public.set_user_block($1,false)", [bob]);
+    expect(
+      (await db.query("select id from public.messages where id=$1", [message])).rows,
+    ).toHaveLength(1);
+  });
+  it("requires shared membership to block and rejects self-blocks", async () => {
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true); SAVEPOINT badblock`,
+    );
+    await expect(db.query("select public.set_user_block($1,true)", [bob])).rejects.toThrow(
+      "AFIN_NOT_SHARED_MEMBER",
+    );
+    await db.exec("ROLLBACK TO badblock; RELEASE badblock; SAVEPOINT selfblock");
+    await expect(db.query("select public.set_user_block($1,true)", [alice])).rejects.toThrow(
+      "AFIN_INVALID_BLOCK",
+    );
+    await db.exec("ROLLBACK TO selfblock; RELEASE selfblock");
+  });
+  it("deduplicates open reports, validates message authors and hides reporter identity from group moderators", async () => {
+    const { id, message } = await safetyGroup(52);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    const args = [id, bob, message, "harassment", "Detalle de prueba"];
+    const report = (
+      await db.query<{ id: string }>("select public.report_user($1,$2,$3,$4,$5) as id", args)
+    ).rows[0]!.id;
+    expect(
+      (await db.query<{ id: string }>("select public.report_user($1,$2,$3,$4,$5) as id", args))
+        .rows[0]!.id,
+    ).toBe(report);
+    await db.exec("SAVEPOINT wrongtarget");
+    await expect(
+      db.query("select public.report_user($1,$2,$3,$4,$5)", [id, alice, message, "spam", ""]),
+    ).rejects.toThrow("AFIN_REPORT_TARGET_MISMATCH");
+    await db.exec(
+      `ROLLBACK TO wrongtarget; RELEASE wrongtarget; SELECT set_config('request.jwt.claim.sub','${bob}',true)`,
+    );
+    expect((await db.query("select * from public.moderation_reports('all',0)")).rows).toEqual([]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    const rows = (await db.query("select * from public.moderation_reports('open',0)")).rows;
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).not.toHaveProperty("reporter_id");
+    expect(rows[0]).toHaveProperty("message_snapshot", "Contenido de prueba");
+  });
+  it("allows only authorized moderators to redact messages and records the action", async () => {
+    const { id, message } = await safetyGroup(53);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    const report = (
+      await db.query<{ id: string }>("select public.report_user($1,$2,$3,'spam','') as id", [
+        id,
+        bob,
+        message,
+      ])
+    ).rows[0]!.id;
+    await db.exec(
+      `SELECT set_config('request.jwt.claim.sub','${bob}',true); SAVEPOINT unauthorized`,
+    );
+    await expect(
+      db.query("select public.review_safety_report($1,'remove_message','')", [report]),
+    ).rejects.toThrow("AFIN_MODERATION_FORBIDDEN");
+    await db.exec(
+      `ROLLBACK TO unauthorized; RELEASE unauthorized; SELECT set_config('request.jwt.claim.sub','${alice}',true)`,
+    );
+    await db.query("select public.review_safety_report($1,'remove_message','Revisado')", [report]);
+    expect(
+      (await db.query("select content from public.messages where id=$1", [message])).rows,
+    ).toEqual([{ content: "Mensaje retirado por moderación" }]);
+    await db.exec("RESET ROLE");
+    expect(
+      (
+        await db.query(
+          "select count(*)::int as n from private.moderation_actions where report_id=$1",
+          [report],
+        )
+      ).rows,
+    ).toEqual([{ n: 1 }]);
+    expect(
+      (
+        await db.query("select message_snapshot,status from private.safety_reports where id=$1", [
+          report,
+        ])
+      ).rows,
+    ).toEqual([{ message_snapshot: "Contenido de prueba", status: "actioned" }]);
+  });
+  it("bans a member through the reaction workflow and prevents rejoining without consuming a slot", async () => {
+    const { id, interest } = await safetyGroup(54);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    const report = (
+      await db.query<{ id: string }>(
+        "select public.report_user($1,$2,null,'harassment','') as id",
+        [id, bob],
+      )
+    ).rows[0]!.id;
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    await db.query("select public.review_safety_report($1,'ban_member','Revisado')", [report]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    expect(
+      (await db.query("select group_id from public.group_members where group_id=$1", [id])).rows,
+    ).toEqual([]);
+    expect(
+      (
+        await db.query("select reaction from public.user_interests where interest_id=$1", [
+          interest,
+        ])
+      ).rows,
+    ).toEqual([{ reaction: "pass" }]);
+    await db.exec("SAVEPOINT banned");
+    await expect(
+      db.query("update public.user_interests set reaction='like' where interest_id=$1", [interest]),
+    ).rejects.toThrow("AFIN_GROUP_BANNED");
+    await db.exec("ROLLBACK TO banned; RELEASE banned");
+    await db.exec(
+      `SELECT set_config('request.jwt.claim.sub','${carol}',true); SAVEPOINT unauthorized_lift`,
+    );
+    await expect(db.query("select public.lift_group_ban($1,$2)", [id, bob])).rejects.toThrow(
+      "AFIN_MODERATION_FORBIDDEN",
+    );
+    await db.exec(
+      `ROLLBACK TO unauthorized_lift; RELEASE unauthorized_lift; SELECT set_config('request.jwt.claim.sub','${alice}',true)`,
+    );
+    expect((await db.query("select * from public.moderation_bans(0)")).rows).toHaveLength(1);
+    await db.query("select public.lift_group_ban($1,$2)", [id, bob]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    await db.query("update public.user_interests set reaction='like' where interest_id=$1", [
+      interest,
+    ]);
+    expect(
+      (
+        await db.query(
+          "select group_id from public.group_members where group_id=$1 and user_id=$2",
+          [id, bob],
+        )
+      ).rows,
+    ).toHaveLength(1);
+  });
+  it("routes reports against group creators to platform moderators and prevents user-controlled role grants", async () => {
+    const { id } = await safetyGroup(55);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    await db.query("select public.report_user($1,$2,null,'unsafe','')", [id, alice]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    expect((await db.query("select * from public.moderation_reports('open',0)")).rows).toEqual([]);
+    await db.exec("SAVEPOINT promote");
+    await expect(
+      db.query("insert into private.app_moderators(user_id) values($1)", [carol]),
+    ).rejects.toThrow();
+    await db.exec(
+      `ROLLBACK TO promote; RELEASE promote; RESET ROLE; INSERT INTO private.app_moderators(user_id) VALUES('${bob}'); SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${bob}',true)`,
+    );
+    expect((await db.query("select * from public.moderation_reports('open',0)")).rows).toHaveLength(
+      1,
+    );
   });
 });
