@@ -4,9 +4,13 @@ export const plans = [
     name: "Gratuita",
     monthlyCents: 0,
     yearlyCents: 0,
-    groupLimit: 1,
+    groupLimit: 3,
     description: "Empieza a encontrar tu gente.",
-    features: ["Crear o participar en 1 grupo", "Descubrir intereses", "Chat en tu grupo"],
+    features: [
+      "Crear o participar en hasta 3 grupos",
+      "Descubrir intereses",
+      "Chat en todos tus grupos",
+    ],
     available: true,
   },
   {
@@ -14,10 +18,10 @@ export const plans = [
     name: "Pro",
     monthlyCents: 100,
     yearlyCents: 1000,
-    groupLimit: 3,
+    groupLimit: 5,
     description: "Más grupos para compartir tus aficiones.",
     features: [
-      "Crear o participar en hasta 3 grupos",
+      "Crear o participar en hasta 5 grupos",
       "Descubrir intereses",
       "Chat en todos tus grupos",
     ],

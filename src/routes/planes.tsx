@@ -30,8 +30,8 @@ export function PlansPage() {
         </span>
         <h1 className="mt-6 text-4xl font-extrabold sm:text-6xl">Tu gente empieza aquí.</h1>
         <p className="mt-4 text-muted-foreground">
-          Un grupo para empezar, tres para descubrir más o todos los que quieras. Elige el ritmo que
-          va contigo.
+          Tres grupos para empezar, cinco para descubrir más o todos los que quieras. Elige el ritmo
+          que va contigo.
         </p>
       </div>
       <div className="mb-8 flex justify-center" role="group" aria-label="Periodo de facturación">

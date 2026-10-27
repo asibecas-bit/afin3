@@ -17,7 +17,7 @@
 - [x] Configurar URL de recuperación y verificar emails reales
 - [ ] Configurar y verificar Google OAuth en el backend independiente
 - [ ] Revisar visualmente en móvil y escritorio
-- [x] Definir precios y límites: Gratuita 1 grupo, Pro 3, Premium ilimitados
+- [x] Definir precios y límites: Gratuita 3 grupos, Pro 5, Premium ilimitados
 - [ ] Integrar pagos y validar suscripciones en servidor mediante webhooks
 - [x] Backend independiente y compilación sin paquetes de Lovable
 - [x] Site URL y retornos de acceso configurados para la nueva dirección

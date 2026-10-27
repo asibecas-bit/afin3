@@ -28,7 +28,7 @@ export function GroupAllowance({ userId }: { userId: string }) {
         {plan.name} ·{" "}
         {plan.groupLimit === null
           ? `${used} grupos · sin límite`
-          : `${used} de ${plan.groupLimit} ${plan.groupLimit === 1 ? "grupo" : "grupos"}`}
+          : `${used} de ${plan.groupLimit} grupos`}
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
         Los grupos en formación también ocupan una plaza. Puedes liberarla saliendo de un grupo o

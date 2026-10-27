@@ -20,7 +20,7 @@ Variables públicas del cliente: `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABL
 
 ## Cuentas y planes
 
-- `/planes`: comparación pública. Gratuita incluye 1 grupo; Pro hasta 3 (1 €/mes o 10 €/año); Premium sin límite (3 €/mes o 30 €/año). Hay selector mensual/anual. Pro y Premium siguen sin checkout ni cobros. Los intereses en formación reservan plaza.
+- `/planes`: comparación pública. Gratuita incluye hasta 3 grupos; Pro hasta 5 (1 €/mes o 10 €/año); Premium sin límite (3 €/mes o 30 €/año). Hay selector mensual/anual. Pro y Premium siguen sin checkout ni cobros. Los intereses en formación reservan plaza.
 - `/cuenta`: perfil editable y consulta de la suscripción propia. La página muestra un error si no puede consultar el plan.
 - `/recuperar` y `/restablecer`: solicitud de enlace y actualización de contraseña.
 

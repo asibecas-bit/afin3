@@ -18,7 +18,7 @@ El registro por email está habilitado y requiere confirmación. Se verificó me
 
 El acceso usa directamente Supabase Auth. Google está deshabilitado en la interfaz mientras el proveedor no esté configurado. No se han trasladado usuarios, contraseñas ni chats del proyecto anterior.
 
-Las cuentas nuevas reciben `free`, incluso si incluyen un plan de pago en los metadatos de registro. La tabla de suscripciones no admite escrituras de usuarios autenticados. Gratuita permite 1 grupo; Pro hasta 3, por 1 €/mes o 10 €/año; Premium sin límite, por 3 €/mes o 30 €/año. Los pagos no están activos y el cliente no puede asignarse planes de pago.
+Las cuentas nuevas reciben `free`, incluso si incluyen un plan de pago en los metadatos de registro. La tabla de suscripciones no admite escrituras de usuarios autenticados. Gratuita permite hasta 3 grupos; Pro hasta 5, por 1 €/mes o 10 €/año; Premium sin límite, por 3 €/mes o 30 €/año. Los pagos no están activos y el cliente no puede asignarse planes de pago.
 
 ## Validación realizada
 
