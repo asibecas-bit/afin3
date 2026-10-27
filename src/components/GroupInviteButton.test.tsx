@@ -16,6 +16,15 @@ afterEach(() => {
 });
 
 describe("group invitation sharing", () => {
+  it("copies a stable interest invitation before a group exists", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    render(<GroupInviteButton interestId={groupId} groupName="Fotografía" />);
+    fireEvent.click(screen.getByRole("button", { name: "Invitar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Copiar enlace" }));
+    await screen.findByRole("button", { name: "Enlace copiado" });
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/intereses/${groupId}`);
+  });
   it("copies a plain group link without the current auth query or hash", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal("navigator", { clipboard: { writeText } });

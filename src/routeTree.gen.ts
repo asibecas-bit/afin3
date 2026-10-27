@@ -19,6 +19,7 @@ import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedDescubrirRouteImport } from './routes/_authenticated/descubrir'
 import { Route as AuthenticatedGruposIndexRouteImport } from './routes/_authenticated/grupos.index'
 import { Route as AuthenticatedGruposGroupIdRouteImport } from './routes/_authenticated/grupos.$groupId'
+import { Route as AuthenticatedInteresesInterestIdRouteImport } from './routes/_authenticated/intereses.$interestId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -71,6 +72,12 @@ const AuthenticatedGruposGroupIdRoute =
     path: '/grupos/$groupId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedInteresesInterestIdRoute =
+  AuthenticatedInteresesInterestIdRouteImport.update({
+    id: '/intereses/$interestId',
+    path: '/intereses/$interestId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos/': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRoutesByTo {
@@ -92,6 +100,7 @@ export interface FileRoutesByTo {
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRoutesById {
@@ -105,6 +114,7 @@ export interface FileRoutesById {
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/descubrir': typeof AuthenticatedDescubrirRoute
   '/_authenticated/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/_authenticated/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/_authenticated/grupos/': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRouteTypes {
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/cuenta'
     | '/descubrir'
     | '/grupos/$groupId'
+    | '/intereses/$interestId'
     | '/grupos/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/cuenta'
     | '/descubrir'
     | '/grupos/$groupId'
+    | '/intereses/$interestId'
     | '/grupos'
   id:
     | '__root__'
@@ -141,6 +153,7 @@ export interface FileRouteTypes {
     | '/_authenticated/cuenta'
     | '/_authenticated/descubrir'
     | '/_authenticated/grupos/$groupId'
+    | '/_authenticated/intereses/$interestId'
     | '/_authenticated/grupos/'
   fileRoutesById: FileRoutesById
 }
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGruposGroupIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/intereses/$interestId': {
+      id: '/_authenticated/intereses/$interestId'
+      path: '/intereses/$interestId'
+      fullPath: '/intereses/$interestId'
+      preLoaderRoute: typeof AuthenticatedInteresesInterestIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -232,6 +252,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedDescubrirRoute: typeof AuthenticatedDescubrirRoute
   AuthenticatedGruposGroupIdRoute: typeof AuthenticatedGruposGroupIdRoute
+  AuthenticatedInteresesInterestIdRoute: typeof AuthenticatedInteresesInterestIdRoute
   AuthenticatedGruposIndexRoute: typeof AuthenticatedGruposIndexRoute
 }
 
@@ -239,6 +260,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedDescubrirRoute: AuthenticatedDescubrirRoute,
   AuthenticatedGruposGroupIdRoute: AuthenticatedGruposGroupIdRoute,
+  AuthenticatedInteresesInterestIdRoute: AuthenticatedInteresesInterestIdRoute,
   AuthenticatedGruposIndexRoute: AuthenticatedGruposIndexRoute,
 }
 

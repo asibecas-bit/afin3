@@ -12,7 +12,15 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-export function GroupInviteButton({ groupId, groupName }: { groupId: string; groupName: string }) {
+export function GroupInviteButton({
+  groupId,
+  interestId,
+  groupName,
+}: {
+  groupId?: string;
+  interestId?: string;
+  groupName: string;
+}) {
   const inputId = useId();
   const input = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState("");
@@ -25,7 +33,10 @@ export function GroupInviteButton({ groupId, groupName }: { groupId: string; gro
   function changeOpen(value: boolean) {
     if (value) {
       // A plain group URL, never the current location's auth tokens or query string.
-      setUrl(new URL(`/grupos/${encodeURIComponent(groupId)}`, window.location.origin).href);
+      const path = interestId
+        ? `/intereses/${encodeURIComponent(interestId)}`
+        : `/grupos/${encodeURIComponent(groupId!)}`;
+      setUrl(new URL(path, window.location.origin).href);
       setCanShare(typeof navigator.share === "function");
       setCopied(false);
       setNotice("");

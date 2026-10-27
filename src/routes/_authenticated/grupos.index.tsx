@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Plus, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { GroupAllowance } from "@/components/GroupAllowance";
 import { reactionErrorMessage } from "@/lib/plans";
 import { groupProgress, progressLabel } from "@/lib/groups";
@@ -160,7 +161,7 @@ function GroupsPage() {
               const likes = likeCounts[i.id] ?? 0;
               const p = groupProgress(likes);
               return (
-                <div key={i.id} className="sticker flex items-center gap-4 p-4">
+                <div key={i.id} className="sticker flex flex-wrap items-center gap-4 p-4">
                   <span className="text-4xl">{i.emoji}</span>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{i.name}</p>
@@ -169,15 +170,18 @@ function GroupsPage() {
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{progressLabel(likes)}</p>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={joining === i.id}
-                    onClick={() => withdraw(i.id, i.name)}
-                    aria-label={`Quitarme de ${i.name}`}
-                  >
-                    <X /> Quitarme
-                  </Button>
+                  <div className="flex w-full justify-end gap-2">
+                    <GroupInviteButton interestId={i.id} groupName={i.name} />
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={joining === i.id}
+                      onClick={() => withdraw(i.id, i.name)}
+                      aria-label={`Quitarme de ${i.name}`}
+                    >
+                      <X /> Quitarme
+                    </Button>
+                  </div>
                 </div>
               );
             })}
