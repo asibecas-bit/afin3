@@ -1,26 +1,52 @@
-# Kindred Interest Circles
+# afín — Kindred Interest Circles
 
-crea una pp que a traves de las intercciones de los usuarios , se creen grupos de gente con un mismo inters. Q
+Aplicación para descubrir aficiones, formar grupos automáticamente cuando coinciden tres personas y conversar en sus chats.
 
-This project was built with [Lovable](https://lovable.dev).
+## Desarrollo desde el repositorio
 
-**Live app**: https://kindred-interest-circles.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/afeb96d3-5595-5dea-a9a4-d52dc8b96300).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+No es necesario usar el editor ni créditos de Lovable para modificar y probar este código.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm ci
+npm run dev -- --host 127.0.0.1
+npm test
+npx tsc --noEmit
+npm run build
 ```
+
+La rama utiliza el proyecto Supabase independiente `afin` para datos y autenticación. La compilación usa Vite, TanStack Start y Nitro directamente, sin paquetes de Lovable. El hosting publicado anterior sigue sin cambios. Consulta `INDEPENDENT_BACKEND.md` para ver recursos creados, validación y configuración pendiente.
+
+Variables públicas del cliente: `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Las claves privilegiadas nunca deben exponerse en variables `VITE_*`. Para independizar la infraestructura, será necesario disponer de un proyecto Supabase propio, migrar los datos y configurar sus proveedores de autenticación y URLs de retorno.
+
+## Cuentas y planes
+
+- `/planes`: comparación pública. Gratuita incluye hasta 3 grupos; Pro hasta 5 (1 €/mes o 10 €/año); Premium sin límite (3 €/mes o 30 €/año). Hay selector mensual/anual. Pro y Premium siguen sin checkout ni cobros. Los intereses en formación reservan plaza.
+- `/cuenta`: perfil editable y consulta de la suscripción propia. La página muestra un error si no puede consultar el plan.
+- `/recuperar` y `/restablecer`: solicitud de enlace y actualización de contraseña.
+
+Todas las cuentas nuevas y existentes reciben el plan `free` mediante la migración `drizzle/migrations/0003_account_subscriptions.sql`. La suscripción está separada del perfil y no admite escrituras de usuarios autenticados. Solo un proceso privilegiado futuro podrá gestionar planes de pago.
+
+## Antes de activar estos cambios en producción
+
+1. Las migraciones de `supabase/migrations/` ya están aplicadas en el nuevo proyecto. No volver a ejecutar las migraciones históricas de `drizzle/migrations/` allí.
+2. Autorizar la URL completa `https://<dominio>/restablecer` en la lista de redirecciones de Supabase Auth, también para el entorno de prueba que se use.
+3. Comprobar con una cuenta de prueba el envío real de email, el enlace de recuperación y el acceso con Google en móvil. Las pruebas locales no validan el envío de correos ni la configuración del proveedor.
+4. Revisar visualmente escritorio y móvil antes de publicar.
+
+Las pruebas de permisos ejecutan la migración de suscripciones en PostgreSQL embebido (PGlite) con usuarios y roles simulados. Verifican el backfill, que los metadatos de registro no asignan planes de pago, el aislamiento de lecturas y el rechazo de escrituras y accesos anónimos.
+
+Los cambios se preparan en una rama para revisión. Se conserva el historial del proyecto; consulta `AGENTS.md` antes de contribuir.
+
+Los miembros pueden invitar desde el botón «Invitar» de cada grupo: copia un enlace directo y permite compartirlo con el menú del dispositivo cuando está disponible. El visitante debe autenticarse y confirmar «Unirme»; se mantienen RLS y los límites de su plan. El acceso del sitio debe permitir a ese visitante entrar: la publicación actual sigue privada.
+
+Location preferences are optional under Mi cuenta. Users choose local, online or both; local matching compares normalized municipality, region and country (no GPS or distance radius). Preferences have owner-only RLS, independent of shared-group profile visibility, and can be deleted. Online-only saves no geographic fields. The location RPC returns only interest-level counts of other opted-in people; likes and group formation/quotas remain unchanged. Existing chats are shared across locations, which the UI explicitly states.
+
+Anyone signed in can create a custom group from Mis grupos or Descubrir. The form accepts a free name, description, category and online/local/both mode (with public group-level city/region/country for local modes). The authenticated RPC creates a unique new topic, immediately opens its group and adds the creator through the normal like trigger. Creating and joining share the existing Free 3 / Pro 5 / Premium unlimited active-slot quota. Failed creation is atomic; same-request retries are deduplicated. Existing catalog interests still form automatic groups at 3 likes. Group location describes its intended activity area and does not restrict who may join.
+
+Custom group creators can permanently delete their groups from the group header, including after leaving. The UI requires entering the group name and explains the loss of all messages. Ownership and name confirmation are checked again by the authenticated deletion RPC. Deleting the custom topic cascades to the group, chat, reactions and memberships, freeing slots for all members; request-ID tombstones prevent delayed creation retries from recreating deleted groups. Automatic catalog groups have no creator deletion action. Other active group names now link to their detail pages so former members can inspect them and creators can manage them.
+
+Shared-group notices appear in Mis grupos and inside a group when another person shares at least two distinct groups with the viewer. The client reads only the viewer's group memberships and their co-members under the existing RLS, then shows profile names and links to mutual groups; no memberships in unrelated groups are fetched. Membership pages and profile batches avoid default API row truncation. Notices refresh after local membership changes and every 30 seconds while mounted, and show an explicit retry state on query failures. Group-detail notices include only people in that group and link to the other shared groups.
+
+Notifications are persisted in an owner-only inbox behind the header bell. Database triggers create a group-ready notice when membership becomes available (including initial group formation), and notify other current members about messages and activity proposals; authors are not notified of their own messages/proposals. Users may update only their own read_at column. Catalog group_created notices are visible to their recipient before joining; private message/activity/group_ready notices still require current membership. Leaving a group removes its notices; group deletion cascades notices and activities. Notifications are generated from deployment onward, with no historical backfill, email or browser push. Realtime notifications are backed by 15-second refreshes while the app is open; persisted notices remain available on return. Activity proposals are member-only, include a future local date/time stored as timestamptz, a meeting place/link, and optional description. Inbox and activity lists support pagination. Chat queries now fetch the latest 500 messages, displayed chronologically, and chat scrolling stays inside its container so activity links can scroll to their target.
+
+Newly inserted groups also generate a catalog discovery notice for other registered profiles. Initial members receive only a group-ready notice: joining replaces the catalog notice to avoid duplicates. This applies to new creations from this migration onward; it does not backfill historical groups or grant group membership/chat access.

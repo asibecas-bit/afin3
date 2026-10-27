@@ -10,8 +10,18 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
-- Group formation lives in the database trigger `handle_interest_reaction` on `user_interests` (like joins/creates the group, pass leaves it); the client only upserts reactions, so membership can never drift from interactions.
+- Custom group creation uses the authenticated `create_custom_group` RPC: atomically create a new topic and its group, then insert the creator's like through the existing quota/membership triggers. Do not write memberships from the client. Idempotency requests are private; no creator identity argument is accepted.
+- Automatic group formation lives in the database trigger `handle_interest_reaction` on `user_interests` (like joins/creates the group, pass leaves it); the client only upserts reactions, so membership can never drift from interactions.
 - The group-size threshold is defined in SQL `public.group_threshold()` and mirrored in `src/lib/groups.ts` `GROUP_THRESHOLD`; change both together.
 - Who-liked-what stays private (own-rows RLS); aggregate counts are exposed only via security-definer RPCs (`interest_like_counts`, `group_member_counts`).
 - Profiles are readable only by their owner and people sharing a group (`shares_group_with`); interests and groups are an intentional catalog readable by every signed-in user so they can browse and join.
 - Signed-in pages live under `src/routes/_authenticated/` (client-only gate, redirects to `/auth`); data is read with the browser client + RLS via query options in `src/lib/queries.ts`.
+
+
+- Location preferences live in `location_preferences` with owner-only RLS, never on shared profiles. Keep geographic fields NULL for online-only preferences. `location_interest_matches` returns only aggregate interest counts for the caller's saved settings, excludes self, and does not change membership or imply city-exclusive chats.
+
+- Custom group deletion uses `delete_custom_group` with server-checked creator ownership from the private request registry and a matching-name confirmation. Delete the custom interest root atomically so chat, reactions and memberships cascade; keep the request tombstone to block resurrection by delayed creation retries. Do not grant direct catalog DELETE to clients.
+
+- Shared-group notices must only count distinct groups the viewer belongs to, exclude self, and resolve names under existing profile RLS. Keep the `shared-groups` cache invalidated by join/leave/create/delete. Never query someone's unrelated memberships or widen RLS for notices.
+
+- Notifications are database-generated only; authenticated clients can SELECT their own catalog group_created notices and their own current-group private notices and UPDATE only read_at. Do not grant INSERT or event/recipient UPDATE. Membership deletion clears notices; group deletion cascades activities and notices. Message/activity authors are excluded from recipients, and system messages do not emit duplicate alerts. Activity proposals must belong to the authenticated member and have a future starts_at. All notification presentation is in-app; do not add external delivery without authorization.

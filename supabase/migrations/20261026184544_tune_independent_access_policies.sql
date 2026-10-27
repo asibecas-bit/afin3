@@ -1,0 +1,11 @@
+ALTER FUNCTION public.group_threshold() SET search_path = public;
+ALTER POLICY "Users read own subscription" ON public.account_subscriptions USING ((SELECT auth.uid()) = user_id);
+ALTER POLICY "Users insert own profile" ON public.profiles WITH CHECK ((SELECT auth.uid()) = id);
+ALTER POLICY "Users update own profile" ON public.profiles USING ((SELECT auth.uid()) = id) WITH CHECK ((SELECT auth.uid()) = id);
+ALTER POLICY "Profiles visible to self and group co-members" ON public.profiles USING ((SELECT auth.uid()) = id OR public.shares_group_with((SELECT auth.uid()), id));
+ALTER POLICY "Own interactions read" ON public.user_interests USING ((SELECT auth.uid()) = user_id);
+ALTER POLICY "Own interactions insert" ON public.user_interests WITH CHECK ((SELECT auth.uid()) = user_id);
+ALTER POLICY "Own interactions update" ON public.user_interests USING ((SELECT auth.uid()) = user_id) WITH CHECK ((SELECT auth.uid()) = user_id);
+ALTER POLICY "Members see co-members" ON public.group_members USING ((SELECT auth.uid()) = user_id OR public.is_group_member(group_id, (SELECT auth.uid())));
+ALTER POLICY "Members read messages" ON public.messages USING (public.is_group_member(group_id, (SELECT auth.uid())));
+ALTER POLICY "Members post messages" ON public.messages WITH CHECK ((SELECT auth.uid()) = user_id AND is_system = false AND public.is_group_member(group_id, (SELECT auth.uid())));

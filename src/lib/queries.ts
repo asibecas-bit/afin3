@@ -91,9 +91,7 @@ export const groupMembersQuery = (groupId: string) =>
         .in("id", ids);
       if (pErr) throw pErr;
       const byId = new Map(profiles.map((p) => [p.id, p]));
-      return ids
-        .map((id) => byId.get(id))
-        .filter((p): p is Profile => Boolean(p));
+      return ids.map((id) => byId.get(id)).filter((p): p is Profile => Boolean(p));
     },
   });
 
@@ -105,15 +103,20 @@ export const messagesQuery = (groupId: string) =>
         .from("messages")
         .select("*")
         .eq("group_id", groupId)
-        .order("created_at", { ascending: true })
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
         .limit(500);
       if (error) throw error;
-      return data;
+      return data.reverse();
     },
   });
 
 /** Like / pass an interest. A like joins (or helps create) the group; a pass leaves it. */
-export async function reactToInterest(userId: string, interestId: string, reaction: "like" | "pass") {
+export async function reactToInterest(
+  userId: string,
+  interestId: string,
+  reaction: "like" | "pass",
+) {
   const { error } = await supabase
     .from("user_interests")
     .upsert(
@@ -122,3 +125,102 @@ export async function reactToInterest(userId: string, interestId: string, reacti
     );
   if (error) throw error;
 }
+
+export const mySubscriptionQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["my-subscription", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("account_subscriptions")
+        .select("plan, status")
+        .eq("user_id", userId)
+        .single();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const myLocationQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["my-location", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("location_preferences")
+        .select("*")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+export const locationMatchesQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["location-matches", userId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("location_interest_matches");
+      if (error) throw error;
+      return data;
+    },
+  });
+
+export const canDeleteGroupQuery = (userId: string, groupId: string) =>
+  queryOptions({
+    queryKey: ["can-delete-group", userId, groupId],
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("can_delete_custom_group", {
+        p_group_id: groupId,
+      });
+      if (error) throw error;
+      return data === true;
+    },
+  });
+
+export const sharedGroupsQuery = (userId: string) =>
+  queryOptions({
+    queryKey: ["shared-groups", userId],
+    queryFn: async () => {
+      const { allRows, sharedGroupsByPerson, sharedConnections } =
+        await import("@/lib/shared-groups");
+      const own = await allRows((from, to) =>
+        supabase
+          .from("group_members")
+          .select("group_id")
+          .eq("user_id", userId)
+          .order("group_id")
+          .range(from, to),
+      );
+      if (own.length < 2) return [];
+      const ownIds = new Set(own.map((r) => r.group_id));
+      const ids = [...ownIds];
+      const memberships: import("@/lib/shared-groups").SharedMembership[] = [];
+      for (let offset = 0; offset < ids.length; offset += 100) {
+        const chunk = ids.slice(offset, offset + 100);
+        memberships.push(
+          ...(await allRows((from, to) =>
+            supabase
+              .from("group_members")
+              .select("user_id,group_id,groups(name)")
+              .in("group_id", chunk)
+              .neq("user_id", userId)
+              .order("group_id")
+              .order("user_id")
+              .range(from, to),
+          )),
+        );
+      }
+      const people = sharedGroupsByPerson(userId, ownIds, memberships);
+      const personIds = [...people.keys()];
+      const profiles: { id: string; display_name: string }[] = [];
+      for (let offset = 0; offset < personIds.length; offset += 100) {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id,display_name")
+          .in("id", personIds.slice(offset, offset + 100));
+        if (error) throw error;
+        profiles.push(...data);
+      }
+      return sharedConnections(people, profiles);
+    },
+    // Also pick up joins/leaves by other people while the notice is on screen.
+    refetchInterval: 30_000,
+  });

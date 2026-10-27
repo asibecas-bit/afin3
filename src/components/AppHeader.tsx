@@ -1,11 +1,12 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { LogOut, Sparkles, Users } from "lucide-react";
+import { LogOut, Sparkles, Users, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { NotificationBell } from "@/components/NotificationBell";
 import { Logo } from "@/components/Logo";
 
-export function AppHeader() {
+export function AppHeader({ userId }: { userId: string }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -17,7 +18,7 @@ export function AppHeader() {
   }
 
   const linkCls =
-    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground";
+    "inline-flex items-center gap-2 rounded-full px-2 py-2 sm:px-4 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground";
   const activeCls = "border-2 border-ink bg-accent text-accent-foreground shadow-print-sm";
 
   return (
@@ -26,13 +27,19 @@ export function AppHeader() {
         <Link to="/descubrir" className="shrink-0">
           <Logo />
         </Link>
-        <nav className="flex items-center gap-1">
-          <Link to="/descubrir" className={linkCls} activeProps={{ className: activeCls }}>
+        <nav className="flex items-center gap-0.5 sm:gap-1">
+          <Link
+            to="/descubrir"
+            aria-label="Descubrir"
+            className={linkCls}
+            activeProps={{ className: activeCls }}
+          >
             <Sparkles className="size-4" />
             <span className="hidden sm:inline">Descubrir</span>
           </Link>
           <Link
             to="/grupos"
+            aria-label="Mis grupos"
             className={linkCls}
             activeProps={{ className: activeCls }}
             activeOptions={{ exact: false }}
@@ -40,6 +47,16 @@ export function AppHeader() {
             <Users className="size-4" />
             <span className="hidden sm:inline">Mis grupos</span>
           </Link>
+          <Link
+            to="/cuenta"
+            aria-label="Mi cuenta"
+            className={linkCls}
+            activeProps={{ className: activeCls }}
+          >
+            <UserRound className="size-4" />
+            <span className="hidden sm:inline">Mi cuenta</span>
+          </Link>
+          <NotificationBell userId={userId} />
           <Button variant="ghost" size="icon" onClick={handleSignOut} aria-label="Cerrar sesión">
             <LogOut />
           </Button>

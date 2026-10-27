@@ -12,9 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as PlanesRouteImport } from './routes/planes'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as RestablecerRouteImport } from './routes/restablecer'
+import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedDescubrirRouteImport } from './routes/_authenticated/descubrir'
+import { Route as AuthenticatedNotificacionesRouteImport } from './routes/_authenticated/notificaciones'
 import { Route as AuthenticatedGruposIndexRouteImport } from './routes/_authenticated/grupos.index'
 import { Route as AuthenticatedGruposGroupIdRouteImport } from './routes/_authenticated/grupos.$groupId'
+import { Route as AuthenticatedInteresesInterestIdRouteImport } from './routes/_authenticated/intereses.$interestId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,11 +36,37 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlanesRoute = PlanesRouteImport.update({
+  id: '/planes',
+  path: '/planes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestablecerRoute = RestablecerRouteImport.update({
+  id: '/restablecer',
+  path: '/restablecer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
+  id: '/cuenta',
+  path: '/cuenta',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDescubrirRoute = AuthenticatedDescubrirRouteImport.update({
   id: '/descubrir',
   path: '/descubrir',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedNotificacionesRoute =
+  AuthenticatedNotificacionesRouteImport.update({
+    id: '/notificaciones',
+    path: '/notificaciones',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedGruposIndexRoute =
   AuthenticatedGruposIndexRouteImport.update({
     id: '/grupos/',
@@ -47,19 +79,37 @@ const AuthenticatedGruposGroupIdRoute =
     path: '/grupos/$groupId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedInteresesInterestIdRoute =
+  AuthenticatedInteresesInterestIdRouteImport.update({
+    id: '/intereses/$interestId',
+    path: '/intereses/$interestId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/planes': typeof PlanesRoute
+  '/recuperar': typeof RecuperarRoute
+  '/restablecer': typeof RestablecerRoute
+  '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos/': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/planes': typeof PlanesRoute
+  '/recuperar': typeof RecuperarRoute
+  '/restablecer': typeof RestablecerRoute
+  '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRoutesById {
@@ -67,22 +117,56 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/planes': typeof PlanesRoute
+  '/recuperar': typeof RecuperarRoute
+  '/restablecer': typeof RestablecerRoute
+  '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/descubrir': typeof AuthenticatedDescubrirRoute
+  '/_authenticated/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/_authenticated/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/_authenticated/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/_authenticated/grupos/': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/descubrir' | '/grupos/$groupId' | '/grupos/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/planes'
+    | '/recuperar'
+    | '/restablecer'
+    | '/cuenta'
+    | '/descubrir'
+    | '/notificaciones'
+    | '/grupos/$groupId'
+    | '/intereses/$interestId'
+    | '/grupos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/descubrir' | '/grupos/$groupId' | '/grupos'
+  to:
+    | '/'
+    | '/auth'
+    | '/planes'
+    | '/recuperar'
+    | '/restablecer'
+    | '/cuenta'
+    | '/descubrir'
+    | '/notificaciones'
+    | '/grupos/$groupId'
+    | '/intereses/$interestId'
+    | '/grupos'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/planes'
+    | '/recuperar'
+    | '/restablecer'
+    | '/_authenticated/cuenta'
     | '/_authenticated/descubrir'
+    | '/_authenticated/notificaciones'
     | '/_authenticated/grupos/$groupId'
+    | '/_authenticated/intereses/$interestId'
     | '/_authenticated/grupos/'
   fileRoutesById: FileRoutesById
 }
@@ -90,6 +174,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  PlanesRoute: typeof PlanesRoute
+  RecuperarRoute: typeof RecuperarRoute
+  RestablecerRoute: typeof RestablecerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -115,11 +202,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/planes': {
+      id: '/planes'
+      path: '/planes'
+      fullPath: '/planes'
+      preLoaderRoute: typeof PlanesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restablecer': {
+      id: '/restablecer'
+      path: '/restablecer'
+      fullPath: '/restablecer'
+      preLoaderRoute: typeof RestablecerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/cuenta': {
+      id: '/_authenticated/cuenta'
+      path: '/cuenta'
+      fullPath: '/cuenta'
+      preLoaderRoute: typeof AuthenticatedCuentaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/descubrir': {
       id: '/_authenticated/descubrir'
       path: '/descubrir'
       fullPath: '/descubrir'
       preLoaderRoute: typeof AuthenticatedDescubrirRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notificaciones': {
+      id: '/_authenticated/notificaciones'
+      path: '/notificaciones'
+      fullPath: '/notificaciones'
+      preLoaderRoute: typeof AuthenticatedNotificacionesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/grupos/': {
@@ -136,18 +258,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGruposGroupIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/intereses/$interestId': {
+      id: '/_authenticated/intereses/$interestId'
+      path: '/intereses/$interestId'
+      fullPath: '/intereses/$interestId'
+      preLoaderRoute: typeof AuthenticatedInteresesInterestIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedDescubrirRoute: typeof AuthenticatedDescubrirRoute
+  AuthenticatedNotificacionesRoute: typeof AuthenticatedNotificacionesRoute
   AuthenticatedGruposGroupIdRoute: typeof AuthenticatedGruposGroupIdRoute
+  AuthenticatedInteresesInterestIdRoute: typeof AuthenticatedInteresesInterestIdRoute
   AuthenticatedGruposIndexRoute: typeof AuthenticatedGruposIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedDescubrirRoute: AuthenticatedDescubrirRoute,
+  AuthenticatedNotificacionesRoute: AuthenticatedNotificacionesRoute,
   AuthenticatedGruposGroupIdRoute: AuthenticatedGruposGroupIdRoute,
+  AuthenticatedInteresesInterestIdRoute: AuthenticatedInteresesInterestIdRoute,
   AuthenticatedGruposIndexRoute: AuthenticatedGruposIndexRoute,
 }
 
@@ -158,6 +293,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  PlanesRoute: PlanesRoute,
+  RecuperarRoute: RecuperarRoute,
+  RestablecerRoute: RestablecerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

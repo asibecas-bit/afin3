@@ -4,6 +4,13 @@ import { useState } from "react";
 import { ArrowRight, Plus, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { GroupInviteButton } from "@/components/GroupInviteButton";
+import { LocationMatches } from "@/components/LocationMatches";
+import { CreateGroupButton } from "@/components/CreateGroupButton";
+import { groupMeetingLabel } from "@/lib/custom-groups";
+import { SharedGroupsNotice } from "@/components/SharedGroupsNotice";
+import { GroupAllowance } from "@/components/GroupAllowance";
+import { reactionErrorMessage } from "@/lib/plans";
 import { groupProgress, progressLabel } from "@/lib/groups";
 import {
   groupsQuery,
@@ -19,7 +26,10 @@ export const Route = createFileRoute("/_authenticated/grupos/")({
   head: () => ({
     meta: [
       { title: "Mis grupos — afín" },
-      { name: "description", content: "Tus grupos, los que están a punto de nacer y otros para explorar." },
+      {
+        name: "description",
+        content: "Tus grupos, los que están a punto de nacer y otros para explorar.",
+      },
       { property: "og:title", content: "Mis grupos — afín" },
       { property: "og:description", content: "Tus grupos por intereses en afín." },
       { property: "og:type", content: "website" },
@@ -70,10 +80,13 @@ function GroupsPage() {
         qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
         qc.invalidateQueries({ queryKey: ["member-counts"] }),
         qc.invalidateQueries({ queryKey: ["like-counts"] }),
+        qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
       ]);
       toast.success(`Te has unido a ${name}`);
-    } catch {
-      toast.error("No se pudo unir al grupo");
+    } catch (error) {
+      toast.error(reactionErrorMessage(error, "No se pudo unir al grupo"));
     } finally {
       setJoining(null);
     }
@@ -86,6 +99,9 @@ function GroupsPage() {
       await Promise.all([
         qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
         qc.invalidateQueries({ queryKey: ["like-counts"] }),
+        qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
       ]);
       toast(`Ya no estás apuntado a ${name}`);
     } catch {
@@ -98,13 +114,19 @@ function GroupsPage() {
   return (
     <div className="grid gap-12">
       <section>
-        <h1 className="text-4xl font-extrabold sm:text-5xl">Mis grupos</h1>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-4xl font-extrabold sm:text-5xl">Mis grupos</h1>
+          <CreateGroupButton userId={user.id} />
+        </div>
+        <div className="mt-5">
+          <GroupAllowance userId={user.id} />
+        </div>
         {mine.length === 0 ? (
           <div className="sticker mt-6 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-xl font-bold">Aún no estás en ningún grupo</h2>
               <p className="text-muted-foreground">
-                Marca temas que te interesan y te uniremos cuando haya coincidencias.
+                Crea un grupo sobre lo que quieras o descubre temas para encontrar tu gente.
               </p>
             </div>
             <Button asChild>
@@ -127,10 +149,12 @@ function GroupsPage() {
                   <span className="text-5xl">{i?.emoji}</span>
                   <h3 className="mt-3 text-2xl font-bold">{g.name}</h3>
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{g.description}</p>
+                  <p className="mt-2 text-xs font-semibold">{groupMeetingLabel(g)}</p>
                   <div className="mt-4 flex items-center justify-between text-sm font-semibold">
                     <span>{memberCounts[g.id] ?? 0} miembros</span>
                     <span className="inline-flex items-center gap-1 text-primary">
-                      Abrir chat <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                      Abrir chat{" "}
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -139,6 +163,9 @@ function GroupsPage() {
           </div>
         )}
       </section>
+
+      <SharedGroupsNotice userId={user.id} />
+      <LocationMatches userId={user.id} />
 
       {pending.length > 0 && (
         <section>
@@ -151,7 +178,7 @@ function GroupsPage() {
               const likes = likeCounts[i.id] ?? 0;
               const p = groupProgress(likes);
               return (
-                <div key={i.id} className="sticker flex items-center gap-4 p-4">
+                <div key={i.id} className="sticker flex flex-wrap items-center gap-4 p-4">
                   <span className="text-4xl">{i.emoji}</span>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{i.name}</p>
@@ -160,15 +187,18 @@ function GroupsPage() {
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{progressLabel(likes)}</p>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={joining === i.id}
-                    onClick={() => withdraw(i.id, i.name)}
-                    aria-label={`Quitarme de ${i.name}`}
-                  >
-                    <X /> Quitarme
-                  </Button>
+                  <div className="flex w-full justify-end gap-2">
+                    <GroupInviteButton interestId={i.id} groupName={i.name} />
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={joining === i.id}
+                      onClick={() => withdraw(i.id, i.name)}
+                      aria-label={`Quitarme de ${i.name}`}
+                    >
+                      <X /> Quitarme
+                    </Button>
+                  </div>
                 </div>
               );
             })}
@@ -179,7 +209,9 @@ function GroupsPage() {
       {others.length > 0 && (
         <section>
           <h2 className="text-2xl font-extrabold">Otros grupos activos</h2>
-          <p className="text-muted-foreground">Comunidades que ya existen. Puedes unirte cuando quieras.</p>
+          <p className="text-muted-foreground">
+            Comunidades que ya existen. Puedes unirte si tienes una plaza disponible en tu plan.
+          </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((g) => {
               const i = interestById.get(g.interest_id);
@@ -187,8 +219,17 @@ function GroupsPage() {
                 <div key={g.id} className="sticker flex items-center gap-3 p-4">
                   <span className="text-3xl">{i?.emoji}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold">{g.name}</p>
-                    <p className="text-xs text-muted-foreground">{memberCounts[g.id] ?? 0} miembros</p>
+                    <Link
+                      to="/grupos/$groupId"
+                      params={{ groupId: g.id }}
+                      className="block truncate font-bold underline-offset-4 hover:underline"
+                    >
+                      {g.name}
+                    </Link>
+                    <p className="text-xs text-muted-foreground">
+                      {memberCounts[g.id] ?? 0} miembros
+                    </p>
+                    <p className="text-xs text-muted-foreground">{groupMeetingLabel(g)}</p>
                   </div>
                   <Button
                     size="sm"

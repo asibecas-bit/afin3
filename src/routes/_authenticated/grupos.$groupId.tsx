@@ -7,6 +7,12 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { DeleteGroupButton } from "@/components/DeleteGroupButton";
+import { SharedGroupsNotice } from "@/components/SharedGroupsNotice";
+import { GroupActivities } from "@/components/GroupActivities";
+import { GroupInviteButton } from "@/components/GroupInviteButton";
+import { groupMeetingLabel } from "@/lib/custom-groups";
+import { reactionErrorMessage } from "@/lib/plans";
 import { Input } from "@/components/ui/input";
 import { PersonAvatar } from "@/components/Avatar";
 import {
@@ -74,6 +80,7 @@ function GroupPage() {
   const { data: messages } = useSuspenseQuery(messagesQuery(groupId));
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
+  const [membershipBusy, setMembershipBusy] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const isMember = memberships.has(groupId);
 
@@ -104,7 +111,9 @@ function GroupPage() {
   }, [groupId, isMember, qc]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (window.location.hash.startsWith("#activity-")) return;
+    const chat = bottomRef.current?.parentElement;
+    if (chat) chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" });
   }, [messages.length]);
 
   if (!group) return null;
@@ -139,20 +148,27 @@ function GroupPage() {
       qc.invalidateQueries({ queryKey: ["messages", groupId] }),
       qc.invalidateQueries({ queryKey: ["member-counts"] }),
       qc.invalidateQueries({ queryKey: ["like-counts"] }),
+      qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
+      qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
+      qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
     ]);
   }
 
-  async function join() {
-    await reactToInterest(user.id, group!.interest_id, "like");
-    await refreshAll();
-    toast.success(`Te has unido a ${group!.name}`);
-  }
-
-  async function leave() {
-    await reactToInterest(user.id, group!.interest_id, "pass");
-    await refreshAll();
-    toast("Has salido del grupo");
-    navigate({ to: "/grupos" });
+  async function changeMembership(reaction: "like" | "pass") {
+    if (membershipBusy) return;
+    setMembershipBusy(true);
+    try {
+      await reactToInterest(user.id, group!.interest_id, reaction);
+      await refreshAll();
+      toast.success(reaction === "like" ? `Te has unido a ${group!.name}` : "Has salido del grupo");
+      if (reaction === "pass") navigate({ to: "/grupos" });
+    } catch (error) {
+      toast.error(
+        reactionErrorMessage(error, "No se pudo actualizar tu participación. Inténtalo de nuevo."),
+      );
+    } finally {
+      setMembershipBusy(false);
+    }
   }
 
   return (
@@ -164,24 +180,49 @@ function GroupPage() {
         <ArrowLeft className="size-4" /> Mis grupos
       </Link>
 
-      <div className="sticker flex items-center gap-3 p-3 sm:gap-4 sm:p-5">
+      <div className="sticker flex flex-wrap items-center gap-3 p-3 sm:gap-4 sm:p-5">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-accent text-3xl sm:size-16 sm:text-4xl">
           {interest?.emoji}
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-xl font-extrabold sm:text-3xl">{group.name}</h1>
-          <p className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2 sm:text-base">{group.description}</p>
+          <p className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2 sm:text-base">
+            {group.description}
+          </p>
+          <p className="mt-1 text-xs font-semibold text-muted-foreground">
+            {groupMeetingLabel(group)}
+          </p>
         </div>
-        {isMember ? (
-          <Button variant="outline" size="sm" onClick={leave} aria-label="Salir del grupo">
-            <LogOut /> <span className="hidden sm:inline">Salir</span>
-          </Button>
-        ) : (
-          <Button onClick={join}>
-            <Plus /> Unirme
-          </Button>
-        )}
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
+          {isMember ? (
+            <div className="flex items-center gap-2">
+              <GroupInviteButton groupId={groupId} groupName={group.name} />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => changeMembership("pass")}
+                disabled={membershipBusy}
+                aria-label="Salir del grupo"
+              >
+                <LogOut /> <span className="hidden sm:inline">Salir</span>
+              </Button>
+            </div>
+          ) : (
+            <Button onClick={() => changeMembership("like")} disabled={membershipBusy}>
+              <Plus /> Unirme
+            </Button>
+          )}
+          <DeleteGroupButton
+            userId={user.id}
+            groupId={groupId}
+            interestId={group.interest_id}
+            groupName={group.name}
+          />
+        </div>
       </div>
+
+      {isMember && <GroupActivities userId={user.id} groupId={groupId} />}
+      {isMember && <SharedGroupsNotice userId={user.id} groupId={groupId} />}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
         <section className="sticker flex h-[calc(100dvh-13.5rem)] min-h-[380px] flex-col overflow-hidden sm:h-[60vh] sm:min-h-[420px]">
@@ -206,11 +247,15 @@ function GroupPage() {
                   const mineMsg = m.user_id === user.id;
                   const name = nameById.get(m.user_id ?? "") ?? "Alguien";
                   return (
-                    <div key={m.id} className={`flex items-end gap-2 ${mineMsg ? "flex-row-reverse" : ""}`}>
+                    <div
+                      key={m.id}
+                      className={`flex items-end gap-2 ${mineMsg ? "flex-row-reverse" : ""}`}
+                    >
                       <PersonAvatar id={m.user_id ?? m.id} name={name} className="size-8" />
                       <div className={`max-w-[75%] ${mineMsg ? "text-right" : ""}`}>
                         <p className="mb-0.5 text-xs text-muted-foreground">
-                          {mineMsg ? "Tú" : name} · {format(new Date(m.created_at), "HH:mm", { locale: es })}
+                          {mineMsg ? "Tú" : name} ·{" "}
+                          {format(new Date(m.created_at), "HH:mm", { locale: es })}
                         </p>
                         <p
                           className={`inline-block whitespace-pre-wrap break-words rounded-2xl border-2 border-ink px-4 py-2 text-left ${
@@ -233,7 +278,12 @@ function GroupPage() {
                   maxLength={2000}
                   aria-label="Mensaje"
                 />
-                <Button type="submit" size="icon" disabled={sending || !text.trim()} aria-label="Enviar">
+                <Button
+                  type="submit"
+                  size="icon"
+                  disabled={sending || !text.trim()}
+                  aria-label="Enviar"
+                >
                   <Send />
                 </Button>
               </form>
@@ -242,7 +292,9 @@ function GroupPage() {
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
               <p className="text-5xl">🔒</p>
               <h2 className="mt-3 text-xl font-bold">Únete para leer el chat</h2>
-              <p className="mt-1 text-muted-foreground">Las conversaciones son solo para miembros.</p>
+              <p className="mt-1 text-muted-foreground">
+                Las conversaciones son solo para miembros.
+              </p>
             </div>
           )}
         </section>
