@@ -81,7 +81,11 @@ export function NotificationsCenter({ userId }: { userId: string }) {
                 <Link
                   to="/grupos/$groupId"
                   params={{ groupId: n.group_id }}
-                  {...(n.kind === "activity" ? { hash: `activity-${n.event_id}` } : {})}
+                  {...(n.kind === "activity"
+                    ? { hash: `activity-${n.event_id}` }
+                    : n.kind === "poll"
+                      ? { hash: "encuestas" }
+                      : {})}
                   className="font-bold underline-offset-4 hover:underline"
                   onClick={() => {
                     if (!n.read_at) mark.mutate(n.id);

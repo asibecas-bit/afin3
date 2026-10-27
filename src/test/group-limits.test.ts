@@ -30,6 +30,7 @@ beforeAll(async () => {
     "20261027181931_notify_new_group_catalog.sql",
     "20261027183425_blocking_reporting_and_moderation.sql",
     "20261027221452_brief_profile.sql",
+    "20261027223041_group_polls.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -883,5 +884,155 @@ describe("brief profile privacy", () => {
         [alice],
       ),
     ).rejects.toThrow(/check constraint/);
+  });
+});
+
+async function pollFixture(index: number) {
+  const { id } = await safetyGroup(index);
+  const poll = `00000000-0000-4000-9000-${String(index).padStart(12, "0")}`;
+  await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+  await db.query(
+    "select public.create_group_poll($1,$2,'¿Cuándo quedamos?',ARRAY['Sábado','Domingo'])",
+    [poll, id],
+  );
+  return { id, poll };
+}
+describe("group polls permissions and voting", () => {
+  it("deduplicates creation, exposes only aggregate results and allows one changeable vote", async () => {
+    const { id, poll } = await pollFixture(90);
+    await db.query(
+      "select public.create_group_poll($1,$2,'¿Cuándo quedamos?',ARRAY['Sábado','Domingo'])",
+      [poll, id],
+    );
+    await db.query("select public.vote_group_poll($1,1)", [poll]);
+    await db.query("select public.vote_group_poll($1,2)", [poll]);
+    const result = (
+      await db.query<{ data: any[] }>("select public.group_polls($1,0) as data", [id])
+    ).rows[0]!.data;
+    expect(result).toHaveLength(1);
+    expect(result[0].my_vote).toBe(2);
+    expect(result[0].options.map((o: any) => o.votes)).toEqual([0, 1]);
+    expect(JSON.stringify(result)).not.toContain(bob);
+    await db.query("select public.vote_group_poll($1,null)", [poll]);
+    const empty = (await db.query<{ data: any[] }>("select public.group_polls($1,0) as data", [id]))
+      .rows[0]!.data;
+    expect(empty[0].options.map((o: any) => o.votes)).toEqual([0, 0]);
+    await db.exec("RESET ROLE");
+    expect(
+      (
+        await db.query<{ n: number }>(
+          "select count(*)::int as n from public.notifications where kind='poll' and event_id=$1",
+          [poll],
+        )
+      ).rows[0]!.n,
+    ).toBe(2);
+  });
+  it("rejects voting by a former group member", async () => {
+    const { id, poll } = await pollFixture(91);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    await db.query(
+      "update public.user_interests set reaction='pass' where user_id=$1 and interest_id=(select interest_id from public.groups where id=$2)",
+      [carol, id],
+    );
+    await expect(db.query("select public.vote_group_poll($1,1)", [poll])).rejects.toThrow(
+      "AFIN_POLL_FORBIDDEN",
+    );
+  });
+  it("closes under author permission, excludes departed votes and prevents later voting", async () => {
+    const { id, poll } = await pollFixture(92);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    await db.query("select public.vote_group_poll($1,1)", [poll]);
+    await db.query(
+      "update public.user_interests set reaction='pass' where user_id=$1 and interest_id=(select interest_id from public.groups where id=$2)",
+      [carol, id],
+    );
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    const result = (
+      await db.query<{ data: any[] }>("select public.group_polls($1,0) as data", [id])
+    ).rows[0]!.data;
+    expect(result[0].options[0].votes).toBe(0);
+    await db.query("select public.close_group_poll($1)", [poll]);
+    await expect(db.query("select public.vote_group_poll($1,2)", [poll])).rejects.toThrow(
+      "AFIN_POLL_CLOSED",
+    );
+  });
+  it("prevents a regular member closing another author’s poll", async () => {
+    const { poll } = await pollFixture(93);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    await expect(db.query("select public.close_group_poll($1)", [poll])).rejects.toThrow(
+      "AFIN_POLL_FORBIDDEN",
+    );
+  });
+  it("rejects out of range choices", async () => {
+    const { poll } = await pollFixture(94);
+    await expect(db.query("select public.vote_group_poll($1,3)", [poll])).rejects.toThrow(
+      "AFIN_POLL_INVALID",
+    );
+  });
+  it("rejects duplicate option labels", async () => {
+    const { id } = await safetyGroup(95);
+    await expect(
+      db.query(
+        "select public.create_group_poll(gen_random_uuid(),$1,'Pregunta válida',ARRAY['Igual',' igual '])",
+        [id],
+      ),
+    ).rejects.toThrow("AFIN_POLL_INVALID");
+  });
+  it("does not grant direct access to individual votes", async () => {
+    await pollFixture(96);
+    await expect(db.query("select * from private.poll_votes")).rejects.toThrow(/permission denied/);
+  });
+  it("does not expose polls to anonymous clients", async () => {
+    const { id } = await pollFixture(97);
+    await db.exec("SET LOCAL ROLE anon");
+    await expect(db.query("select public.group_polls($1,0)", [id])).rejects.toThrow(
+      /permission denied/,
+    );
+  });
+});
+
+describe("poll moderation and blocks", () => {
+  it("lets a group creator close a member’s poll", async () => {
+    const { poll } = await pollFixture(98);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    await db.query("select public.close_group_poll($1)", [poll]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    await expect(db.query("select public.vote_group_poll($1,1)", [poll])).rejects.toThrow(
+      "AFIN_POLL_CLOSED",
+    );
+  });
+  it("hides blocked authors’ polls and suppresses their creation notice", async () => {
+    const { id } = await safetyGroup(99);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    await db.query("select public.set_user_block($1,true)", [bob]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    const poll = "00000000-0000-4000-9000-000000000099";
+    await db.query("select public.create_group_poll($1,$2,'Qué hacemos',ARRAY['Cine','Paseo'])", [
+      poll,
+      id,
+    ]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    expect(
+      (await db.query<{ data: any[] }>("select public.group_polls($1,0) as data", [id])).rows[0]!
+        .data,
+    ).toEqual([]);
+    expect(
+      (
+        await db.query("select id from public.notifications where kind='poll' and event_id=$1", [
+          poll,
+        ])
+      ).rows,
+    ).toHaveLength(0);
+  });
+  it("does not treat a deleted author as permission to close", async () => {
+    const { poll } = await pollFixture(100);
+    await db.exec("RESET ROLE");
+    await db.query("delete from auth.users where id=$1", [bob]);
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${carol}',true)`,
+    );
+    await expect(db.query("select public.close_group_poll($1)", [poll])).rejects.toThrow(
+      "AFIN_POLL_FORBIDDEN",
+    );
   });
 });

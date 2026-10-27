@@ -1,3 +1,4 @@
+import { GroupPolls } from "@/components/GroupPolls";
 import { MemberIntroduction } from "@/components/ProfileIntroduction";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -242,6 +243,7 @@ function GroupPage() {
         </div>
       </div>
 
+      {isMember && <GroupPolls userId={user.id} groupId={groupId} />}
       {isMember && <GroupActivities userId={user.id} groupId={groupId} />}
       {isMember && <SharedGroupsNotice userId={user.id} groupId={groupId} />}
 

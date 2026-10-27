@@ -356,6 +356,14 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      create_group_poll: {
+        Args: { p_id: string; p_group: string; p_question: string; p_options: string[] };
+        Returns: string;
+      };
+      vote_group_poll: { Args: { p_poll: string; p_option: number | null }; Returns: undefined };
+      close_group_poll: { Args: { p_poll: string }; Returns: undefined };
+      group_polls: { Args: { p_group: string; p_offset?: number }; Returns: Json };
+
       moderation_bans: {
         Args: { p_offset: number };
         Returns: {

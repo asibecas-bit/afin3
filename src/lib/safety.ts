@@ -74,6 +74,7 @@ export async function refreshSafety(qc: QueryClient) {
       "moderation-bans",
       "messages",
       "activities",
+      "group-polls",
       "notifications",
       "notifications-unread",
       "shared-groups",
