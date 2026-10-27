@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { DeleteGroupButton } from "@/components/DeleteGroupButton";
 import { SharedGroupsNotice } from "@/components/SharedGroupsNotice";
+import { GroupActivities } from "@/components/GroupActivities";
 import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { groupMeetingLabel } from "@/lib/custom-groups";
 import { reactionErrorMessage } from "@/lib/plans";
@@ -110,7 +111,9 @@ function GroupPage() {
   }, [groupId, isMember, qc]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (window.location.hash.startsWith("#activity-")) return;
+    const chat = bottomRef.current?.parentElement;
+    if (chat) chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" });
   }, [messages.length]);
 
   if (!group) return null;
@@ -146,6 +149,8 @@ function GroupPage() {
       qc.invalidateQueries({ queryKey: ["member-counts"] }),
       qc.invalidateQueries({ queryKey: ["like-counts"] }),
       qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
+      qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
+      qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
     ]);
   }
 
@@ -216,6 +221,7 @@ function GroupPage() {
         </div>
       </div>
 
+      {isMember && <GroupActivities userId={user.id} groupId={groupId} />}
       {isMember && <SharedGroupsNotice userId={user.id} groupId={groupId} />}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_260px]">

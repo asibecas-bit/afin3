@@ -8,6 +8,85 @@ export type Database = {
   };
   public: {
     Tables: {
+      activities: {
+        Row: {
+          id: string;
+          group_id: string;
+          created_by: string | null;
+          title: string;
+          description: string;
+          starts_at: string;
+          place: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          group_id: string;
+          created_by?: string | null;
+          title: string;
+          description?: string;
+          starts_at: string;
+          place: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          group_id?: string;
+          created_by?: string | null;
+          title?: string;
+          description?: string;
+          starts_at?: string;
+          place?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activities_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      notifications: {
+        Row: {
+          id: string;
+          recipient_id: string;
+          group_id: string;
+          kind: string;
+          event_id: string;
+          created_at: string;
+          read_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          recipient_id: string;
+          group_id: string;
+          kind: string;
+          event_id: string;
+          created_at?: string;
+          read_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          recipient_id?: string;
+          group_id?: string;
+          kind?: string;
+          event_id?: string;
+          created_at?: string;
+          read_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "notifications_group_id_fkey";
+            columns: ["group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       location_preferences: {
         Row: {
           user_id: string;

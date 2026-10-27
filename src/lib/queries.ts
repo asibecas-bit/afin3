@@ -103,10 +103,11 @@ export const messagesQuery = (groupId: string) =>
         .from("messages")
         .select("*")
         .eq("group_id", groupId)
-        .order("created_at", { ascending: true })
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
         .limit(500);
       if (error) throw error;
-      return data;
+      return data.reverse();
     },
   });
 

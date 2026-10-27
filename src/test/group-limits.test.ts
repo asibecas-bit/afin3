@@ -26,11 +26,15 @@ beforeAll(async () => {
     "20261027165800_add_private_location_preferences.sql",
     "20261027170801_create_custom_groups.sql",
     "20261027172548_delete_owned_custom_groups.sql",
+    "20261027174930_group_notifications_and_activities.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
       "utf8",
-    ).replace("ALTER PUBLICATION supabase_realtime ADD TABLE public.messages;", "");
+    ).replace(
+      /ALTER PUBLICATION supabase_realtime ADD TABLE public\.(messages|notifications);/g,
+      "",
+    );
     await db.exec(sql);
   }
   topics = (
@@ -441,5 +445,128 @@ describe("shared-group membership privacy", () => {
         .map((p) => p.id)
         .sort(),
     ).toEqual([alice, bob]);
+  });
+});
+
+describe("private persisted notifications", () => {
+  it("notifies every member when a catalog group is formed without duplicating the system welcome", async () => {
+    await like(0, alice);
+    await like(0, bob);
+    await like(0, carol);
+    await db.exec("RESET ROLE");
+    expect(
+      (await db.query("select kind,count(*)::int as n from public.notifications group by kind"))
+        .rows,
+    ).toEqual([{ kind: "group_ready", n: 3 }]);
+  });
+  it("notifies other members about messages and activities, never the author or outsiders", async () => {
+    const id = await createCustom(31, alice);
+    const interest = (
+      await db.query<{ interest_id: string }>("select interest_id from public.groups where id=$1", [
+        id,
+      ])
+    ).rows[0]!.interest_id;
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    await db.query(
+      "insert into public.user_interests(user_id,interest_id,reaction) values($1,$2,'like')",
+      [bob, interest],
+    );
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    await db.query(
+      "insert into public.messages(group_id,user_id,content) values($1,$2,'Un mensaje nuevo')",
+      [id, alice],
+    );
+    await db.query(
+      "insert into public.activities(group_id,created_by,title,starts_at,place) values($1,$2,'Paseo fotográfico',now()+interval '1 day','Plaza mayor')",
+      [id, alice],
+    );
+    await db.exec("RESET ROLE");
+    expect(
+      (
+        await db.query(
+          "select kind,recipient_id from public.notifications where kind<>'group_ready' order by kind",
+        )
+      ).rows,
+    ).toEqual([
+      { kind: "activity", recipient_id: bob },
+      { kind: "message", recipient_id: bob },
+    ]);
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${bob}',true)`,
+    );
+    expect((await db.query("select count(*)::int as n from public.notifications")).rows).toEqual([
+      { n: 3 },
+    ]);
+    await db.query("update public.notifications set read_at=now()");
+    expect(
+      (await db.query("select count(*)::int as n from public.notifications where read_at is null"))
+        .rows,
+    ).toEqual([{ n: 0 }]);
+    await db.query(
+      "update public.user_interests set reaction='pass' where user_id=$1 and interest_id=$2",
+      [bob, interest],
+    );
+    expect((await db.query("select count(*)::int as n from public.notifications")).rows).toEqual([
+      { n: 0 },
+    ]);
+    expect((await db.query("select id from public.activities")).rows).toEqual([]);
+  });
+  it("prevents forged notifications, modification of event identity and cross-user read markers", async () => {
+    await createCustom(32, alice);
+    await createCustom(33, bob);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true); SAVEPOINT forge`);
+    await expect(
+      db.exec(
+        `insert into public.notifications(recipient_id,group_id,kind,event_id) values('${bob}',gen_random_uuid(),'message',gen_random_uuid())`,
+      ),
+    ).rejects.toThrow();
+    await db.exec("ROLLBACK TO forge; RELEASE forge; SAVEPOINT rewrite");
+    await expect(db.exec("update public.notifications set kind='activity'")).rejects.toThrow();
+    await db.exec("ROLLBACK TO rewrite; RELEASE rewrite");
+    const result = await db.query(
+      "update public.notifications set read_at=now() where recipient_id=$1 returning id",
+      [bob],
+    );
+    expect(result.rows).toHaveLength(0);
+  });
+  it("allows only members to propose future activities and hides them from outsiders", async () => {
+    const id = await createCustom(34, alice);
+    await db.exec("SAVEPOINT past");
+    await expect(
+      db.query(
+        "insert into public.activities(group_id,created_by,title,starts_at,place) values($1,$2,'Pasado',now()-interval '1 day','Plaza')",
+        [id, alice],
+      ),
+    ).rejects.toThrow("AFIN_ACTIVITY_PAST");
+    await db.exec("ROLLBACK TO past; RELEASE past");
+    await db.query(
+      "insert into public.activities(group_id,created_by,title,starts_at,place) values($1,$2,'Futuro',now()+interval '1 day','Plaza')",
+      [id, alice],
+    );
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true); SAVEPOINT outsider`);
+    await expect(
+      db.query(
+        "insert into public.activities(group_id,created_by,title,starts_at,place) values($1,$2,'Falso',now()+interval '1 day','Plaza')",
+        [id, carol],
+      ),
+    ).rejects.toThrow();
+    await db.exec("ROLLBACK TO outsider; RELEASE outsider");
+    expect((await db.query("select id from public.activities")).rows).toEqual([]);
+    expect((await db.query("select id from public.notifications")).rows).toEqual([]);
+  });
+  it("cascades activities and notices when their creator deletes the group", async () => {
+    const id = await createCustom(35, alice);
+    await db.query(
+      "insert into public.activities(group_id,created_by,title,starts_at,place) values($1,$2,'Encuentro',now()+interval '1 day','Plaza')",
+      [id, alice],
+    );
+    await db.query("select public.delete_custom_group($1,$2)", [id, "Fotografía al atardecer"]);
+    await db.exec("RESET ROLE");
+    expect((await db.query("select count(*)::int as n from public.activities")).rows).toEqual([
+      { n: 0 },
+    ]);
+    expect((await db.query("select count(*)::int as n from public.notifications")).rows).toEqual([
+      { n: 0 },
+    ]);
   });
 });

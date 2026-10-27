@@ -63,6 +63,8 @@ function InterestInvitation() {
           "like-counts",
           "member-counts",
           "shared-groups",
+          "notifications",
+          "notifications-unread",
         ].map((key) => qc.invalidateQueries({ queryKey: [key] })),
       );
       toast.success(`Te has apuntado a ${interest.name}`);

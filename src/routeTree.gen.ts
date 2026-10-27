@@ -17,6 +17,7 @@ import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as RestablecerRouteImport } from './routes/restablecer'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedDescubrirRouteImport } from './routes/_authenticated/descubrir'
+import { Route as AuthenticatedNotificacionesRouteImport } from './routes/_authenticated/notificaciones'
 import { Route as AuthenticatedGruposIndexRouteImport } from './routes/_authenticated/grupos.index'
 import { Route as AuthenticatedGruposGroupIdRouteImport } from './routes/_authenticated/grupos.$groupId'
 import { Route as AuthenticatedInteresesInterestIdRouteImport } from './routes/_authenticated/intereses.$interestId'
@@ -60,6 +61,12 @@ const AuthenticatedDescubrirRoute = AuthenticatedDescubrirRouteImport.update({
   path: '/descubrir',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedNotificacionesRoute =
+  AuthenticatedNotificacionesRouteImport.update({
+    id: '/notificaciones',
+    path: '/notificaciones',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedGruposIndexRoute =
   AuthenticatedGruposIndexRouteImport.update({
     id: '/grupos/',
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/restablecer': typeof RestablecerRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
   '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos/': typeof AuthenticatedGruposIndexRoute
@@ -99,6 +107,7 @@ export interface FileRoutesByTo {
   '/restablecer': typeof RestablecerRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
   '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos': typeof AuthenticatedGruposIndexRoute
@@ -113,6 +122,7 @@ export interface FileRoutesById {
   '/restablecer': typeof RestablecerRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/descubrir': typeof AuthenticatedDescubrirRoute
+  '/_authenticated/notificaciones': typeof AuthenticatedNotificacionesRoute
   '/_authenticated/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
   '/_authenticated/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/_authenticated/grupos/': typeof AuthenticatedGruposIndexRoute
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/restablecer'
     | '/cuenta'
     | '/descubrir'
+    | '/notificaciones'
     | '/grupos/$groupId'
     | '/intereses/$interestId'
     | '/grupos/'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/restablecer'
     | '/cuenta'
     | '/descubrir'
+    | '/notificaciones'
     | '/grupos/$groupId'
     | '/intereses/$interestId'
     | '/grupos'
@@ -152,6 +164,7 @@ export interface FileRouteTypes {
     | '/restablecer'
     | '/_authenticated/cuenta'
     | '/_authenticated/descubrir'
+    | '/_authenticated/notificaciones'
     | '/_authenticated/grupos/$groupId'
     | '/_authenticated/intereses/$interestId'
     | '/_authenticated/grupos/'
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDescubrirRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/notificaciones': {
+      id: '/_authenticated/notificaciones'
+      path: '/notificaciones'
+      fullPath: '/notificaciones'
+      preLoaderRoute: typeof AuthenticatedNotificacionesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/grupos/': {
       id: '/_authenticated/grupos/'
       path: '/grupos'
@@ -251,6 +271,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedDescubrirRoute: typeof AuthenticatedDescubrirRoute
+  AuthenticatedNotificacionesRoute: typeof AuthenticatedNotificacionesRoute
   AuthenticatedGruposGroupIdRoute: typeof AuthenticatedGruposGroupIdRoute
   AuthenticatedInteresesInterestIdRoute: typeof AuthenticatedInteresesInterestIdRoute
   AuthenticatedGruposIndexRoute: typeof AuthenticatedGruposIndexRoute
@@ -259,6 +280,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedDescubrirRoute: AuthenticatedDescubrirRoute,
+  AuthenticatedNotificacionesRoute: AuthenticatedNotificacionesRoute,
   AuthenticatedGruposGroupIdRoute: AuthenticatedGruposGroupIdRoute,
   AuthenticatedInteresesInterestIdRoute: AuthenticatedInteresesInterestIdRoute,
   AuthenticatedGruposIndexRoute: AuthenticatedGruposIndexRoute,

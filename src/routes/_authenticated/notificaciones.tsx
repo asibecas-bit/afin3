@@ -1,0 +1,122 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Bell, CheckCheck } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { notificationsQuery, notificationTitle } from "@/lib/notifications";
+export const Route = createFileRoute("/_authenticated/notificaciones")({
+  head: () => ({ meta: [{ title: "Notificaciones — afín" }] }),
+  component: NotificationsPage,
+});
+function NotificationsPage() {
+  const { user } = Route.useRouteContext();
+  return <NotificationsCenter userId={user.id} />;
+}
+export function NotificationsCenter({ userId }: { userId: string }) {
+  const qc = useQueryClient();
+  const query = useInfiniteQuery(notificationsQuery(userId));
+  const rows = [...new Map(query.data?.pages.flat().map((n) => [n.id, n])).values()];
+  const mark = useMutation({
+    mutationFn: async (id: string | null) => {
+      let request = supabase
+        .from("notifications")
+        .update({ read_at: new Date().toISOString() })
+        .eq("recipient_id", userId)
+        .is("read_at", null);
+      if (id) request = request.eq("id", id);
+      const { error } = await request;
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["notifications", userId] }),
+        qc.invalidateQueries({ queryKey: ["notifications-unread", userId] }),
+      ]);
+    },
+    onError: () => toast.error("No se pudo marcar como leído. Inténtalo de nuevo."),
+  });
+  return (
+    <div className="grid gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="flex items-center gap-2 text-3xl font-extrabold">
+          <Bell aria-hidden /> Notificaciones
+        </h1>
+        <Button
+          variant="outline"
+          disabled={mark.isPending || query.isPending || rows.length === 0}
+          onClick={() => mark.mutate(null)}
+        >
+          <CheckCheck aria-hidden /> Marcar todas como leídas
+        </Button>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        Grupos disponibles, mensajes nuevos y actividades propuestas. Los avisos solo se muestran
+        mientras perteneces al grupo.
+      </p>
+      {query.isPending ? (
+        <p role="status">Cargando notificaciones…</p>
+      ) : query.isError ? (
+        <div role="alert" className="sticker p-5">
+          <p>No se pudieron cargar las notificaciones.</p>
+          <Button onClick={() => query.refetch()} variant="outline">
+            Reintentar
+          </Button>
+        </div>
+      ) : rows.length === 0 ? (
+        <div className="sticker p-6">
+          <h2 className="text-xl font-bold">Todavía no tienes notificaciones</h2>
+          <p className="mt-2 text-muted-foreground">
+            Aquí aparecerán los próximos avisos de tus grupos.
+          </p>
+        </div>
+      ) : (
+        <ul className="grid gap-3">
+          {rows.map((n) => (
+            <li
+              key={n.id}
+              className={`sticker flex flex-wrap items-start justify-between gap-3 p-4 ${n.read_at ? "" : "bg-accent/25"}`}
+            >
+              <div className="min-w-0 flex-1">
+                <Link
+                  to="/grupos/$groupId"
+                  params={{ groupId: n.group_id }}
+                  {...(n.kind === "activity" ? { hash: `activity-${n.event_id}` } : {})}
+                  className="font-bold underline-offset-4 hover:underline"
+                  onClick={() => {
+                    if (!n.read_at) mark.mutate(n.id);
+                  }}
+                >
+                  {notificationTitle(n.kind, n.groups?.name ?? "Grupo")}
+                </Link>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {new Date(n.created_at).toLocaleString("es-ES")}
+                  {!n.read_at ? " · Sin leer" : ""}
+                </p>
+              </div>
+              {!n.read_at && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={mark.isPending}
+                  onClick={() => mark.mutate(n.id)}
+                >
+                  Marcar como leída
+                </Button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {query.hasNextPage && (
+        <Button
+          variant="outline"
+          disabled={query.isFetchingNextPage}
+          onClick={() => query.fetchNextPage()}
+        >
+          {query.isFetchingNextPage ? "Cargando…" : "Ver más notificaciones"}
+        </Button>
+      )}
+    </div>
+  );
+}

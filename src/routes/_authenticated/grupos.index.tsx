@@ -81,6 +81,8 @@ function GroupsPage() {
         qc.invalidateQueries({ queryKey: ["member-counts"] }),
         qc.invalidateQueries({ queryKey: ["like-counts"] }),
         qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
       ]);
       toast.success(`Te has unido a ${name}`);
     } catch (error) {
@@ -98,6 +100,8 @@ function GroupsPage() {
         qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
         qc.invalidateQueries({ queryKey: ["like-counts"] }),
         qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
+        qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
       ]);
       toast(`Ya no estás apuntado a ${name}`);
     } catch {

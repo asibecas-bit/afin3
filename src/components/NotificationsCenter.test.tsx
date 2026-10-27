@@ -1,0 +1,91 @@
+import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { NotificationsCenter } from "@/routes/_authenticated/notificaciones";
+const api = vi.hoisted(() => ({
+  update: vi.fn(),
+  eq: vi.fn(),
+  is: vi.fn(),
+  error: null as unknown,
+}));
+vi.mock("@tanstack/react-router", () => ({
+  createFileRoute: () => () => ({}),
+  Link: ({
+    children,
+    params,
+    onClick,
+    hash,
+  }: {
+    children: ReactNode;
+    params: { groupId: string };
+    onClick: () => void;
+    hash?: string;
+  }) => (
+    <a href={`/grupos/${params.groupId}${hash ? "#" + hash : ""}`} onClick={onClick}>
+      {children}
+    </a>
+  ),
+}));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: { from: () => ({ update: api.update }) },
+}));
+function setup() {
+  const c = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+  c.setQueryData(["notifications", "viewer"], {
+    pages: [
+      [
+        {
+          id: "notice",
+          recipient_id: "viewer",
+          group_id: "group",
+          kind: "activity",
+          event_id: "activity",
+          created_at: "2026-10-27T12:00:00Z",
+          read_at: null,
+          groups: { name: "Fotografía" },
+        },
+      ],
+    ],
+    pageParams: [0],
+  });
+  vi.spyOn(c, "invalidateQueries").mockResolvedValue();
+  render(
+    <QueryClientProvider client={c}>
+      <NotificationsCenter userId="viewer" />
+    </QueryClientProvider>,
+  );
+}
+beforeEach(() => {
+  const chain = {
+    eq: api.eq,
+    is: api.is,
+    then: (resolve: (v: unknown) => unknown) => Promise.resolve({ error: api.error }).then(resolve),
+  };
+  api.eq.mockReturnValue(chain);
+  api.is.mockReturnValue(chain);
+  api.update.mockReturnValue(chain);
+  api.error = null;
+});
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+describe("notification inbox", () => {
+  it("links an activity notice to its group and marks only the selected own notice", async () => {
+    setup();
+    expect(
+      screen.getByRole("link", { name: "Nueva actividad propuesta en «Fotografía»" }),
+    ).toHaveAttribute("href", "/grupos/group#activity-activity");
+    fireEvent.click(screen.getByRole("button", { name: "Marcar como leída" }));
+    await waitFor(() => expect(api.eq).toHaveBeenCalledWith("id", "notice"));
+    expect(api.eq).toHaveBeenCalledWith("recipient_id", "viewer");
+    expect(api.is).toHaveBeenCalledWith("read_at", null);
+  });
+  it("marks all own unread notices without specifying another recipient", async () => {
+    setup();
+    fireEvent.click(screen.getByRole("button", { name: "Marcar todas como leídas" }));
+    await waitFor(() => expect(api.update).toHaveBeenCalled());
+    expect(api.eq.mock.calls).toEqual([["recipient_id", "viewer"]]);
+  });
+});

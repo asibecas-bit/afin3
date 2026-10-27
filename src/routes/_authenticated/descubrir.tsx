@@ -97,6 +97,8 @@ function Discover() {
           qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
           qc.invalidateQueries({ queryKey: ["like-counts"] }),
           qc.invalidateQueries({ queryKey: ["shared-groups", user.id] }),
+          qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
+          qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
           qc.invalidateQueries({ queryKey: ["groups"] }),
           qc.invalidateQueries({ queryKey: ["member-counts"] }),
           qc.invalidateQueries({ queryKey: ["my-memberships", user.id] }),
