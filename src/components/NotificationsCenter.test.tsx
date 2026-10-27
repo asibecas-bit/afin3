@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { notificationTitle } from "@/lib/notifications";
 import { NotificationsCenter } from "@/routes/_authenticated/notificaciones";
 const api = vi.hoisted(() => ({
   update: vi.fn(),
@@ -88,4 +89,11 @@ describe("notification inbox", () => {
     await waitFor(() => expect(api.update).toHaveBeenCalled());
     expect(api.eq.mock.calls).toEqual([["recipient_id", "viewer"]]);
   });
+});
+
+it("labels catalog creation separately from membership availability", () => {
+  expect(notificationTitle("group_created", "Fotografía")).toBe("Nuevo grupo: «Fotografía»");
+  expect(notificationTitle("group_ready", "Fotografía")).toBe(
+    "Tu grupo «Fotografía» ya está disponible",
+  );
 });

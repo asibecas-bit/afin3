@@ -51,8 +51,8 @@ export function NotificationsCenter({ userId }: { userId: string }) {
         </Button>
       </div>
       <p className="text-sm text-muted-foreground">
-        Grupos disponibles, mensajes nuevos y actividades propuestas. Los avisos solo se muestran
-        mientras perteneces al grupo.
+        Nuevos grupos para descubrir y avisos de tus grupos. Los mensajes y las actividades solo se
+        muestran mientras perteneces al grupo.
       </p>
       {query.isPending ? (
         <p role="status">Cargando notificaciones…</p>

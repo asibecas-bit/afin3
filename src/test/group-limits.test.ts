@@ -27,6 +27,7 @@ beforeAll(async () => {
     "20261027170801_create_custom_groups.sql",
     "20261027172548_delete_owned_custom_groups.sql",
     "20261027174930_group_notifications_and_activities.sql",
+    "20261027181931_notify_new_group_catalog.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -484,7 +485,7 @@ describe("private persisted notifications", () => {
     expect(
       (
         await db.query(
-          "select kind,recipient_id from public.notifications where kind<>'group_ready' order by kind",
+          "select kind,recipient_id from public.notifications where kind in ('message','activity') order by kind",
         )
       ).rows,
     ).toEqual([
@@ -552,7 +553,9 @@ describe("private persisted notifications", () => {
     ).rejects.toThrow();
     await db.exec("ROLLBACK TO outsider; RELEASE outsider");
     expect((await db.query("select id from public.activities")).rows).toEqual([]);
-    expect((await db.query("select id from public.notifications")).rows).toEqual([]);
+    expect((await db.query("select kind from public.notifications")).rows).toEqual([
+      { kind: "group_created" },
+    ]);
   });
   it("cascades activities and notices when their creator deletes the group", async () => {
     const id = await createCustom(35, alice);
@@ -567,6 +570,53 @@ describe("private persisted notifications", () => {
     ]);
     expect((await db.query("select count(*)::int as n from public.notifications")).rows).toEqual([
       { n: 0 },
+    ]);
+  });
+});
+
+describe("new-group catalog notifications", () => {
+  it("notifies non-members without joining them, and replaces the notice when they join", async () => {
+    const id = await createCustom(41, alice);
+    const interest = (
+      await db.query<{ interest_id: string }>("select interest_id from public.groups where id=$1", [
+        id,
+      ])
+    ).rows[0]!.interest_id;
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    expect((await db.query("select kind,group_id from public.notifications")).rows).toEqual([
+      { kind: "group_created", group_id: id },
+    ]);
+    expect((await db.query("select group_id from public.group_members")).rows).toEqual([]);
+    await db.exec("update public.notifications set read_at=now()");
+    expect(
+      (await db.query("select count(*)::int as n from public.notifications where read_at is null"))
+        .rows,
+    ).toEqual([{ n: 0 }]);
+    await db.query(
+      "insert into public.user_interests(user_id,interest_id,reaction) values($1,$2,'like')",
+      [bob, interest],
+    );
+    expect((await db.query("select kind,read_at from public.notifications")).rows).toEqual([
+      { kind: "group_ready", read_at: null },
+    ]);
+  });
+  it("announces automatic formation to outsiders while initial members receive only one group notice", async () => {
+    await db.exec(
+      "insert into auth.users(id,email) values('00000000-0000-0000-0000-000000000104','qa-dave@example.invalid')",
+    );
+    await like(0, alice);
+    await like(0, bob);
+    await like(0, carol);
+    await db.exec("RESET ROLE");
+    expect(
+      (
+        await db.query(
+          "select kind,count(*)::int as n from public.notifications group by kind order by kind",
+        )
+      ).rows,
+    ).toEqual([
+      { kind: "group_created", n: 1 },
+      { kind: "group_ready", n: 3 },
     ]);
   });
 });

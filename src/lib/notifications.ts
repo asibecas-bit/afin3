@@ -1,6 +1,7 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 export function notificationTitle(kind: string, groupName: string) {
+  if (kind === "group_created") return `Nuevo grupo: «${groupName}»`;
   if (kind === "group_ready") return `Tu grupo «${groupName}» ya está disponible`;
   if (kind === "activity") return `Nueva actividad propuesta en «${groupName}»`;
   return `Nuevo mensaje en «${groupName}»`;
