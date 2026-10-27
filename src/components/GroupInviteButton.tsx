@@ -1,0 +1,122 @@
+import { useId, useRef, useState } from "react";
+import { Check, Copy, Share2, UserPlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+export function GroupInviteButton({ groupId, groupName }: { groupId: string; groupName: string }) {
+  const inputId = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const [url, setUrl] = useState("");
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [canShare, setCanShare] = useState(false);
+
+  function changeOpen(value: boolean) {
+    if (value) {
+      // A plain group URL, never the current location's auth tokens or query string.
+      setUrl(new URL(`/grupos/${encodeURIComponent(groupId)}`, window.location.origin).href);
+      setCanShare(typeof navigator.share === "function");
+      setCopied(false);
+      setNotice("");
+    }
+    setOpen(value);
+  }
+
+  async function copy() {
+    if (busy) return;
+    setBusy(true);
+    setNotice("");
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      setNotice("No se pudo copiar automáticamente. Selecciona y copia el enlace de arriba.");
+      input.current?.focus();
+      input.current?.select();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function share() {
+    if (busy || !navigator.share) return;
+    setBusy(true);
+    setNotice("");
+    try {
+      await navigator.share({
+        title: `${groupName} — afín`,
+        text: `¡Únete al grupo ${groupName} en afín!`,
+        url,
+      });
+    } catch (error) {
+      // Cancelling the device menu is intentional, not an error or a request to copy.
+      if (!(error instanceof Error && error.name === "AbortError")) {
+        setNotice("No se pudo abrir el menú para compartir. Puedes copiar el enlace.");
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={changeOpen}>
+      <DialogTrigger asChild>
+        <Button type="button" variant="outline" size="sm">
+          <UserPlus aria-hidden /> Invitar
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="w-[calc(100%_-_2rem)] rounded-2xl border-2 border-ink sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle className="pr-5 text-2xl font-extrabold">Invita a tu gente</DialogTitle>
+          <DialogDescription>
+            Comparte el enlace de {groupName}. La otra persona podrá entrar o registrarse y pulsar
+            «Unirme».
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-2">
+          <Label htmlFor={inputId}>Enlace del grupo</Label>
+          <Input
+            ref={input}
+            id={inputId}
+            readOnly
+            value={url}
+            onFocus={(event) => event.target.select()}
+          />
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button type="button" onClick={copy} disabled={busy}>
+            {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+            {copied ? "Enlace copiado" : "Copiar enlace"}
+          </Button>
+          {canShare && (
+            <Button type="button" variant="outline" onClick={share} disabled={busy}>
+              <Share2 aria-hidden /> Compartir
+            </Button>
+          )}
+        </div>
+        {(notice || copied) && (
+          <p role="status" className="text-sm">
+            {notice || "Enlace copiado. Ya puedes pegarlo en un mensaje."}
+          </p>
+        )}
+        <p className="text-sm text-muted-foreground">
+          El enlace no añade a nadie automáticamente ni da acceso al chat. Al unirse se aplicará el
+          límite de grupos de su plan.
+        </p>
+      </DialogContent>
+    </Dialog>
+  );
+}

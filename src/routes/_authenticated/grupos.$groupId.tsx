@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { GroupInviteButton } from "@/components/GroupInviteButton";
 import { reactionErrorMessage } from "@/lib/plans";
 import { Input } from "@/components/ui/input";
 import { PersonAvatar } from "@/components/Avatar";
@@ -170,7 +171,7 @@ function GroupPage() {
         <ArrowLeft className="size-4" /> Mis grupos
       </Link>
 
-      <div className="sticker flex items-center gap-3 p-3 sm:gap-4 sm:p-5">
+      <div className="sticker flex flex-wrap items-center gap-3 p-3 sm:gap-4 sm:p-5">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-accent text-3xl sm:size-16 sm:text-4xl">
           {interest?.emoji}
         </span>
@@ -181,15 +182,18 @@ function GroupPage() {
           </p>
         </div>
         {isMember ? (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => changeMembership("pass")}
-            disabled={membershipBusy}
-            aria-label="Salir del grupo"
-          >
-            <LogOut /> <span className="hidden sm:inline">Salir</span>
-          </Button>
+          <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
+            <GroupInviteButton groupId={groupId} groupName={group.name} />
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => changeMembership("pass")}
+              disabled={membershipBusy}
+              aria-label="Salir del grupo"
+            >
+              <LogOut /> <span className="hidden sm:inline">Salir</span>
+            </Button>
+          </div>
         ) : (
           <Button onClick={() => changeMembership("like")} disabled={membershipBusy}>
             <Plus /> Unirme

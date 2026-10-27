@@ -36,3 +36,5 @@ Todas las cuentas nuevas y existentes reciben el plan `free` mediante la migraci
 Las pruebas de permisos ejecutan la migración de suscripciones en PostgreSQL embebido (PGlite) con usuarios y roles simulados. Verifican el backfill, que los metadatos de registro no asignan planes de pago, el aislamiento de lecturas y el rechazo de escrituras y accesos anónimos.
 
 Los cambios se preparan en una rama para revisión. Se conserva el historial del proyecto; consulta `AGENTS.md` antes de contribuir.
+
+Los miembros pueden invitar desde el botón «Invitar» de cada grupo: copia un enlace directo y permite compartirlo con el menú del dispositivo cuando está disponible. El visitante debe autenticarse y confirmar «Unirme»; se mantienen RLS y los límites de su plan. El acceso del sitio debe permitir a ese visitante entrar: la publicación actual sigue privada.
