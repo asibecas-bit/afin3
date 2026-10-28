@@ -1,3 +1,4 @@
+import { DeleteAccount } from "@/components/DeleteAccount";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -155,6 +156,18 @@ function AccountPage() {
           <Link to="/planes">Ver planes</Link>
         </Button>
       </section>
+      <section className="sticker mt-6 p-6">
+        <h2 className="text-2xl font-bold">Información y convivencia</h2>
+        <div className="mt-4 flex flex-wrap gap-4">
+          <Link className="underline" to="/privacidad">
+            Privacidad (borrador)
+          </Link>
+          <Link className="underline" to="/normas">
+            Normas de convivencia
+          </Link>
+        </div>
+      </section>
+      <DeleteAccount />
     </div>
   );
 }

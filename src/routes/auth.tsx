@@ -8,7 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
 
-const searchSchema = z.object({ redirect: z.string().optional() });
+const searchSchema = z.object({
+  redirect: z.string().optional(),
+  mode: z.enum(["signup", "signin"]).optional(),
+});
 
 function safeRedirect(target?: string) {
   if (!target) return "/descubrir";
@@ -51,7 +54,7 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signup");
+  const [mode, setMode] = useState<"signin" | "signup">(search.mode ?? "signup");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -137,6 +140,21 @@ function AuthPage() {
             <h1 className="text-3xl font-extrabold">
               {mode === "signup" ? "Únete a afín" : "Hola de nuevo"}
             </h1>
+            {mode === "signup" && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                Usamos tu correo y nombre para crear la cuenta y tus intereses para formar grupos.
+                Consulta el{" "}
+                <Link className="underline" to="/privacidad">
+                  borrador de privacidad
+                </Link>{" "}
+                y las{" "}
+                <Link className="underline" to="/normas">
+                  normas de convivencia
+                </Link>
+                . La información del responsable está pendiente de completar antes de abrir la beta
+                al público.
+              </p>
+            )}
             <p className="mt-2 text-muted-foreground">
               {mode === "signup"
                 ? "Crea tu cuenta y empieza a encontrar tu gente."

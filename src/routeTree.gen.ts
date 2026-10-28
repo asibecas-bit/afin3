@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CuentaEliminadaRouteImport } from './routes/cuenta-eliminada'
+import { Route as NormasRouteImport } from './routes/normas'
 import { Route as PlanesRouteImport } from './routes/planes'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as RestablecerRouteImport } from './routes/restablecer'
 import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
@@ -38,9 +41,24 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CuentaEliminadaRoute = CuentaEliminadaRouteImport.update({
+  id: '/cuenta-eliminada',
+  path: '/cuenta-eliminada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NormasRoute = NormasRouteImport.update({
+  id: '/normas',
+  path: '/normas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanesRoute = PlanesRouteImport.update({
   id: '/planes',
   path: '/planes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecuperarRoute = RecuperarRouteImport.update({
@@ -101,7 +119,10 @@ const AuthenticatedInteresesInterestIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cuenta-eliminada': typeof CuentaEliminadaRoute
+  '/normas': typeof NormasRoute
   '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
   '/recuperar': typeof RecuperarRoute
   '/restablecer': typeof RestablecerRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
@@ -116,7 +137,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cuenta-eliminada': typeof CuentaEliminadaRoute
+  '/normas': typeof NormasRoute
   '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
   '/recuperar': typeof RecuperarRoute
   '/restablecer': typeof RestablecerRoute
   '/cuenta': typeof AuthenticatedCuentaRoute
@@ -133,7 +157,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/cuenta-eliminada': typeof CuentaEliminadaRoute
+  '/normas': typeof NormasRoute
   '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
   '/recuperar': typeof RecuperarRoute
   '/restablecer': typeof RestablecerRoute
   '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
@@ -150,7 +177,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/cuenta-eliminada'
+    | '/normas'
     | '/planes'
+    | '/privacidad'
     | '/recuperar'
     | '/restablecer'
     | '/cuenta'
@@ -165,7 +195,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/cuenta-eliminada'
+    | '/normas'
     | '/planes'
+    | '/privacidad'
     | '/recuperar'
     | '/restablecer'
     | '/cuenta'
@@ -181,7 +214,10 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/cuenta-eliminada'
+    | '/normas'
     | '/planes'
+    | '/privacidad'
     | '/recuperar'
     | '/restablecer'
     | '/_authenticated/cuenta'
@@ -198,7 +234,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  CuentaEliminadaRoute: typeof CuentaEliminadaRoute
+  NormasRoute: typeof NormasRoute
   PlanesRoute: typeof PlanesRoute
+  PrivacidadRoute: typeof PrivacidadRoute
   RecuperarRoute: typeof RecuperarRoute
   RestablecerRoute: typeof RestablecerRoute
 }
@@ -226,11 +265,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cuenta-eliminada': {
+      id: '/cuenta-eliminada'
+      path: '/cuenta-eliminada'
+      fullPath: '/cuenta-eliminada'
+      preLoaderRoute: typeof CuentaEliminadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/normas': {
+      id: '/normas'
+      path: '/normas'
+      fullPath: '/normas'
+      preLoaderRoute: typeof NormasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planes': {
       id: '/planes'
       path: '/planes'
       fullPath: '/planes'
       preLoaderRoute: typeof PlanesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recuperar': {
@@ -335,7 +395,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  CuentaEliminadaRoute: CuentaEliminadaRoute,
+  NormasRoute: NormasRoute,
   PlanesRoute: PlanesRoute,
+  PrivacidadRoute: PrivacidadRoute,
   RecuperarRoute: RecuperarRoute,
   RestablecerRoute: RestablecerRoute,
 }

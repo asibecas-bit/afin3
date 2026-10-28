@@ -34,6 +34,7 @@ beforeAll(async () => {
     "20261028001944_show_group_creator.sql",
     "20261028002426_admin_group_deletion.sql",
     "20261028002943_creator_attribution_in_catalog.sql",
+    "20261028005332_account_deletion_cleanup.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -1140,5 +1141,73 @@ describe("creator and administrator group removal", () => {
     await expect(
       db.query("select public.delete_custom_group($1,'nombre incorrecto')", [id]),
     ).rejects.toThrow("AFIN_GROUP_CONFIRMATION");
+  });
+});
+
+describe("account deletion cleanup", () => {
+  it("removes personal content, owned groups and participation, preserves other groups and prevents resurrection", async () => {
+    const { id: owned } = await safetyGroup(130);
+    const { id: other, message } = await safetyGroup(131);
+    await db.exec("RESET ROLE");
+    await db.query("update private.group_creation_requests set user_id=$1 where group_id=$2", [
+      bob,
+      other,
+    ]);
+    await db.query(
+      "insert into public.messages(group_id,user_id,content) values($1,$2,'Mensaje de Alice')",
+      [other, alice],
+    );
+    await db.query("delete from auth.users where id=$1", [alice]);
+    expect((await db.query("select id from public.groups where id=$1", [owned])).rows).toHaveLength(
+      0,
+    );
+    expect((await db.query("select id from public.groups where id=$1", [other])).rows).toHaveLength(
+      1,
+    );
+    for (const table of ["profiles", "user_interests", "group_members"]) {
+      const col = table === "profiles" ? "id" : "user_id";
+      expect(
+        (await db.query(`select * from public.${table} where ${col}=$1`, [alice])).rows,
+      ).toHaveLength(0);
+    }
+    expect(
+      (await db.query("select id from public.messages where user_id=$1", [alice])).rows,
+    ).toHaveLength(0);
+    expect(
+      (await db.query("select id from public.messages where id=$1", [message])).rows,
+    ).toHaveLength(1);
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${carol}',true)`,
+    );
+    await expect(
+      db.query(
+        "select public.create_custom_group($1,'No recrear','No debe resucitar el grupo','Otros','online',null,null,null)",
+        [owned],
+      ),
+    ).rejects.toThrow("AFIN_GROUP_ALREADY_DELETED");
+  });
+  it("keeps restricted evidence while removing messages and identifying target name", async () => {
+    const { id, message } = await safetyGroup(132);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    const report = (
+      await db.query<{ id: string }>(
+        "select public.report_user($1,$2,$3,'spam','Evidencia necesaria') as id",
+        [id, bob, message],
+      )
+    ).rows[0]!.id;
+    await db.exec("RESET ROLE");
+    await db.query("delete from auth.users where id=$1", [bob]);
+    const evidence = (
+      await db.query<{ target_id: string | null; target_name: string; message_snapshot: string }>(
+        "select target_id,target_name,message_snapshot from private.safety_reports where id=$1",
+        [report],
+      )
+    ).rows[0]!;
+    expect(evidence.target_id).toBeNull();
+    expect(evidence.target_name).toBe("Cuenta eliminada");
+    expect(evidence.message_snapshot).toBe("Contenido de prueba");
+    expect(
+      (await db.query("select id from public.messages where id=$1", [message])).rows,
+    ).toHaveLength(0);
   });
 });
