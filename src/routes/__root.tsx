@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/afin-icon-v2.png", type: "image/png", sizes: "256x256" },
     ],
   }),
   shellComponent: RootShell,
