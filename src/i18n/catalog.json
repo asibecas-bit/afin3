@@ -2986,5 +2986,61 @@
   "No se pudo borrar la notificación. Inténtalo de nuevo.": {
     "ca": "No s’ha pogut esborrar la notificació. Torna-ho a provar.",
     "en": "Could not delete the notification. Try again."
+  },
+  "Plan {0} activado sin coste.": {
+    "ca": "Pla {0} activat sense cost.",
+    "en": "{0} plan activated at no cost."
+  },
+  "Este plan admite menos grupos de los que tienes. Sal de algún grupo o retira intereses en formación antes de cambiar.": {
+    "ca": "Aquest pla admet menys grups dels que tens. Surt d’algun grup o retira interessos en formació abans de canviar.",
+    "en": "This plan allows fewer groups than you currently have. Leave a group or remove pending interests before switching."
+  },
+  "La activación gratuita de planes ya no está disponible. No se ha realizado ningún cobro.": {
+    "ca": "L’activació gratuïta de plans ja no està disponible. No s’ha fet cap cobrament.",
+    "en": "Free plan activation is no longer available. You have not been charged."
+  },
+  "No se pudo cambiar el plan. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut canviar el pla. Torna-ho a provar.",
+    "en": "Could not change your plan. Try again."
+  },
+  "Activando…": {
+    "ca": "Activant…",
+    "en": "Activating…"
+  },
+  "Tu plan actual": {
+    "ca": "El teu pla actual",
+    "en": "Your current plan"
+  },
+  "Elegir {0} gratis": {
+    "ca": "Tria {0} gratis",
+    "en": "Choose {0} for free"
+  },
+  "Consultando disponibilidad de planes…": {
+    "ca": "Consultant la disponibilitat dels plans…",
+    "en": "Checking plan availability…"
+  },
+  "No se pudo consultar la disponibilidad de planes.": {
+    "ca": "No s’ha pogut consultar la disponibilitat dels plans.",
+    "en": "Could not check plan availability."
+  },
+  "Todos los planes gratis durante el lanzamiento": {
+    "ca": "Tots els plans gratis durant el llançament",
+    "en": "All plans free during launch"
+  },
+  "Elige Gratuita, Pro o Premium sin pagar y sin tarjeta. No se activarán cobros automáticamente.": {
+    "ca": "Tria Gratuïta, Pro o Premium sense pagar i sense targeta. No s’activaran cobraments automàticament.",
+    "en": "Choose Free, Pro or Premium without paying or providing a card. Charges will not start automatically."
+  },
+  "Gratis por ahora": {
+    "ca": "Gratis de moment",
+    "en": "Free for now"
+  },
+  "Precio previsto: {0} al mes o {1} al año. Ahora, sin coste.": {
+    "ca": "Preu previst: {0} al mes o {1} a l’any. Ara, sense cost.",
+    "en": "Planned price: {0} a month or {1} a year. Currently free."
+  },
+  "Los límites incluyen los grupos activos y en formación, tanto al crearlos como al unirte. Cualquier futura contratación de pago requerirá tu aceptación expresa.": {
+    "ca": "Els límits inclouen els grups actius i en formació, tant si els crees com si t’hi uneixes. Qualsevol futura contractació de pagament requerirà la teva acceptació expressa.",
+    "en": "Limits include active and forming groups, whether you create or join them. Any future paid subscription will require your explicit agreement."
   }
 }

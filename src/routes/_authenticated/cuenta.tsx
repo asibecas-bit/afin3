@@ -1,4 +1,5 @@
 import { t, useLanguage } from "@/i18n";
+import { LaunchPlanSelector } from "@/components/LaunchPlanSelector";
 import { DeleteAccount } from "@/components/DeleteAccount";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -155,11 +156,7 @@ function AccountPage() {
         <div className="mt-4">
           <GroupAllowance userId={user.id} />
         </div>
-        <p className="mt-3 text-sm text-muted-foreground">
-          {t(
-            "Pro: 1 € al mes o 10 € al año. Premium: 3 € al mes o 30 € al año. La contratación de estos planes estará disponible próximamente.",
-          )}
-        </p>
+        <LaunchPlanSelector currentPlan={plan?.id} />
         <Button asChild variant="outline" className="mt-5">
           <Link to="/planes">{t("Ver planes")}</Link>
         </Button>

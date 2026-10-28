@@ -36,6 +36,7 @@ beforeAll(async () => {
     "20261028002943_creator_attribution_in_catalog.sql",
     "20261028005332_account_deletion_cleanup.sql",
     "20261028074840_delete_own_notifications.sql",
+    "20261028115001_enable_free_launch_plans.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -1263,5 +1264,83 @@ describe("notification deletion ownership", () => {
         )
       ).rows,
     ).toEqual([{ allowed: false }]);
+  });
+});
+
+describe("free launch plan selection", () => {
+  it("activates only the caller's plan and records launch access without permitting table writes", async () => {
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true)`,
+    );
+    expect(
+      (await db.query("select public.choose_free_launch_plan('premium') as plan")).rows,
+    ).toEqual([{ plan: "premium" }]);
+    expect(
+      (await db.query("select user_id,plan,status,access_source from public.account_subscriptions"))
+        .rows,
+    ).toEqual([{ user_id: alice, plan: "premium", status: "active", access_source: "launch" }]);
+    await db.exec("SAVEPOINT forbidden");
+    await expect(
+      db.exec("update public.account_subscriptions set plan='premium'"),
+    ).rejects.toThrow();
+    await db.exec("ROLLBACK TO forbidden; RESET ROLE");
+    expect(
+      (await db.query("select plan from public.account_subscriptions where user_id=$1", [bob]))
+        .rows,
+    ).toEqual([{ plan: "free" }]);
+  });
+  it("enforces five slots for Pro and unlimited slots for Premium, without losing groups on rejected downgrade", async () => {
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true); SELECT public.choose_free_launch_plan('pro'); RESET ROLE`,
+    );
+    for (let i = 0; i < 5; i++) await like(i);
+    await blocked(5, "AFIN_GROUP_LIMIT");
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true); SELECT public.choose_free_launch_plan('premium'); RESET ROLE`,
+    );
+    await like(5);
+    await like(6);
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true); SAVEPOINT smaller`,
+    );
+    await expect(db.query("select public.choose_free_launch_plan('pro')")).rejects.toThrow(
+      "AFIN_PLAN_TOO_SMALL",
+    );
+    await db.exec("ROLLBACK TO smaller");
+    expect((await db.query("select plan from public.account_subscriptions")).rows).toEqual([
+      { plan: "premium" },
+    ]);
+    expect(
+      (await db.query("select count(*)::int as n from public.user_interests where reaction='like'"))
+        .rows,
+    ).toEqual([{ n: 7 }]);
+  });
+  it("can be disabled on the server and rejects invalid plans and anonymous selection", async () => {
+    await db.exec("SET LOCAL ROLE anon");
+    expect((await db.query("select public.launch_plans_available() as available")).rows).toEqual([
+      { available: true },
+    ]);
+    await db.exec("SAVEPOINT anonymous");
+    await expect(db.query("select public.choose_free_launch_plan('premium')")).rejects.toThrow();
+    await db.exec(
+      `ROLLBACK TO anonymous; RESET ROLE; UPDATE private.launch_plan_settings SET enabled=false; SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true); SAVEPOINT closed`,
+    );
+    await expect(db.query("select public.choose_free_launch_plan('premium')")).rejects.toThrow(
+      "AFIN_LAUNCH_CLOSED",
+    );
+    await db.exec("ROLLBACK TO closed; SAVEPOINT invalid");
+    await expect(db.query("select public.choose_free_launch_plan('admin')")).rejects.toThrow(
+      "AFIN_INVALID_PLAN",
+    );
+    await db.exec("ROLLBACK TO invalid; SAVEPOINT no_identity");
+    await db.exec("SELECT set_config('request.jwt.claim.sub','',true)");
+    await expect(db.query("select public.choose_free_launch_plan('premium')")).rejects.toThrow(
+      "AFIN_AUTH_REQUIRED",
+    );
+    await db.exec("ROLLBACK TO no_identity; RESET ROLE");
+    expect(
+      (await db.query("select plan from public.account_subscriptions where user_id=$1", [alice]))
+        .rows,
+    ).toEqual([{ plan: "free" }]);
   });
 });

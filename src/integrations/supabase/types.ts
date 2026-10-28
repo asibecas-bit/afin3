@@ -132,6 +132,7 @@ export type Database = {
       };
       account_subscriptions: {
         Row: {
+          access_source: string;
           created_at: string;
           plan: string;
           status: string;
@@ -139,6 +140,7 @@ export type Database = {
           user_id: string;
         };
         Insert: {
+          access_source?: string;
           created_at?: string;
           plan?: string;
           status?: string;
@@ -146,6 +148,7 @@ export type Database = {
           user_id: string;
         };
         Update: {
+          access_source?: string;
           created_at?: string;
           plan?: string;
           status?: string;
@@ -356,6 +359,8 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      launch_plans_available: { Args: Record<PropertyKey, never>; Returns: boolean };
+      choose_free_launch_plan: { Args: { p_plan: string }; Returns: string };
       group_creator: {
         Args: { p_group: string };
         Returns: { kind: string; display_name: string | null; is_self: boolean }[];
