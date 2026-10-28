@@ -2970,5 +2970,21 @@
   "¡Nace el grupo! {0} personas habéis coincidido en {1}. Presentaos 👋": {
     "ca": "Neix el grup! {0} persones heu coincidit a {1}. Presenteu-vos 👋",
     "en": "A group is born! {0} people have matched on {1}. Introduce yourselves 👋"
+  },
+  "Borrar": {
+    "ca": "Esborra",
+    "en": "Delete"
+  },
+  "Borrando…": {
+    "ca": "Esborrant…",
+    "en": "Deleting…"
+  },
+  "Borrar notificación: {0}": {
+    "ca": "Esborra la notificació: {0}",
+    "en": "Delete notification: {0}"
+  },
+  "No se pudo borrar la notificación. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut esborrar la notificació. Torna-ho a provar.",
+    "en": "Could not delete the notification. Try again."
   }
 }

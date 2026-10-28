@@ -3,7 +3,7 @@ import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Bell, CheckCheck } from "lucide-react";
+import { Bell, CheckCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -48,6 +48,27 @@ export function NotificationsCenter({ userId }: { userId: string }) {
       ]);
     },
     onError: () => toast.error(t("No se pudo marcar como leído. Inténtalo de nuevo.")),
+  });
+  const remove = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from("notifications")
+        .delete()
+        .eq("id", id)
+        .eq("recipient_id", userId);
+      if (error) throw error;
+    },
+    onSuccess: async (_, id) => {
+      await qc.cancelQueries({ queryKey: ["notifications", userId] });
+      qc.setQueryData<NonNullable<typeof query.data>>(["notifications", userId], (old) =>
+        old ? { ...old, pages: old.pages.map((page) => page.filter((n) => n.id !== id)) } : old,
+      );
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["notifications", userId] }),
+        qc.invalidateQueries({ queryKey: ["notifications-unread", userId] }),
+      ]);
+    },
+    onError: () => toast.error(t("No se pudo borrar la notificación. Inténtalo de nuevo.")),
   });
   return (
     <div className="grid gap-5">
@@ -115,16 +136,31 @@ export function NotificationsCenter({ userId }: { userId: string }) {
                   {!n.read_at ? t(" · Sin leer") : ""}
                 </p>
               </div>
-              {!n.read_at && (
+              <div className="flex flex-wrap items-center gap-2">
+                {!n.read_at && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={mark.isPending}
+                    onClick={() => mark.mutate(n.id)}
+                  >
+                    {t("Marcar como leída")}
+                  </Button>
+                )}
                 <Button
                   size="sm"
                   variant="outline"
-                  disabled={mark.isPending}
-                  onClick={() => mark.mutate(n.id)}
+                  aria-label={t(
+                    "Borrar notificación: {0}",
+                    notificationTitle(n.kind, n.groups?.name ?? t("Grupo")),
+                  )}
+                  disabled={remove.isPending}
+                  onClick={() => remove.mutate(n.id)}
                 >
-                  {t("Marcar como leída")}
+                  <Trash2 aria-hidden className="size-4" />
+                  {remove.isPending && remove.variables === n.id ? t("Borrando…") : t("Borrar")}
                 </Button>
-              )}
+              </div>
             </li>
           ))}
         </ul>

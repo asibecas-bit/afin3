@@ -91,3 +91,6 @@ La interfaz está disponible en castellano, catalán e inglés desde el selector
 Los nombres y contenidos escritos por personas, mensajes, actividades y encuestas se conservan. Solo los temas del catálogo inicial se traducen; los temas `grupo-*` conservan el contenido original. Los identificadores, valores de perfil y la confirmación `ELIMINAR MI CUENTA` siguen siendo canónicos. Los textos legales están traducidos pero privacidad sigue siendo un borrador pendiente de completar. Las plantillas de correo y pantallas de proveedores externos no forman parte de esta traducción.
 
 Ejecutar `npm run check:i18n` para comprobar que toda llamada estática a `t()` tiene traducciones y `npm test` para verificar interpolaciones, persistencia, borradores y valores enviados al guardar perfiles.
+
+
+Notification inbox deletion: every read/unread notice has a localized Borrar button. The client deletes exactly the selected ID with a recipient filter; DELETE is granted only to authenticated users with an own-recipient RLS policy. Existing SELECT visibility still applies. No group/event or other recipient row is removed. Success removes the cached row, refetches paginated results and invalidates the unread count; failures retain the notice and allow retry.

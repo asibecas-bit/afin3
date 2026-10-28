@@ -6,6 +6,7 @@ import { notificationTitle } from "@/lib/notifications";
 import { NotificationsCenter } from "@/routes/_authenticated/notificaciones";
 const api = vi.hoisted(() => ({
   update: vi.fn(),
+  delete: vi.fn(),
   eq: vi.fn(),
   is: vi.fn(),
   error: null as unknown,
@@ -29,9 +30,9 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: () => ({ update: api.update }) },
+  supabase: { from: () => ({ update: api.update, delete: api.delete }) },
 }));
-function setup() {
+function setup(readAt: string | null = null) {
   const c = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
   c.setQueryData(["notifications", "viewer"], {
     pages: [
@@ -43,7 +44,7 @@ function setup() {
           kind: "activity",
           event_id: "activity",
           created_at: "2026-10-27T12:00:00Z",
-          read_at: null,
+          read_at: readAt,
           groups: { name: "Fotografía" },
         },
       ],
@@ -56,6 +57,7 @@ function setup() {
       <NotificationsCenter userId="viewer" />
     </QueryClientProvider>,
   );
+  return c;
 }
 beforeEach(() => {
   const chain = {
@@ -66,6 +68,7 @@ beforeEach(() => {
   api.eq.mockReturnValue(chain);
   api.is.mockReturnValue(chain);
   api.update.mockReturnValue(chain);
+  api.delete.mockReturnValue(chain);
   api.error = null;
 });
 afterEach(() => {
@@ -96,4 +99,36 @@ it("labels catalog creation separately from membership availability", () => {
   expect(notificationTitle("group_ready", "Fotografía")).toBe(
     "Tu grupo «Fotografía» ya está disponible",
   );
+});
+
+it.each([null, "2026-10-28T12:00:00Z"])(
+  "deletes a read or unread notice and refreshes its counter (%s)",
+  async (readAt) => {
+    const c = setup(readAt);
+    fireEvent.click(screen.getByRole("button", { name: /Borrar notificación:/ }));
+    await waitFor(() => expect(api.delete).toHaveBeenCalledTimes(1));
+    expect(api.eq.mock.calls).toEqual([
+      ["id", "notice"],
+      ["recipient_id", "viewer"],
+    ]);
+    await waitFor(() =>
+      expect(screen.getByText("Todavía no tienes notificaciones")).toBeInTheDocument(),
+    );
+    expect(c.invalidateQueries).toHaveBeenCalledWith({
+      queryKey: ["notifications-unread", "viewer"],
+    });
+  },
+);
+it("retains the notice and allows retry when deletion fails", async () => {
+  api.error = new Error("offline");
+  const c = setup();
+  fireEvent.click(screen.getByRole("button", { name: /Borrar notificación:/ }));
+  await waitFor(() => expect(api.delete).toHaveBeenCalledTimes(1));
+  await waitFor(() =>
+    expect(screen.getByRole("button", { name: /Borrar notificación:/ })).toBeEnabled(),
+  );
+  expect(
+    screen.getByRole("link", { name: "Nueva actividad propuesta en «Fotografía»" }),
+  ).toBeInTheDocument();
+  expect(c.invalidateQueries).not.toHaveBeenCalled();
 });

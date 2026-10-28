@@ -35,6 +35,7 @@ beforeAll(async () => {
     "20261028002426_admin_group_deletion.sql",
     "20261028002943_creator_attribution_in_catalog.sql",
     "20261028005332_account_deletion_cleanup.sql",
+    "20261028074840_delete_own_notifications.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -1209,5 +1210,58 @@ describe("account deletion cleanup", () => {
     expect(
       (await db.query("select id from public.messages where id=$1", [message])).rows,
     ).toHaveLength(0);
+  });
+});
+
+describe("notification deletion ownership", () => {
+  it("deletes only one own notice and leaves other recipients and group content intact", async () => {
+    const group = await createCustom(140, alice);
+    await createCustom(141, bob);
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${alice}',true)`,
+    );
+    const own = (
+      await db.query<{ id: string }>(
+        "select id from public.notifications where recipient_id=$1 order by id",
+        [alice],
+      )
+    ).rows;
+    expect(own.length).toBeGreaterThan(0);
+    expect(
+      (await db.query("delete from public.notifications where recipient_id=$1 returning id", [bob]))
+        .rows,
+    ).toHaveLength(0);
+    expect(
+      (await db.query("delete from public.notifications where id=$1 returning id", [own[0]!.id]))
+        .rows,
+    ).toEqual([own[0]]);
+    expect(
+      (await db.query("select id from public.notifications where id=$1", [own[0]!.id])).rows,
+    ).toHaveLength(0);
+    await db.exec("RESET ROLE");
+    expect(
+      (await db.query("select id from public.notifications where recipient_id=$1", [bob])).rows
+        .length,
+    ).toBeGreaterThan(0);
+    expect((await db.query("select id from public.groups where id=$1", [group])).rows).toHaveLength(
+      1,
+    );
+    expect(
+      (
+        await db.query(
+          "select count(*)::int as n from public.notifications where recipient_id=$1",
+          [alice],
+        )
+      ).rows[0],
+    ).toEqual({ n: own.length - 1 });
+  });
+  it("does not grant anonymous deletion", async () => {
+    expect(
+      (
+        await db.query(
+          "select has_table_privilege('anon','public.notifications','DELETE') as allowed",
+        )
+      ).rows,
+    ).toEqual([{ allowed: false }]);
   });
 });
