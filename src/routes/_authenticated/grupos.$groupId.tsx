@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { GroupPolls } from "@/components/GroupPolls";
 import { MemberIntroduction } from "@/components/ProfileIntroduction";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
@@ -166,6 +167,7 @@ function GroupPage() {
       qc.invalidateQueries({ queryKey: ["my-memberships", user.id] }),
       qc.invalidateQueries({ queryKey: ["my-reactions", user.id] }),
       qc.invalidateQueries({ queryKey: ["group-members", groupId] }),
+      qc.invalidateQueries({ queryKey: ["group-creator", groupId, user.id] }),
       qc.invalidateQueries({ queryKey: ["messages", groupId] }),
       qc.invalidateQueries({ queryKey: ["member-counts"] }),
       qc.invalidateQueries({ queryKey: ["like-counts"] }),
@@ -213,6 +215,7 @@ function GroupPage() {
           <p className="mt-1 text-xs font-semibold text-muted-foreground">
             {groupMeetingLabel(group)}
           </p>
+          <GroupCreator groupId={groupId} userId={user.id} />
         </div>
         <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
           {isMember ? (

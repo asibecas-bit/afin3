@@ -31,6 +31,7 @@ beforeAll(async () => {
     "20261027183425_blocking_reporting_and_moderation.sql",
     "20261027221452_brief_profile.sql",
     "20261027223041_group_polls.sql",
+    "20261028001944_show_group_creator.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -1034,5 +1035,34 @@ describe("poll moderation and blocks", () => {
     await expect(db.query("select public.close_group_poll($1)", [poll])).rejects.toThrow(
       "AFIN_POLL_FORBIDDEN",
     );
+  });
+});
+
+describe("group creator attribution", () => {
+  it("returns only creator name to members and retains attribution after creator leaves", async () => {
+    const { id, interest } = await safetyGroup(110);
+    const result = (await db.query("select * from public.group_creator($1)", [id])).rows;
+    expect(result).toEqual([{ kind: "person", display_name: "qa-alice", is_self: false }]);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${alice}',true)`);
+    await db.query(
+      "update public.user_interests set reaction='pass' where user_id=$1 and interest_id=$2",
+      [alice, interest],
+    );
+    expect(
+      (await db.query<{ is_self: boolean }>("select * from public.group_creator($1)", [id]))
+        .rows[0]!.is_self,
+    ).toBe(true);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    expect(
+      (await db.query<{ display_name: string }>("select * from public.group_creator($1)", [id]))
+        .rows[0]!.display_name,
+    ).toBe("qa-alice");
+  });
+  it("does not disclose creator names to a non-member", async () => {
+    const id = await createCustom(111, alice);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
+    expect((await db.query("select * from public.group_creator($1)", [id])).rows).toEqual([
+      { kind: "private", display_name: null, is_self: false },
+    ]);
   });
 });

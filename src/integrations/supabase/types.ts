@@ -356,6 +356,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      group_creator: {
+        Args: { p_group: string };
+        Returns: { kind: string; display_name: string | null; is_self: boolean }[];
+      };
       create_group_poll: {
         Args: { p_id: string; p_group: string; p_question: string; p_options: string[] };
         Returns: string;
