@@ -24,7 +24,7 @@ export function AppHeader({ userId }: { userId: string }) {
   return (
     <header className="sticky top-0 z-30 border-b-2 border-ink bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link to="/descubrir" className="shrink-0">
+        <Link to="/" aria-label="Ir a la portada de afín" className="shrink-0">
           <Logo />
         </Link>
         <nav className="flex items-center gap-0.5 sm:gap-1">
