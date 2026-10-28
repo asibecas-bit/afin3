@@ -32,6 +32,7 @@ beforeAll(async () => {
     "20261027221452_brief_profile.sql",
     "20261027223041_group_polls.sql",
     "20261028001944_show_group_creator.sql",
+    "20261028002426_admin_group_deletion.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -1064,5 +1065,76 @@ describe("group creator attribution", () => {
     expect((await db.query("select * from public.group_creator($1)", [id])).rows).toEqual([
       { kind: "private", display_name: null, is_self: false },
     ]);
+  });
+});
+
+describe("creator and administrator group removal", () => {
+  it("lets an administrator remove another creator’s group and keeps an audit snapshot", async () => {
+    const { id, interest } = await safetyGroup(120);
+    await db.exec("RESET ROLE");
+    await db.query("insert into private.app_moderators(user_id) values($1)", [carol]);
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${carol}',true)`,
+    );
+    expect(
+      (
+        await db.query<{ allowed: boolean }>(
+          "select public.can_delete_custom_group($1) as allowed",
+          [id],
+        )
+      ).rows[0]!.allowed,
+    ).toBe(true);
+    await db.query("select public.delete_custom_group($1,'Fotografía al atardecer')", [id]);
+    expect((await db.query("select id from public.groups where id=$1", [id])).rows).toHaveLength(0);
+    expect(
+      (await db.query("select id from public.interests where id=$1", [interest])).rows,
+    ).toHaveLength(0);
+    await db.exec("RESET ROLE");
+    const audit = (
+      await db.query<{ notes: string; group_id: string | null }>(
+        "select notes,group_id from private.moderation_actions where action='delete_group'",
+      )
+    ).rows[0]!;
+    expect(audit.group_id).toBeNull();
+    expect(JSON.parse(audit.notes)).toMatchObject({
+      deleted_group_id: id,
+      authority: "administrator",
+    });
+  });
+  it("denies normal members even if they know the exact group name", async () => {
+    const { id } = await safetyGroup(121);
+    await db.exec(`SELECT set_config('request.jwt.claim.sub','${bob}',true)`);
+    await expect(
+      db.query("select public.delete_custom_group($1,'Fotografía al atardecer')", [id]),
+    ).rejects.toThrow("AFIN_GROUP_DELETE_FORBIDDEN");
+  });
+  it("requires administrator confirmation and can remove automatic catalog groups", async () => {
+    for (const user of [alice, bob, carol]) await like(0, user);
+    await db.exec("RESET ROLE");
+    const id = (
+      await db.query<{ id: string }>("select id from public.groups where interest_id=$1", [
+        topics[0],
+      ])
+    ).rows[0]!.id;
+    await db.query("insert into private.app_moderators(user_id) values($1)", [carol]);
+    const name = (
+      await db.query<{ name: string }>("select name from public.groups where id=$1", [id])
+    ).rows[0]!.name;
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${carol}',true)`,
+    );
+    await db.query("select public.delete_custom_group($1,$2)", [id, name]);
+    expect((await db.query("select id from public.groups where id=$1", [id])).rows).toHaveLength(0);
+  });
+  it("rejects an incorrect confirmation for administrators", async () => {
+    const { id } = await safetyGroup(122);
+    await db.exec("RESET ROLE");
+    await db.query("insert into private.app_moderators(user_id) values($1)", [carol]);
+    await db.exec(
+      `SET LOCAL ROLE authenticated; SELECT set_config('request.jwt.claim.sub','${carol}',true)`,
+    );
+    await expect(
+      db.query("select public.delete_custom_group($1,'nombre incorrecto')", [id]),
+    ).rejects.toThrow("AFIN_GROUP_CONFIRMATION");
   });
 });

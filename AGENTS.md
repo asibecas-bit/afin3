@@ -40,3 +40,6 @@ Group polls: current members can propose a question with 2–6 distinct options 
 
 
 Group detail shows creator display-name attribution through the authenticated group_creator RPC. It returns only kind/name/is_self, never registry rows, user IDs or contacts. Current members can see the creator name even after the creator leaves; creators can see their own attribution. Other signed-in visitors get an invitation to join before seeing the name. Automatic catalog groups are labelled as automatic; deleted creator accounts are unavailable. Profile table RLS remains unchanged.
+
+
+Deletion authorization: the existing can_delete_custom_group/delete_custom_group RPCs now also allow explicitly appointed global administrators (private.app_moderators) to remove any group, including automatic catalog groups. Creators can still remove only their own custom groups, including after leaving. Exact-name confirmation is checked server-side. Root topic deletion prevents recreation and cascades group content, releasing quotas. Private audit records retain deleted group ID/name and actor authority; report evidence/request tombstones remain. No administrator account is automatically appointed by this migration.

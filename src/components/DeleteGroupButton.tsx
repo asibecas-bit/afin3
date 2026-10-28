@@ -80,13 +80,18 @@ export function DeleteGroupButton({
         "shared-groups",
         "notifications",
         "notifications-unread",
+        "group-polls",
+        "activities",
+        "group-creator",
+        "moderation-reports",
+        "my-safety-reports",
       ].map((key) => qc.invalidateQueries({ queryKey: [key] })),
     );
   }
   if (permission.isError)
     return (
       <Button size="sm" variant="outline" onClick={() => permission.refetch()}>
-        Reintentar opciones del creador
+        Reintentar permisos de eliminación
       </Button>
     );
   if (permission.data !== true) return null;
@@ -101,10 +106,11 @@ export function DeleteGroupButton({
         <DialogHeader>
           <DialogTitle className="pr-5 text-2xl font-extrabold">Eliminar «{groupName}»</DialogTitle>
           <DialogDescription>
-            Se eliminarán definitivamente el grupo y todos sus mensajes para todas las personas. Se
-            quitará de los intereses y se liberará la plaza que ocupa en los planes de sus miembros.
-            Las copias incluidas en denuncias podrán conservarse para revisión de moderación. Esta
-            acción no se puede deshacer.
+            Solo el creador o el administrador general pueden borrar este grupo. Se eliminarán
+            definitivamente el grupo, sus mensajes, actividades y encuestas para todas las personas.
+            Se quitará de los intereses y se liberará la plaza que ocupa en los planes de sus
+            miembros. Las copias incluidas en denuncias podrán conservarse para revisión de
+            moderación. Esta acción no se puede deshacer.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={remove} className="grid gap-4">
