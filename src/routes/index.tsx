@@ -1,3 +1,4 @@
+import { LandingAccountLink } from "@/components/LandingAccountLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Heart, MessagesSquare, Sparkles } from "lucide-react";
 import heroImg from "@/assets/hero-tribus.jpg";
@@ -55,9 +56,7 @@ function Landing() {
           <Link to="/planes" className="text-sm font-semibold">
             Planes
           </Link>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/auth">Entrar</Link>
-          </Button>
+          <LandingAccountLink />
         </div>
       </header>
 
