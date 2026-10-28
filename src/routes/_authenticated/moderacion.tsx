@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
@@ -131,6 +132,7 @@ export function ModerationCenter({ userId }: { userId: string }) {
             <li key={r.id} className="sticker grid gap-3 p-5">
               <div>
                 <h2 className="text-xl font-bold">{r.group_name}</h2>
+                {r.group_id && <GroupCreator groupId={r.group_id} userId={userId} />}
                 <p className="text-sm">Persona denunciada: {r.target_name}</p>
                 <p className="text-sm font-semibold">
                   {reportReasons.find((reason) => reason.id === r.reason)?.label ?? r.reason} ·{" "}

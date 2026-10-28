@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
@@ -7,6 +8,7 @@ import type { Interest } from "@/lib/queries";
 import { progressLabel } from "@/lib/groups";
 
 type Props = {
+  userId: string;
   interests: Interest[];
   reactions: { interest_id: string; reaction: string }[];
   groups: { id: string; interest_id: string }[];
@@ -21,7 +23,15 @@ export function normalizeSearch(value: string) {
     .toLocaleLowerCase("es")
     .trim();
 }
-export function InterestSearch({ interests, reactions, groups, counts, members, children }: Props) {
+export function InterestSearch({
+  userId,
+  interests,
+  reactions,
+  groups,
+  counts,
+  members,
+  children,
+}: Props) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("all");
@@ -208,6 +218,7 @@ export function InterestSearch({ interests, reactions, groups, counts, members, 
                         <span aria-hidden>{i.emoji} </span>
                         {i.name}
                       </h3>
+                      {group && <GroupCreator groupId={group.id} userId={userId} />}
                       <p className="mt-2 break-words text-sm text-muted-foreground">
                         {i.description}
                       </p>

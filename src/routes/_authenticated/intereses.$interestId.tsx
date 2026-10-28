@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -81,7 +82,10 @@ function InterestInvitation() {
       <GroupAllowance userId={user.id} />
       <section className="sticker grid gap-5 p-6">
         <span className="text-5xl">{interest.emoji}</span>
-        <h1 className="text-3xl font-extrabold">Te invitan a {interest.name}</h1>
+        <div>
+          <h1 className="text-3xl font-extrabold">Te invitan a {interest.name}</h1>
+          {group && <GroupCreator groupId={group.id} userId={user.id} />}
+        </div>
         <p>{interest.description}</p>
         {group ? (
           <div>

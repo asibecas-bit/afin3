@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Bell, CheckCheck } from "lucide-react";
@@ -93,6 +94,7 @@ export function NotificationsCenter({ userId }: { userId: string }) {
                 >
                   {notificationTitle(n.kind, n.groups?.name ?? "Grupo")}
                 </Link>
+                <GroupCreator groupId={n.group_id} userId={userId} />
                 <p className="mt-1 text-xs text-muted-foreground">
                   {new Date(n.created_at).toLocaleString("es-ES")}
                   {!n.read_at ? " · Sin leer" : ""}

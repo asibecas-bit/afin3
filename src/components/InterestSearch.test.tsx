@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { InterestSearch } from "./InterestSearch";
 import type { Interest } from "@/lib/queries";
+vi.mock("@/components/GroupCreator", () => ({ GroupCreator: () => <p>Creado por Ana</p> }));
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
     children,
@@ -44,6 +45,7 @@ const interests = [
 function setup() {
   render(
     <InterestSearch
+      userId="viewer"
       interests={interests}
       reactions={[
         { interest_id: "photo", reaction: "pass" },

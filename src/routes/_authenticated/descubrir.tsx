@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { InterestSearch } from "@/components/InterestSearch";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -145,6 +146,7 @@ function Discover() {
         </div>
 
         <InterestSearch
+          userId={user.id}
           interests={interests}
           reactions={reactions}
           groups={groups}
@@ -162,6 +164,7 @@ function Discover() {
                 )}
                 <SwipeCard
                   key={current.id}
+                  userId={user.id}
                   interest={current}
                   likes={likeCounts[current.id] ?? 0}
                   group={groupByInterest.get(current.id)}
@@ -249,9 +252,12 @@ function Discover() {
               const i = interests.find((x) => x.id === g.interest_id);
               return (
                 <li key={g.id} className="flex items-center justify-between text-sm">
-                  <span className="font-semibold">
-                    {i?.emoji} {g.name}
-                  </span>
+                  <div className="min-w-0">
+                    <span className="font-semibold">
+                      {i?.emoji} {g.name}
+                    </span>
+                    <GroupCreator groupId={g.id} userId={user.id} />
+                  </div>
                   <span className="text-muted-foreground">{memberCounts[g.id] ?? 0} 👤</span>
                 </li>
               );
@@ -278,6 +284,7 @@ function Stat({ value, label, tone }: { value: number; label: string; tone: stri
 }
 
 function SwipeCard({
+  userId,
   interest,
   likes,
   group,
@@ -285,6 +292,7 @@ function SwipeCard({
   onDecide,
   disabled,
 }: {
+  userId: string;
   interest: Interest;
   likes: number;
   group?: { id: string } | undefined;
@@ -358,6 +366,7 @@ function SwipeCard({
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <span className="text-7xl drop-shadow-sm sm:text-8xl">{interest.emoji}</span>
         <h2 className="mt-3 text-3xl font-extrabold sm:mt-5 sm:text-4xl">{interest.name}</h2>
+        {group && <GroupCreator groupId={group.id} userId={userId} />}
         <p className="mt-2 max-w-xs text-sm text-muted-foreground sm:mt-3 sm:text-base">
           {interest.description}
         </p>

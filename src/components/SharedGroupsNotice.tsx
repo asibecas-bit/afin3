@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Users } from "lucide-react";
@@ -67,6 +68,7 @@ export function SharedGroupsNotice({ userId, groupId }: { userId: string; groupI
                       >
                         {g.name}
                       </Link>
+                      <GroupCreator groupId={g.id} userId={userId} />
                     </li>
                   ))}
                 </ul>

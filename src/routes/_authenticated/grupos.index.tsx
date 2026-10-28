@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -148,6 +149,7 @@ function GroupsPage() {
                 >
                   <span className="text-5xl">{i?.emoji}</span>
                   <h3 className="mt-3 text-2xl font-bold">{g.name}</h3>
+                  <GroupCreator groupId={g.id} userId={user.id} />
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{g.description}</p>
                   <p className="mt-2 text-xs font-semibold">{groupMeetingLabel(g)}</p>
                   <div className="mt-4 flex items-center justify-between text-sm font-semibold">
@@ -226,6 +228,7 @@ function GroupsPage() {
                     >
                       {g.name}
                     </Link>
+                    <GroupCreator groupId={g.id} userId={user.id} />
                     <p className="text-xs text-muted-foreground">
                       {memberCounts[g.id] ?? 0} miembros
                     </p>

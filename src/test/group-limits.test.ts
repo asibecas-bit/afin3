@@ -33,6 +33,7 @@ beforeAll(async () => {
     "20261027223041_group_polls.sql",
     "20261028001944_show_group_creator.sql",
     "20261028002426_admin_group_deletion.sql",
+    "20261028002943_creator_attribution_in_catalog.sql",
   ]) {
     const sql = readFileSync(
       new URL(`../../supabase/migrations/${name}`, import.meta.url),
@@ -1059,12 +1060,15 @@ describe("group creator attribution", () => {
         .rows[0]!.display_name,
     ).toBe("qa-alice");
   });
-  it("does not disclose creator names to a non-member", async () => {
+  it("shows creator attribution to signed-in catalog viewers without exposing full profiles", async () => {
     const id = await createCustom(111, alice);
     await db.exec(`SELECT set_config('request.jwt.claim.sub','${carol}',true)`);
     expect((await db.query("select * from public.group_creator($1)", [id])).rows).toEqual([
-      { kind: "private", display_name: null, is_self: false },
+      { kind: "person", display_name: "qa-alice", is_self: false },
     ]);
+    expect(
+      (await db.query("select * from public.profiles where id=$1", [alice])).rows,
+    ).toHaveLength(0);
   });
 });
 

@@ -17,14 +17,7 @@ export function GroupCreator({ groupId, userId }: { groupId: string; userId: str
       </p>
     );
   if (creator.isError)
-    return (
-      <p className="mt-1 text-xs text-muted-foreground">
-        No se pudo consultar el creador.{" "}
-        <button type="button" className="underline" onClick={() => creator.refetch()}>
-          Reintentar
-        </button>
-      </p>
-    );
+    return <p className="mt-1 text-xs text-muted-foreground">No se pudo consultar el creador.</p>;
   const info = creator.data;
   if (!info) return null;
   return (

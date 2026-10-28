@@ -12,6 +12,7 @@ vi.mock("@tanstack/react-router", () => ({
 function setup(allowed = true) {
   const c = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } });
   c.setQueryData(["moderation-access", "viewer", "all"], allowed);
+  c.setQueryData(["group-creator", "group", "viewer"], {kind:"automatic",display_name:null,is_self:false});
   c.setQueryData(["moderation-reports", "viewer", "open"], {
     pages: [
       [

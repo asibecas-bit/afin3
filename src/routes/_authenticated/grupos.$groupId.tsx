@@ -209,13 +209,13 @@ function GroupPage() {
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-xl font-extrabold sm:text-3xl">{group.name}</h1>
+          <GroupCreator groupId={groupId} userId={user.id} />
           <p className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2 sm:text-base">
             {group.description}
           </p>
           <p className="mt-1 text-xs font-semibold text-muted-foreground">
             {groupMeetingLabel(group)}
           </p>
-          <GroupCreator groupId={groupId} userId={user.id} />
         </div>
         <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
           {isMember ? (

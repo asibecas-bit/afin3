@@ -1,3 +1,4 @@
+import { GroupCreator } from "@/components/GroupCreator";
 import { useState } from "react";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -69,6 +70,7 @@ export function ModerationBans({ userId }: { userId: string }) {
               <div>
                 <p className="font-bold">{b.target_name}</p>
                 <p className="text-sm">{b.group_name}</p>
+                <GroupCreator groupId={b.group_id} userId={userId} />
               </div>
               <Button
                 size="sm"
