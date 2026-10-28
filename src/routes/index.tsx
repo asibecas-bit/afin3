@@ -2,7 +2,7 @@ import { t, useLanguage } from "@/i18n";
 import { LandingAccountLink } from "@/components/LandingAccountLink";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Heart, MessagesSquare, Sparkles } from "lucide-react";
-import heroImg from "@/assets/hero-tribus.jpg";
+import heroImg from "@/assets/hero-tribus-photo.webp";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 export const Route = createFileRoute("/")({
