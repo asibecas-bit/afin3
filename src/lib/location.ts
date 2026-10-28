@@ -1,5 +1,5 @@
+import { t } from "@/i18n";
 import { z } from "zod";
-
 import { countries } from "./countries";
 export { countries };
 const codes = countries.map((c) => c.code);
@@ -21,7 +21,7 @@ export function parseLocation(draft: LocationDraft) {
     return { participation: "online", country_code: null, region: null, city: null };
   const country_code = z
     .string()
-    .refine((c) => codes.includes(c), "Selecciona un país.")
+    .refine((c) => codes.includes(c), t("Selecciona un país."))
     .parse(draft.country_code);
   return {
     participation: draft.participation,

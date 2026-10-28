@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -5,8 +6,8 @@ import { Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PersonAvatar } from "@/components/Avatar";
 import { sharedGroupsQuery } from "@/lib/queries";
-
 export function SharedGroupsNotice({ userId, groupId }: { userId: string; groupId?: string }) {
+  useLanguage();
   const query = useQuery(sharedGroupsQuery(userId));
   const connections = (query.data ?? []).filter(
     (person) => !groupId || person.groups.some((g) => g.id === groupId),
@@ -14,15 +15,15 @@ export function SharedGroupsNotice({ userId, groupId }: { userId: string; groupI
   if (query.isPending)
     return (
       <p role="status" className="text-sm text-muted-foreground">
-        Buscando personas con grupos en común…
+        {t("Buscando personas con grupos en común…")}
       </p>
     );
   if (query.isError)
     return (
       <div className="rounded-xl border-2 border-ink bg-muted p-4" role="alert">
-        <p className="text-sm">No se pudieron consultar los grupos en común.</p>
+        <p className="text-sm">{t("No se pudieron consultar los grupos en común.")}</p>
         <Button variant="outline" size="sm" className="mt-2" onClick={() => query.refetch()}>
-          Reintentar coincidencias
+          {t("Reintentar coincidencias")}
         </Button>
       </div>
     );
@@ -30,15 +31,20 @@ export function SharedGroupsNotice({ userId, groupId }: { userId: string; groupI
   return (
     <section
       className="sticker border-sage bg-sage/10 p-4 sm:p-5"
-      aria-label="Personas con grupos en común"
+      aria-label={t("Personas con grupos en común")}
     >
       <h2 className="flex items-center gap-2 text-xl font-extrabold">
-        <Users aria-hidden /> Coincidís en varios grupos
+        <Users aria-hidden />
+        {t(" Coincidís en varios grupos")}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {groupId
-          ? "Hay personas de este grupo con las que también coincides en otros."
-          : `Compartes más de un grupo con ${connections.length} ${connections.length === 1 ? "persona" : "personas"}.`}
+          ? t("Hay personas de este grupo con las que también coincides en otros.")
+          : t(
+              "Compartes más de un grupo con {0} {1}.",
+              connections.length,
+              connections.length === 1 ? t("persona") : t("personas"),
+            )}
       </p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {connections.map((person) => {
@@ -50,13 +56,17 @@ export function SharedGroupsNotice({ userId, groupId }: { userId: string; groupI
                 <div className="min-w-0">
                   <p className="break-words font-bold">{person.displayName}</p>
                   <p className="text-xs text-muted-foreground">
-                    {person.groups.length} grupos en común{groupId ? " contando este" : ""}
+                    {person.groups.length}
+                    {t(" grupos en común")}
+                    {groupId ? t(" contando este") : ""}
                   </p>
                 </div>
               </div>
               <details className="mt-3">
                 <summary className="cursor-pointer text-sm font-semibold underline-offset-4 hover:underline">
-                  {groupId ? "Ver los otros grupos que compartís" : "Ver los grupos que compartís"}
+                  {groupId
+                    ? t("Ver los otros grupos que compartís")
+                    : t("Ver los grupos que compartís")}
                 </summary>
                 <ul className="mt-2 grid gap-2">
                   {otherGroups.map((g) => (

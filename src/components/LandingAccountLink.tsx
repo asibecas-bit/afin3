@@ -1,10 +1,11 @@
+import { t, useLanguage } from "@/i18n";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-
 export function LandingAccountLink() {
+  useLanguage();
   const [userId, setUserId] = useState<string | null | undefined>(undefined);
   useEffect(() => {
     let active = true,
@@ -41,17 +42,17 @@ export function LandingAccountLink() {
   });
   if (userId === undefined)
     return (
-      <Button variant="outline" size="sm" disabled aria-label="Comprobando sesión">
+      <Button variant="outline" size="sm" disabled aria-label={t("Comprobando sesión")}>
         …
       </Button>
     );
   if (!userId)
     return (
       <Button asChild variant="outline" size="sm">
-        <Link to="/auth">Entrar</Link>
+        <Link to="/auth">{t("Entrar")}</Link>
       </Button>
     );
-  const name = profile.data?.display_name?.trim() || "Mi cuenta";
+  const name = profile.data?.display_name?.trim() || t("Mi cuenta");
   return (
     <Button asChild variant="outline" size="sm" className="max-w-[40vw] sm:max-w-52">
       <Link to="/cuenta" title={name}>

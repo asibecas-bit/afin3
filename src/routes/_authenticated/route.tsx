@@ -1,7 +1,7 @@
+import { useLanguage } from "@/i18n";
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
-
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async ({ location }) => {
@@ -13,8 +13,8 @@ export const Route = createFileRoute("/_authenticated")({
   },
   component: AuthenticatedLayout,
 });
-
 function AuthenticatedLayout() {
+  useLanguage();
   const { user } = Route.useRouteContext();
   return (
     <div className="min-h-screen">

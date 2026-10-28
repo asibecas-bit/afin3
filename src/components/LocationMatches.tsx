@@ -1,10 +1,12 @@
+import { topicText } from "@/i18n";
+import { t, useLanguage } from "@/i18n";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { MapPin, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { interestsQuery, locationMatchesQuery, myLocationQuery } from "@/lib/queries";
-
 export function LocationMatches({ userId }: { userId: string }) {
+  useLanguage();
   const location = useQuery(myLocationQuery(userId));
   const matches = useQuery({ ...locationMatchesQuery(userId), enabled: Boolean(location.data) });
   const interests = useQuery(interestsQuery);
@@ -18,15 +20,15 @@ export function LocationMatches({ userId }: { userId: string }) {
     <section className="sticker p-5" aria-labelledby="location-matches-title">
       <h2 id="location-matches-title" className="flex items-center gap-2 text-xl font-extrabold">
         {pref?.participation === "online" ? <Globe aria-hidden /> : <MapPin aria-hidden />}{" "}
-        Encuentra tu gente
+        {t("Encuentra tu gente")}
       </h2>
       {location.isPending ? (
         <p role="status" className="mt-3">
-          Cargando ubicación…
+          {t("Cargando ubicación…")}
         </p>
       ) : failed ? (
         <div className="mt-3" role="alert">
-          <p>No se pudieron cargar las coincidencias.</p>
+          <p>{t("No se pudieron cargar las coincidencias.")}</p>
           <Button
             variant="outline"
             onClick={() => {
@@ -35,33 +37,36 @@ export function LocationMatches({ userId }: { userId: string }) {
               interests.refetch();
             }}
           >
-            Reintentar
+            {t("Reintentar")}
           </Button>
         </div>
       ) : !pref ? (
         <div className="mt-3 grid gap-3">
           <p className="text-sm text-muted-foreground">
-            Indica tu ciudad o elige participar online para encontrar intereses con otras personas.
+            {t(
+              "Indica tu ciudad o elige participar online para encontrar intereses con otras personas.",
+            )}
           </p>
           <Button asChild variant="outline">
-            <Link to="/cuenta">Configurar ubicación</Link>
+            <Link to="/cuenta">{t("Configurar ubicación")}</Link>
           </Button>
         </div>
       ) : (
         <>
           <p className="mt-2 text-sm font-semibold">
             {pref.participation === "online"
-              ? "Coincidencias online"
-              : `${pref.city}, ${pref.region}${pref.participation === "both" ? " · También online" : ""}`}
+              ? t("Coincidencias online")
+              : `${pref.city}, ${pref.region}${pref.participation === "both" ? t(" · También online") : ""}`}
           </p>
           {matches.isPending || interests.isPending ? (
             <p role="status" className="mt-3">
-              Buscando coincidencias…
+              {t("Buscando coincidencias…")}
             </p>
           ) : rows.length === 0 ? (
             <p className="mt-3 text-sm text-muted-foreground">
-              Todavía no hay otras personas con intereses y preferencias compatibles. Invita a
-              alguien desde tus grupos para empezar.
+              {t(
+                "Todavía no hay otras personas con intereses y preferencias compatibles. Invita a alguien desde tus grupos para empezar.",
+              )}
             </p>
           ) : (
             <ul className="mt-4 grid gap-3">
@@ -79,21 +84,21 @@ export function LocationMatches({ userId }: { userId: string }) {
                         {interest.emoji}
                       </span>
                       <div>
-                        <p className="font-bold">{interest.name}</p>
+                        <p className="font-bold">{topicText(interest, "name")}</p>
                         {row.local_people > 0 && (
                           <p className="text-sm">
                             {row.local_people}{" "}
                             {row.local_people === 1
-                              ? "otra persona en tu ciudad"
-                              : "otras personas en tu ciudad"}
+                              ? t("otra persona en tu ciudad")
+                              : t("otras personas en tu ciudad")}
                           </p>
                         )}
                         {row.online_people > 0 && (
                           <p className="text-sm">
                             {row.online_people}{" "}
                             {row.online_people === 1
-                              ? "otra persona online"
-                              : "otras personas online"}
+                              ? t("otra persona online")
+                              : t("otras personas online")}
                           </p>
                         )}
                       </div>
@@ -104,11 +109,12 @@ export function LocationMatches({ userId }: { userId: string }) {
             </ul>
           )}
           <p className="mt-4 text-xs text-muted-foreground">
-            Las coincidencias no limitan quién puede unirse. Consulta la zona indicada en cada
-            grupo.
+            {t(
+              "Las coincidencias no limitan quién puede unirse. Consulta la zona indicada en cada grupo.",
+            )}
           </p>
           <Link to="/cuenta" className="mt-3 inline-block text-sm underline">
-            Cambiar ubicación o modalidad
+            {t("Cambiar ubicación o modalidad")}
           </Link>
         </>
       )}

@@ -1,3 +1,5 @@
+import { topicText } from "@/i18n";
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -16,7 +18,6 @@ import {
   myReactionsQuery,
   reactToInterest,
 } from "@/lib/queries";
-
 export const Route = createFileRoute("/_authenticated/intereses/$interestId")({
   loader: async ({ context, params }) => {
     const interests = await context.queryClient.ensureQueryData(interestsQuery);
@@ -29,14 +30,14 @@ export const Route = createFileRoute("/_authenticated/intereses/$interestId")({
   },
   notFoundComponent: () => (
     <div className="sticker p-6">
-      <h1>Este tema no existe</h1>
-      <Link to="/grupos">Volver a mis grupos</Link>
+      <h1>{t("Este tema no existe")}</h1>
+      <Link to="/grupos">{t("Volver a mis grupos")}</Link>
     </div>
   ),
   component: InterestInvitation,
 });
-
 function InterestInvitation() {
+  useLanguage();
   const { interestId } = Route.useParams();
   const { user } = Route.useRouteContext();
   const qc = useQueryClient();
@@ -50,7 +51,6 @@ function InterestInvitation() {
   const group = groups.find((g) => g.interest_id === interestId);
   const liked = reactions.some((r) => r.interest_id === interestId && r.reaction === "like");
   const likes = counts[interestId] ?? 0;
-
   async function join() {
     if (busy) return;
     setBusy(true);
@@ -68,28 +68,30 @@ function InterestInvitation() {
           "notifications-unread",
         ].map((key) => qc.invalidateQueries({ queryKey: [key] })),
       );
-      toast.success(`Te has apuntado a ${interest.name}`);
+      toast.success(t("Te has apuntado a {0}", interest.name));
       await navigate({ to: "/grupos" });
     } catch (error) {
-      toast.error(reactionErrorMessage(error, "No se pudo guardar. Inténtalo de nuevo."));
+      toast.error(reactionErrorMessage(error, t("No se pudo guardar. Inténtalo de nuevo.")));
     } finally {
       setBusy(false);
     }
   }
-
   return (
     <div className="mx-auto grid max-w-xl gap-5">
       <GroupAllowance userId={user.id} />
       <section className="sticker grid gap-5 p-6">
         <span className="text-5xl">{interest.emoji}</span>
         <div>
-          <h1 className="text-3xl font-extrabold">Te invitan a {interest.name}</h1>
+          <h1 className="text-3xl font-extrabold">
+            {t("Te invitan a ")}
+            {topicText(interest, "name")}
+          </h1>
           {group && <GroupCreator groupId={group.id} userId={user.id} />}
         </div>
-        <p>{interest.description}</p>
+        <p>{topicText(interest, "description")}</p>
         {group ? (
           <div>
-            <p>Este grupo ya está formado.</p>
+            <p>{t("Este grupo ya está formado.")}</p>
             <p className="mt-1 font-semibold">{groupMeetingLabel(group)}</p>
           </div>
         ) : (
@@ -102,7 +104,7 @@ function InterestInvitation() {
               />
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              Cuando coincidáis 3 personas, se creará el grupo y se abrirá el chat.
+              {t("Cuando coincidáis 3 personas, se creará el grupo y se abrirá el chat.")}
             </p>
           </div>
         )}
@@ -111,21 +113,21 @@ function InterestInvitation() {
             group ? (
               <Button asChild>
                 <Link to="/grupos/$groupId" params={{ groupId: group.id }}>
-                  Abrir grupo
+                  {t("Abrir grupo")}
                 </Link>
               </Button>
             ) : (
-              <p className="self-center font-semibold">Ya estás apuntado.</p>
+              <p className="self-center font-semibold">{t("Ya estás apuntado.")}</p>
             )
           ) : (
             <Button onClick={join} disabled={busy}>
-              Unirme
+              {t("Unirme")}
             </Button>
           )}
-          <GroupInviteButton interestId={interestId} groupName={interest.name} />
+          <GroupInviteButton interestId={interestId} groupName={topicText(interest, "name")} />
         </div>
         <Link to="/grupos" className="underline">
-          Volver a mis grupos
+          {t("Volver a mis grupos")}
         </Link>
       </section>
     </div>

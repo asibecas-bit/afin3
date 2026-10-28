@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MoreHorizontal, Ban, Flag } from "lucide-react";
@@ -33,6 +34,7 @@ export function UserSafetyMenu({
   groupId: string;
   messageId?: string;
 }) {
+  useLanguage();
   const qc = useQueryClient();
   const blocks = useQuery(myBlocksQuery(userId));
   const blocked = blocks.data?.some((b) => b.blocked_id === targetId) ?? false;
@@ -55,10 +57,10 @@ export function UserSafetyMenu({
     try {
       await setUserBlock(qc, userId, targetId, targetName, value);
       setMode(null);
-      toast.success(value ? "Usuario bloqueado para ti" : "Usuario desbloqueado");
+      toast.success(value ? t("Usuario bloqueado para ti") : t("Usuario desbloqueado"));
     } catch {
-      setError("No se pudo guardar el bloqueo. Inténtalo de nuevo.");
-      toast.error("No se pudo guardar el bloqueo.");
+      setError(t("No se pudo guardar el bloqueo. Inténtalo de nuevo."));
+      toast.error(t("No se pudo guardar el bloqueo."));
     } finally {
       setBusy(false);
     }
@@ -80,10 +82,10 @@ export function UserSafetyMenu({
       if (!data) throw new Error("Missing report");
       await refreshSafety(qc);
       setMode(null);
-      toast.success("Denuncia enviada para revisión");
+      toast.success(t("Denuncia enviada para revisión"));
     } catch {
       setError(
-        "No se pudo enviar la denuncia. Comprueba que sigues en el grupo e inténtalo de nuevo.",
+        t("No se pudo enviar la denuncia. Comprueba que sigues en el grupo e inténtalo de nuevo."),
       );
     } finally {
       setBusy(false);
@@ -97,7 +99,7 @@ export function UserSafetyMenu({
             type="button"
             variant="ghost"
             size="sm"
-            aria-label={`Opciones de ${targetName}`}
+            aria-label={t("Opciones de {0}", targetName)}
             disabled={busy}
           >
             <MoreHorizontal aria-hidden />
@@ -107,12 +109,12 @@ export function UserSafetyMenu({
           {targetId && (
             <DropdownMenuItem onSelect={() => (blocked ? block(false) : open("block"))}>
               <Ban className="mr-2 size-4" />
-              {blocked ? "Desbloquear usuario" : "Bloquear usuario"}
+              {blocked ? t("Desbloquear usuario") : t("Bloquear usuario")}
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={() => open("report")}>
             <Flag className="mr-2 size-4" />
-            {messageId ? "Denunciar mensaje" : "Denunciar usuario"}
+            {messageId ? t("Denunciar mensaje") : t("Denunciar usuario")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -126,29 +128,33 @@ export function UserSafetyMenu({
           <DialogHeader>
             <DialogTitle className="pr-5 text-2xl font-extrabold">
               {mode === "block"
-                ? `Bloquear a ${targetName}`
+                ? t("Bloquear a {0}", targetName)
                 : messageId
-                  ? "Denunciar mensaje"
-                  : `Denunciar a ${targetName}`}
+                  ? t("Denunciar mensaje")
+                  : t("Denunciar a {0}", targetName)}
             </DialogTitle>
             <DialogDescription>
               {mode === "block"
-                ? "Dejarás de ver sus mensajes y actividades y de recibir los avisos correspondientes. El bloqueo es personal: esa persona puede seguir en los mismos grupos. Puedes deshacerlo desde Seguridad."
-                : "La denuncia se enviará a moderación. Tu identidad no se muestra en el panel de denuncias y no se avisa a la persona denunciada."}
+                ? t(
+                    "Dejarás de ver sus mensajes y actividades y de recibir los avisos correspondientes. El bloqueo es personal: esa persona puede seguir en los mismos grupos. Puedes deshacerlo desde Seguridad.",
+                  )
+                : t(
+                    "La denuncia se enviará a moderación. Tu identidad no se muestra en el panel de denuncias y no se avisa a la persona denunciada.",
+                  )}
             </DialogDescription>
           </DialogHeader>
           {mode === "block" ? (
             <div className="grid gap-4">
-              {error && <p role="alert">{error}</p>}
+              {error && <p role="alert">{t(error)}</p>}
               <Button disabled={busy} onClick={() => block(true)}>
-                {busy ? "Bloqueando…" : "Confirmar bloqueo"}
+                {busy ? t("Bloqueando…") : t("Confirmar bloqueo")}
               </Button>
             </div>
           ) : (
             <form onSubmit={report} className="grid gap-4">
               <fieldset disabled={busy} className="grid gap-4">
                 <div className="grid gap-2">
-                  <Label htmlFor="report-reason">Motivo</Label>
+                  <Label htmlFor="report-reason">{t("Motivo")}</Label>
                   <select
                     id="report-reason"
                     required
@@ -157,7 +163,7 @@ export function UserSafetyMenu({
                     className="h-11 w-full rounded-xl border-2 border-ink bg-background px-3 text-sm"
                   >
                     <option value="" disabled>
-                      Selecciona un motivo
+                      {t("Selecciona un motivo")}
                     </option>
                     {reportReasons.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -167,22 +173,22 @@ export function UserSafetyMenu({
                   </select>
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="report-details">Detalles (opcional)</Label>
+                  <Label htmlFor="report-details">{t("Detalles (opcional)")}</Label>
                   <Textarea
                     id="report-details"
                     maxLength={1000}
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Explica qué ha ocurrido para facilitar la revisión."
+                    placeholder={t("Explica qué ha ocurrido para facilitar la revisión.")}
                   />
                 </div>
                 {error && (
                   <p role="alert" className="text-sm text-destructive">
-                    {error}
+                    {t(error)}
                   </p>
                 )}
                 <Button type="submit" disabled={!reason}>
-                  {busy ? "Enviando…" : "Enviar denuncia"}
+                  {busy ? t("Enviando…") : t("Enviar denuncia")}
                 </Button>
               </fieldset>
             </form>

@@ -1,21 +1,35 @@
+import { t } from "@/i18n";
 export type SharedMembership = {
   user_id: string;
   group_id: string;
-  groups: { name: string } | null;
+  groups: {
+    name: string;
+  } | null;
 };
 export type SharedConnection = {
   userId: string;
   displayName: string;
-  groups: { id: string; name: string }[];
+  groups: {
+    id: string;
+    name: string;
+  }[];
 };
-
 /** Work only within the viewer's memberships, even if an upstream result contains extra rows. */
 export function sharedGroupsByPerson(
   viewerId: string,
   ownGroupIds: Set<string>,
   memberships: SharedMembership[],
 ) {
-  const people = new Map<string, Map<string, { id: string; name: string }>>();
+  const people = new Map<
+    string,
+    Map<
+      string,
+      {
+        id: string;
+        name: string;
+      }
+    >
+  >();
   for (const row of memberships) {
     if (row.user_id === viewerId || !ownGroupIds.has(row.group_id) || !row.groups) continue;
     const groups = people.get(row.user_id) ?? new Map();
@@ -26,7 +40,10 @@ export function sharedGroupsByPerson(
 }
 export function sharedConnections(
   people: ReturnType<typeof sharedGroupsByPerson>,
-  profiles: { id: string; display_name: string }[],
+  profiles: {
+    id: string;
+    display_name: string;
+  }[],
 ): SharedConnection[] {
   return profiles
     .flatMap((p) => {
@@ -48,17 +65,22 @@ export function sharedConnections(
         a.userId.localeCompare(b.userId),
     );
 }
-
 /** Page membership rows so Premium accounts and large groups are not silently truncated. */
 export async function allRows<T>(
-  page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+  page: (
+    from: number,
+    to: number,
+  ) => PromiseLike<{
+    data: T[] | null;
+    error: unknown;
+  }>,
   size = 500,
 ): Promise<T[]> {
   const rows: T[] = [];
   for (let from = 0; ; from += size) {
     const result = await page(from, from + size - 1);
     if (result.error) throw result.error;
-    if (!result.data) throw new Error("No se pudo consultar la participación en grupos.");
+    if (!result.data) throw new Error(t("No se pudo consultar la participación en grupos."));
     rows.push(...result.data);
     if (result.data.length < size) return rows;
   }

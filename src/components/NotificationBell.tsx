@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -5,6 +6,7 @@ import { Bell } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { unreadNotificationsQuery } from "@/lib/notifications";
 export function NotificationBell({ userId }: { userId: string }) {
+  useLanguage();
   const qc = useQueryClient();
   const unread = useQuery(unreadNotificationsQuery(userId));
   useEffect(() => {
@@ -33,8 +35,8 @@ export function NotificationBell({ userId }: { userId: string }) {
       to="/notificaciones"
       aria-label={
         unread.isError
-          ? "Notificaciones: no se pudo consultar el contador"
-          : `Notificaciones${unread.data ? `, ${unread.data} sin leer` : ""}`
+          ? t("Notificaciones: no se pudo consultar el contador")
+          : t("Notificaciones") + (unread.data ? t(", {0} sin leer", unread.data) : "") + ""
       }
       className="relative inline-flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       activeProps={{ className: "bg-accent" }}

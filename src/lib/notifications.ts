@@ -1,11 +1,12 @@
+import { t } from "@/i18n";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 export function notificationTitle(kind: string, groupName: string) {
-  if (kind === "group_created") return `Nuevo grupo: «${groupName}»`;
-  if (kind === "group_ready") return `Tu grupo «${groupName}» ya está disponible`;
-  if (kind === "poll") return `Nueva encuesta en «${groupName}»`;
-  if (kind === "activity") return `Nueva actividad propuesta en «${groupName}»`;
-  return `Nuevo mensaje en «${groupName}»`;
+  if (kind === "group_created") return t("Nuevo grupo: «{0}»", groupName);
+  if (kind === "group_ready") return t("Tu grupo «{0}» ya está disponible", groupName);
+  if (kind === "poll") return t("Nueva encuesta en «{0}»", groupName);
+  if (kind === "activity") return t("Nueva actividad propuesta en «{0}»", groupName);
+  return t("Nuevo mensaje en «{0}»", groupName);
 }
 export const unreadNotificationsQuery = (userId: string) =>
   queryOptions({

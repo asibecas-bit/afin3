@@ -1,6 +1,8 @@
+import { t, useLanguage } from "@/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 export function GroupCreator({ groupId, userId }: { groupId: string; userId: string }) {
+  useLanguage();
   const creator = useQuery({
     queryKey: ["group-creator", groupId, userId],
     refetchInterval: 30000,
@@ -13,25 +15,28 @@ export function GroupCreator({ groupId, userId }: { groupId: string; userId: str
   if (creator.isPending)
     return (
       <p className="mt-1 text-xs text-muted-foreground" role="status">
-        Consultando creador…
+        {t("Consultando creador…")}
       </p>
     );
   if (creator.isError)
-    return <p className="mt-1 text-xs text-muted-foreground">No se pudo consultar el creador.</p>;
+    return (
+      <p className="mt-1 text-xs text-muted-foreground">{t("No se pudo consultar el creador.")}</p>
+    );
   const info = creator.data;
   if (!info) return null;
   return (
     <p className="mt-1 break-words text-sm text-muted-foreground">
       {info.kind === "automatic" ? (
-        "Creado automáticamente por afín"
+        t("Creado automáticamente por afín")
       ) : info.kind === "private" ? (
-        "Únete para ver quién creó el grupo"
+        t("Únete para ver quién creó el grupo")
       ) : info.kind === "unavailable" ? (
-        "Creador: cuenta no disponible"
+        t("Creador: cuenta no disponible")
       ) : (
         <>
-          Creado por <span className="font-semibold text-foreground">{info.display_name}</span>
-          {info.is_self ? " (tú)" : ""}
+          {t("Creado por ")}
+          <span className="font-semibold text-foreground">{info.display_name}</span>
+          {info.is_self ? t(" (tú)") : ""}
         </>
       )}
     </p>

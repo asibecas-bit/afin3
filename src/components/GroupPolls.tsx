@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { useState } from "react";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,8 +15,8 @@ import {
 } from "@/components/ui/dialog";
 import { groupPollsQuery, pollError, type GroupPoll } from "@/lib/polls";
 import { newRequestId } from "@/lib/ids";
-
 export function GroupPolls({ userId, groupId }: { userId: string; groupId: string }) {
+  useLanguage();
   const query = useInfiniteQuery(groupPollsQuery(groupId, userId));
   const qc = useQueryClient();
   const [open, setOpen] = useState(false),
@@ -52,7 +53,9 @@ export function GroupPolls({ userId, groupId }: { userId: string; groupId: strin
       cleaned.some((o) => !o || o.length > 100) ||
       new Set(cleaned.map((o) => o.toLocaleLowerCase())).size !== cleaned.length
     ) {
-      setError("Escribe una pregunta y entre 2 y 6 opciones distintas, sin dejar ninguna vacía.");
+      setError(
+        t("Escribe una pregunta y entre 2 y 6 opciones distintas, sin dejar ninguna vacía."),
+      );
       return;
     }
     setBusy(true);
@@ -76,35 +79,36 @@ export function GroupPolls({ userId, groupId }: { userId: string; groupId: strin
   return (
     <section
       id="encuestas"
-      aria-label="Encuestas del grupo"
+      aria-label={t("Encuestas del grupo")}
       className="sticker grid scroll-mt-24 gap-4 p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-extrabold">Encuestas del grupo</h2>
+        <h2 className="text-xl font-extrabold">{t("Encuestas del grupo")}</h2>
         <Dialog open={open} onOpenChange={changeOpen}>
           <DialogTrigger asChild>
             <Button size="sm" variant="outline">
-              Crear encuesta
+              {t("Crear encuesta")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-h-[90dvh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>¿Qué hacemos y cuándo?</DialogTitle>
+              <DialogTitle>{t("¿Qué hacemos y cuándo?")}</DialogTitle>
               <DialogDescription>
-                Propón un plan o varias fechas. Cada miembro puede elegir una opción y cambiar su
-                voto mientras esté abierta. El grupo verá los recuentos, sin nombres de votantes.
+                {t(
+                  "Propón un plan o varias fechas. Cada miembro puede elegir una opción y cambiar su voto mientras esté abierta. El grupo verá los recuentos, sin nombres de votantes.",
+                )}
               </DialogDescription>
             </DialogHeader>
             <form className="grid gap-4" onSubmit={create}>
               <fieldset disabled={busy} className="grid gap-4">
                 <div className="grid gap-2">
-                  <Label htmlFor="poll-question">Pregunta</Label>
+                  <Label htmlFor="poll-question">{t("Pregunta")}</Label>
                   <Input
                     id="poll-question"
                     required
                     minLength={3}
                     maxLength={160}
-                    placeholder="Ej.: ¿Cuándo quedamos para hacer fotos?"
+                    placeholder={t("Ej.: ¿Cuándo quedamos para hacer fotos?")}
                     value={question}
                     onChange={(e) => {
                       setQuestion(e.target.value);
@@ -114,7 +118,10 @@ export function GroupPolls({ userId, groupId }: { userId: string; groupId: strin
                 </div>
                 {options.map((o, i) => (
                   <div key={i} className="grid gap-2">
-                    <Label htmlFor={`poll-option-${i}`}>Opción {i + 1}</Label>
+                    <Label htmlFor={`poll-option-${i}`}>
+                      {t("Opción ")}
+                      {i + 1}
+                    </Label>
                     <div className="flex gap-2">
                       <Input
                         id={`poll-option-${i}`}
@@ -127,9 +134,9 @@ export function GroupPolls({ userId, groupId }: { userId: string; groupId: strin
                         }}
                         placeholder={
                           i === 0
-                            ? "Ej.: Sábado a las 10:00"
+                            ? t("Ej.: Sábado a las 10:00")
                             : i === 1
-                              ? "Ej.: Domingo a las 17:00"
+                              ? t("Ej.: Domingo a las 17:00")
                               : undefined
                         }
                       />
@@ -137,10 +144,10 @@ export function GroupPolls({ userId, groupId }: { userId: string; groupId: strin
                         <Button
                           type="button"
                           variant="outline"
-                          aria-label={`Quitar opción ${i + 1}`}
+                          aria-label={t("Quitar opción {0}", i + 1)}
                           onClick={() => setOptions(options.filter((_, n) => n !== i))}
                         >
-                          ×
+                          {t("×")}
                         </Button>
                       )}
                     </div>
@@ -152,36 +159,39 @@ export function GroupPolls({ userId, groupId }: { userId: string; groupId: strin
                     variant="outline"
                     onClick={() => setOptions([...options, ""])}
                   >
-                    Añadir opción
+                    {t("Añadir opción")}
                   </Button>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  Indica la fecha completa y la zona horaria si hace falta. Publicar una encuesta no
-                  crea todavía una actividad.
+                  {t(
+                    "Indica la fecha completa y la zona horaria si hace falta. Publicar una encuesta no crea todavía una actividad.",
+                  )}
                 </p>
                 {error && (
                   <p role="alert" className="text-sm text-destructive">
-                    {error}
+                    {t(error)}
                   </p>
                 )}
-                <Button type="submit">{busy ? "Publicando…" : "Publicar encuesta y avisar"}</Button>
+                <Button type="submit">
+                  {busy ? t("Publicando…") : t("Publicar encuesta y avisar")}
+                </Button>
               </fieldset>
             </form>
           </DialogContent>
         </Dialog>
       </div>
       {query.isPending ? (
-        <p role="status">Cargando encuestas…</p>
+        <p role="status">{t("Cargando encuestas…")}</p>
       ) : query.isError ? (
         <div role="alert">
-          No se pudieron cargar las encuestas.{" "}
+          {t("No se pudieron cargar las encuestas.")}{" "}
           <Button variant="outline" onClick={() => query.refetch()}>
-            Reintentar encuestas
+            {t("Reintentar encuestas")}
           </Button>
         </div>
       ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          Aún no hay encuestas. Propón opciones para decidir el próximo plan.
+          {t("Aún no hay encuestas. Propón opciones para decidir el próximo plan.")}
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -196,13 +206,14 @@ export function GroupPolls({ userId, groupId }: { userId: string; groupId: strin
           disabled={query.isFetchingNextPage}
           onClick={() => query.fetchNextPage()}
         >
-          {query.isFetchingNextPage ? "Cargando…" : "Ver más encuestas"}
+          {query.isFetchingNextPage ? t("Cargando…") : t("Ver más encuestas")}
         </Button>
       )}
     </section>
   );
 }
 export function PollCard({ poll, refresh }: { poll: GroupPoll; refresh: () => Promise<void> }) {
+  useLanguage();
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [closing, setClosing] = useState(false);
@@ -229,7 +240,8 @@ export function PollCard({ poll, refresh }: { poll: GroupPoll; refresh: () => Pr
     <article className="rounded-2xl border-2 border-ink p-4">
       <h3 className="break-words font-bold">{poll.question}</h3>
       <p className="mt-1 text-xs text-muted-foreground">
-        {poll.closed_at ? "Cerrada" : "Abierta"} · Una opción por persona
+        {poll.closed_at ? t("Cerrada") : t("Abierta")}
+        {t(" · Una opción por persona")}
       </p>
       <div className="mt-4 grid gap-2">
         {poll.options.map((o, i) => (
@@ -245,7 +257,7 @@ export function PollCard({ poll, refresh }: { poll: GroupPoll; refresh: () => Pr
               {o.label}
             </Button>
             <p className="mt-2 text-xs">
-              {o.votes} {o.votes === 1 ? "voto" : "votos"} ·{" "}
+              {o.votes} {o.votes === 1 ? t("voto") : t("votos")} ·{" "}
               {total ? Math.round((o.votes / total) * 100) : 0}%
             </p>
             <div aria-hidden className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
@@ -258,28 +270,28 @@ export function PollCard({ poll, refresh }: { poll: GroupPoll; refresh: () => Pr
         ))}
       </div>
       <p className="mt-3 text-sm font-semibold" role="status">
-        {total} {total === 1 ? "voto en total" : "votos en total"}
+        {total} {total === 1 ? t("voto en total") : t("votos en total")}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Solo cuentan los votos de miembros actuales. No se publican nombres de votantes.
+        {t("Solo cuentan los votos de miembros actuales. No se publican nombres de votantes.")}
       </p>
       {!poll.closed_at && (
         <div className="mt-3 flex flex-wrap gap-2">
           {poll.my_vote !== null && (
             <Button variant="ghost" size="sm" disabled={busy} onClick={() => act(null)}>
-              Retirar mi voto
+              {t("Retirar mi voto")}
             </Button>
           )}
           {poll.can_close && (
             <Button variant="outline" size="sm" disabled={busy} onClick={() => setClosing(true)}>
-              Cerrar encuesta
+              {t("Cerrar encuesta")}
             </Button>
           )}
         </div>
       )}
       {error && !closing && (
         <p role="alert" className="mt-3 text-sm text-destructive">
-          {error}
+          {t(error)}
         </p>
       )}
       <Dialog
@@ -290,19 +302,20 @@ export function PollCard({ poll, refresh }: { poll: GroupPoll; refresh: () => Pr
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Cerrar encuesta</DialogTitle>
+            <DialogTitle>{t("Cerrar encuesta")}</DialogTitle>
             <DialogDescription>
-              Se conservarán los resultados y ya no se podrá votar ni cambiar votos. Esta acción no
-              se puede deshacer.
+              {t(
+                "Se conservarán los resultados y ya no se podrá votar ni cambiar votos. Esta acción no se puede deshacer.",
+              )}
             </DialogDescription>
           </DialogHeader>
           {error && (
             <p role="alert" className="text-sm text-destructive">
-              {error}
+              {t(error)}
             </p>
           )}
           <Button disabled={busy} onClick={() => act(null, true)}>
-            {busy ? "Cerrando…" : "Confirmar cierre"}
+            {busy ? t("Cerrando…") : t("Confirmar cierre")}
           </Button>
         </DialogContent>
       </Dialog>

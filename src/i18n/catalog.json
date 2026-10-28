@@ -1,0 +1,2974 @@
+{
+  "Ir a la portada de afín": {
+    "ca": "Ves a la portada d’afín",
+    "en": "Go to the afín home page"
+  },
+  "Descubrir": {
+    "ca": "Descobrir",
+    "en": "Discover"
+  },
+  "Mis grupos": {
+    "ca": "Els meus grups",
+    "en": "My groups"
+  },
+  "Mi cuenta": {
+    "ca": "El meu compte",
+    "en": "My account"
+  },
+  "Cerrar sesión": {
+    "ca": "Tanca la sessió",
+    "en": "Sign out"
+  },
+  "Grupo creado. ¡Ya puedes invitar a tu gente!": {
+    "ca": "Grup creat. Ja pots convidar-hi la teva gent!",
+    "en": "Group created. You can now invite people!"
+  },
+  "Comprueba los campos.": {
+    "ca": "Comprova els camps.",
+    "en": "Check the fields."
+  },
+  "No se pudo crear el grupo. Revisa los datos e inténtalo de nuevo.": {
+    "ca": "No s’ha pogut crear el grup. Revisa les dades i torna-ho a provar.",
+    "en": "Couldn't create the group. Check the details and try again."
+  },
+  "Crear grupo": {
+    "ca": "Crea un grup",
+    "en": "Create group"
+  },
+  "Crea tu propio grupo": {
+    "ca": "Crea el teu propi grup",
+    "en": "Create your own group"
+  },
+  "Elige el tema que quieras. El chat estará disponible al crearlo, sin esperar a reunir tres personas.": {
+    "ca": "Tria el tema que vulguis. El xat estarà disponible en crear-lo, sense esperar a reunir tres persones.",
+    "en": "Choose any topic. The chat opens as soon as you create the group, without waiting for three people."
+  },
+  "Nombre del grupo": {
+    "ca": "Nom del grup",
+    "en": "Group name"
+  },
+  "Ej.: Rutas fotográficas al atardecer": {
+    "ca": "Ex.: Rutes fotogràfiques al capvespre",
+    "en": "E.g. Sunset photography walks"
+  },
+  "¿De qué trata?": {
+    "ca": "De què tracta?",
+    "en": "What is it about?"
+  },
+  "Cuenta qué os une y qué actividades te gustaría compartir.": {
+    "ca": "Explica què us uneix i quines activitats us agradaria compartir.",
+    "en": "Describe what brings you together and what activities you'd like to share."
+  },
+  "Categoría": {
+    "ca": "Categoria",
+    "en": "Category"
+  },
+  "Ej.: Fotografía, historia, música…": {
+    "ca": "Ex.: Fotografia, història, música…",
+    "en": "E.g. Photography, history, music…"
+  },
+  "Modalidad": {
+    "ca": "Modalitat",
+    "en": "Meeting format"
+  },
+  "Online": {
+    "ca": "En línia",
+    "en": "Online"
+  },
+  "Presencial": {
+    "ca": "Presencial",
+    "en": "In person"
+  },
+  "Presencial y online": {
+    "ca": "Presencial i en línia",
+    "en": "In person and online"
+  },
+  "País del grupo": {
+    "ca": "País del grup",
+    "en": "Group country"
+  },
+  "Provincia o región del grupo": {
+    "ca": "Província o regió del grup",
+    "en": "Group province or region"
+  },
+  "Ciudad o municipio del grupo": {
+    "ca": "Ciutat o municipi del grup",
+    "en": "Group city or town"
+  },
+  "El nombre, la descripción y la zona del grupo serán visibles para las personas registradas. El chat solo será visible para sus miembros. Crear un grupo ocupa una plaza de tu plan.": {
+    "ca": "El nom, la descripció i la zona del grup seran visibles per a les persones registrades. El xat només serà visible per als membres. Crear un grup ocupa una plaça del teu pla.",
+    "en": "The group's name, description and area are visible to registered users. Only members can see the chat. Creating a group uses one slot in your plan."
+  },
+  "Creando grupo…": {
+    "ca": "Creant el grup…",
+    "en": "Creating group…"
+  },
+  "Crear y abrir grupo": {
+    "ca": "Crea i obre el grup",
+    "en": "Create and open group"
+  },
+  "No se pudo preparar el acceso. Vuelve a intentarlo.": {
+    "ca": "No s’ha pogut preparar l’accés. Torna-ho a provar.",
+    "en": "Couldn't prepare sign-in. Please try again."
+  },
+  "Para confirmar que eres tú, vuelve a iniciar sesión y repite la eliminación durante los siguientes 10 minutos.": {
+    "ca": "Per confirmar que ets tu, torna a iniciar sessió i repeteix l’eliminació durant els 10 minuts següents.",
+    "en": "To confirm your identity, sign in again and repeat the deletion within the next 10 minutes."
+  },
+  "No se pudo confirmar el borrado. Si tu sesión se ha cerrado, entra de nuevo para comprobar tu cuenta.": {
+    "ca": "No s’ha pogut confirmar l’eliminació. Si la sessió s’ha tancat, torna a entrar per comprovar el compte.",
+    "en": "Couldn't confirm deletion. If you've been signed out, sign in again to check your account."
+  },
+  "No se pudo confirmar el borrado. Vuelve a intentarlo.": {
+    "ca": "No s’ha pogut confirmar l’eliminació. Torna-ho a provar.",
+    "en": "Couldn't confirm deletion. Please try again."
+  },
+  "Tu cuenta se ha eliminado": {
+    "ca": "S’ha eliminat el teu compte",
+    "en": "Your account has been deleted"
+  },
+  "No se pudo completar la eliminación.": {
+    "ca": "No s’ha pogut completar l’eliminació.",
+    "en": "Couldn't complete deletion."
+  },
+  "Eliminar mi cuenta": {
+    "ca": "Elimina el meu compte",
+    "en": "Delete my account"
+  },
+  "Borra tu cuenta y tus datos de participación. Es definitivo y también elimina los grupos que hayas creado, para todos sus miembros.": {
+    "ca": "Esborra el compte i les dades de participació. És definitiu i també elimina els grups que hagis creat, per a tots els membres.",
+    "en": "Delete your account and participation data. This is permanent and also deletes the groups you created for all their members."
+  },
+  "Eliminar definitivamente mi cuenta": {
+    "ca": "Elimina definitivament el meu compte",
+    "en": "Permanently delete my account"
+  },
+  "Esta acción no se puede deshacer. Solo se eliminará la cuenta con la que has iniciado sesión.": {
+    "ca": "Aquesta acció no es pot desfer. Només s’eliminarà el compte amb què has iniciat sessió.",
+    "en": "This cannot be undone. Only the account you are signed in with will be deleted."
+  },
+  "Se borran tu perfil, ubicación, intereses, membresías, votos, bloqueos y notificaciones.": {
+    "ca": "S’esborren el perfil, la ubicació, els interessos, les pertinences a grups, els vots, els bloquejos i les notificacions.",
+    "en": "Your profile, location, interests, memberships, votes, blocks and notifications will be deleted."
+  },
+  "Se eliminan tus mensajes, propuestas y encuestas. Los grupos creados por ti desaparecen con su contenido para todas las personas.": {
+    "ca": "S’eliminen els teus missatges, propostes i enquestes. Els grups creats per tu desapareixen amb el contingut per a tothom.",
+    "en": "Your messages, proposals and polls will be deleted. Groups you created and their content will be removed for everyone."
+  },
+  "Las denuncias y registros necesarios para moderación o reclamaciones pueden conservarse con acceso restringido. No se eliminan las copias guardadas por otras personas.": {
+    "ca": "Les denúncies i els registres necessaris per a moderació o reclamacions es poden conservar amb accés restringit. No s’eliminen les còpies desades per altres persones.",
+    "en": "Reports and records needed for moderation or claims may be retained with restricted access. Copies saved by other people are not deleted."
+  },
+  "Se revocan tus sesiones. No hay cobros automáticos activos en esta versión.": {
+    "ca": "Es revoquen les sessions. No hi ha cobraments automàtics actius en aquesta versió.",
+    "en": "Your sessions will be revoked. There are no active automatic charges in this version."
+  },
+  "Entiendo que se borrarán mi cuenta y mis grupos para todos sus miembros.": {
+    "ca": "Entenc que s’esborraran el meu compte i els meus grups per a tots els membres.",
+    "en": "I understand that my account and my groups will be deleted for all their members."
+  },
+  "Escribe ELIMINAR MI CUENTA": {
+    "ca": "Escriu ELIMINAR MI CUENTA",
+    "en": "Type ELIMINAR MI CUENTA"
+  },
+  "Volver a identificarme": {
+    "ca": "Torna a identificar-te",
+    "en": "Sign in again"
+  },
+  "Cancelar": {
+    "ca": "Cancel·la",
+    "en": "Cancel"
+  },
+  "Eliminando…": {
+    "ca": "Eliminant…",
+    "en": "Deleting…"
+  },
+  "No se pudo confirmar la eliminación. Revisa tu conexión y vuelve a intentarlo.": {
+    "ca": "No s’ha pogut confirmar l’eliminació. Revisa la connexió i torna-ho a provar.",
+    "en": "Couldn't confirm deletion. Check your connection and try again."
+  },
+  "Grupo y mensajes eliminados": {
+    "ca": "S’han eliminat el grup i els missatges",
+    "en": "Group and messages deleted"
+  },
+  "Reintentar permisos de eliminación": {
+    "ca": "Torna a comprovar els permisos d’eliminació",
+    "en": "Retry deletion permissions"
+  },
+  "Eliminar grupo": {
+    "ca": "Elimina el grup",
+    "en": "Delete group"
+  },
+  "Eliminar «": {
+    "ca": "Elimina «",
+    "en": "Delete “"
+  },
+  "Solo el creador o el administrador general pueden borrar este grupo. Se eliminarán definitivamente el grupo, sus mensajes, actividades y encuestas para todas las personas. Se quitará de los intereses y se liberará la plaza que ocupa en los planes de sus miembros. Las copias incluidas en denuncias podrán conservarse para revisión de moderación. Esta acción no se puede deshacer.": {
+    "ca": "Només el creador o l’administrador general poden esborrar aquest grup. S’eliminaran definitivament el grup, els missatges, les activitats i les enquestes per a tothom. Es traurà dels interessos i s’alliberarà la plaça que ocupa en els plans dels membres. Les còpies incloses en denúncies es poden conservar per a revisió de moderació. Aquesta acció no es pot desfer.",
+    "en": "Only the creator or a global administrator can delete this group. The group, messages, activities and polls will be permanently deleted for everyone. It will be removed from interests and free a slot in members' plans. Copies included in reports may be kept for moderation review. This cannot be undone."
+  },
+  "Escribe el nombre del grupo para confirmar": {
+    "ca": "Escriu el nom del grup per confirmar",
+    "en": "Type the group name to confirm"
+  },
+  "Eliminar definitivamente": {
+    "ca": "Elimina definitivament",
+    "en": "Delete permanently"
+  },
+  "Revisa el título, el lugar y una fecha futura.": {
+    "ca": "Revisa el títol, el lloc i una data futura.",
+    "en": "Check the title, location and a future date."
+  },
+  "Actividad propuesta. Se ha avisado al resto del grupo.": {
+    "ca": "Activitat proposada. S’ha avisat la resta del grup.",
+    "en": "Activity proposed. The rest of the group has been notified."
+  },
+  "No se pudo confirmar la propuesta. Revisa los datos e inténtalo de nuevo.": {
+    "ca": "No s’ha pogut confirmar la proposta. Revisa les dades i torna-ho a provar.",
+    "en": "Couldn't confirm the proposal. Check the details and try again."
+  },
+  "Actividades del grupo": {
+    "ca": "Activitats del grup",
+    "en": "Group activities"
+  },
+  "Proponer actividad": {
+    "ca": "Proposa una activitat",
+    "en": "Propose activity"
+  },
+  "Propón una actividad": {
+    "ca": "Proposa una activitat",
+    "en": "Propose an activity"
+  },
+  "La propuesta será visible para los miembros del grupo y les llegará un aviso dentro de afín.": {
+    "ca": "La proposta serà visible per als membres del grup i els arribarà un avís dins d’afín.",
+    "en": "Group members will see the proposal and receive an in-app notification."
+  },
+  "Título": {
+    "ca": "Títol",
+    "en": "Title"
+  },
+  "Ej.: Paseo fotográfico al atardecer": {
+    "ca": "Ex.: Passeig fotogràfic al capvespre",
+    "en": "E.g. Sunset photography walk"
+  },
+  "Fecha y hora (tu hora local)": {
+    "ca": "Data i hora (hora local)",
+    "en": "Date and time (your local time)"
+  },
+  "Lugar o enlace de encuentro": {
+    "ca": "Lloc o enllaç de trobada",
+    "en": "Meeting place or link"
+  },
+  "Ej.: Plaza del ayuntamiento o enlace de videollamada": {
+    "ca": "Ex.: Plaça de l’ajuntament o enllaç de videotrucada",
+    "en": "E.g. Town square or video call link"
+  },
+  "Descripción (opcional)": {
+    "ca": "Descripció (opcional)",
+    "en": "Description (optional)"
+  },
+  "Publicando…": {
+    "ca": "Publicant…",
+    "en": "Publishing…"
+  },
+  "Publicar y avisar al grupo": {
+    "ca": "Publica i avisa el grup",
+    "en": "Publish and notify group"
+  },
+  "Cargando actividades…": {
+    "ca": "Carregant activitats…",
+    "en": "Loading activities…"
+  },
+  "No se pudieron cargar las actividades.": {
+    "ca": "No s’han pogut carregar les activitats.",
+    "en": "Couldn't load activities."
+  },
+  "Reintentar actividades": {
+    "ca": "Torna a carregar les activitats",
+    "en": "Retry activities"
+  },
+  "Todavía no hay actividades. Propón la primera para hacer un plan juntos.": {
+    "ca": "Encara no hi ha activitats. Proposa la primera per fer un pla junts.",
+    "en": "No activities yet. Propose the first one to make a plan together."
+  },
+  "Cargando…": {
+    "ca": "Carregant…",
+    "en": "Loading…"
+  },
+  "Ver más actividades": {
+    "ca": "Mostra més activitats",
+    "en": "Show more activities"
+  },
+  "Consultando plazas de grupos…": {
+    "ca": "Consultant places de grups…",
+    "en": "Checking group slots…"
+  },
+  "No se pudo consultar tu límite de grupos. Recarga la página para reintentarlo.": {
+    "ca": "No s’ha pogut consultar el límit de grups. Recarrega la pàgina per tornar-ho a provar.",
+    "en": "Couldn't check your group limit. Reload the page to try again."
+  },
+  "Plazas de grupos": {
+    "ca": "Places de grups",
+    "en": "Group slots"
+  },
+  "{0} grupos · sin límite": {
+    "ca": "{0} grups · sense límit",
+    "en": "{0} groups · unlimited"
+  },
+  "{0} de {1} grupos": {
+    "ca": "{0} de {1} grups",
+    "en": "{0} of {1} groups"
+  },
+  "Los grupos en formación también ocupan una plaza. Puedes liberarla saliendo de un grupo o retirando un interés desde Mis grupos.": {
+    "ca": "Els grups en formació també ocupen una plaça. Pots alliberar-la sortint d’un grup o retirant un interès des d’Els meus grups.",
+    "en": "Groups that are forming also use a slot. Free one by leaving a group or removing an interest from My groups."
+  },
+  "Has alcanzado tu límite de grupos.": {
+    "ca": "Has arribat al límit de grups.",
+    "en": "You've reached your group limit."
+  },
+  "Ver planes": {
+    "ca": "Veure plans",
+    "en": "View plans"
+  },
+  "Consultando creador…": {
+    "ca": "Consultant el creador…",
+    "en": "Checking creator…"
+  },
+  "No se pudo consultar el creador.": {
+    "ca": "No s’ha pogut consultar el creador.",
+    "en": "Couldn't load the creator."
+  },
+  "Creado automáticamente por afín": {
+    "ca": "Creat automàticament per afín",
+    "en": "Created automatically by afín"
+  },
+  "Únete para ver quién creó el grupo": {
+    "ca": "Uneix-te per veure qui ha creat el grup",
+    "en": "Join to see who created the group"
+  },
+  "Creador: cuenta no disponible": {
+    "ca": "Creador: compte no disponible",
+    "en": "Creator: account unavailable"
+  },
+  "Creado por": {
+    "ca": "Creat per",
+    "en": "Created by"
+  },
+  "(tú)": {
+    "ca": "(tu)",
+    "en": "(you)"
+  },
+  "No se pudo copiar automáticamente. Selecciona y copia el enlace de arriba.": {
+    "ca": "No s’ha pogut copiar automàticament. Selecciona i copia l’enllaç de dalt.",
+    "en": "Couldn't copy automatically. Select and copy the link above."
+  },
+  "{0} — afín": {
+    "ca": "{0} — afín",
+    "en": "{0} — afín"
+  },
+  "¡Únete al grupo {0} en afín!": {
+    "ca": "Uneix-te al grup {0} a afín!",
+    "en": "Join the {0} group on afín!"
+  },
+  "No se pudo abrir el menú para compartir. Puedes copiar el enlace.": {
+    "ca": "No s’ha pogut obrir el menú per compartir. Pots copiar l’enllaç.",
+    "en": "Couldn't open the share menu. You can copy the link."
+  },
+  "Invitar": {
+    "ca": "Convida",
+    "en": "Invite"
+  },
+  "Invita a tu gente": {
+    "ca": "Convida la teva gent",
+    "en": "Invite your people"
+  },
+  "Comparte el enlace de": {
+    "ca": "Comparteix l’enllaç de",
+    "en": "Share the link to"
+  },
+  ". La otra persona podrá entrar o registrarse y pulsar «Unirme».": {
+    "ca": ". L’altra persona podrà entrar o registrar-se i prémer «Uneix-m’hi».",
+    "en": ". The other person can sign in or register and select “Join”."
+  },
+  "Enlace del grupo": {
+    "ca": "Enllaç del grup",
+    "en": "Group link"
+  },
+  "Enlace copiado": {
+    "ca": "Enllaç copiat",
+    "en": "Link copied"
+  },
+  "Copiar enlace": {
+    "ca": "Copia l’enllaç",
+    "en": "Copy link"
+  },
+  "Compartir": {
+    "ca": "Comparteix",
+    "en": "Share"
+  },
+  "Enlace copiado. Ya puedes pegarlo en un mensaje.": {
+    "ca": "Enllaç copiat. Ja el pots enganxar en un missatge.",
+    "en": "Link copied. You can now paste it into a message."
+  },
+  "El enlace no añade a nadie automáticamente ni da acceso al chat. Al unirse se aplicará el límite de grupos de su plan.": {
+    "ca": "L’enllaç no afegeix ningú automàticament ni dona accés al xat. En unir-se s’aplicarà el límit de grups del seu pla.",
+    "en": "The link does not add anyone automatically or grant chat access. Their plan's group limit applies when they join."
+  },
+  "Escribe una pregunta y entre 2 y 6 opciones distintas, sin dejar ninguna vacía.": {
+    "ca": "Escriu una pregunta i entre 2 i 6 opcions diferents, sense deixar-ne cap de buida.",
+    "en": "Enter a question and 2–6 distinct options, with none left empty."
+  },
+  "Encuestas del grupo": {
+    "ca": "Enquestes del grup",
+    "en": "Group polls"
+  },
+  "Crear encuesta": {
+    "ca": "Crea una enquesta",
+    "en": "Create poll"
+  },
+  "¿Qué hacemos y cuándo?": {
+    "ca": "Què fem i quan?",
+    "en": "What shall we do, and when?"
+  },
+  "Propón un plan o varias fechas. Cada miembro puede elegir una opción y cambiar su voto mientras esté abierta. El grupo verá los recuentos, sin nombres de votantes.": {
+    "ca": "Proposa un pla o diverses dates. Cada membre pot triar una opció i canviar el vot mentre sigui oberta. El grup veurà els recomptes, sense noms de votants.",
+    "en": "Suggest a plan or several dates. Each member can choose one option and change their vote while the poll is open. The group sees totals without voter names."
+  },
+  "Pregunta": {
+    "ca": "Pregunta",
+    "en": "Question"
+  },
+  "Ej.: ¿Cuándo quedamos para hacer fotos?": {
+    "ca": "Ex.: Quan quedem per fer fotos?",
+    "en": "E.g. When shall we meet for a photo walk?"
+  },
+  "Opción": {
+    "ca": "Opció",
+    "en": "Option"
+  },
+  "Ej.: Sábado a las 10:00": {
+    "ca": "Ex.: Dissabte a les 10:00",
+    "en": "E.g. Saturday at 10:00"
+  },
+  "Ej.: Domingo a las 17:00": {
+    "ca": "Ex.: Diumenge a les 17:00",
+    "en": "E.g. Sunday at 17:00"
+  },
+  "Quitar opción {0}": {
+    "ca": "Treu l’opció {0}",
+    "en": "Remove option {0}"
+  },
+  "×": {
+    "ca": "×",
+    "en": "×"
+  },
+  "Añadir opción": {
+    "ca": "Afegeix una opció",
+    "en": "Add option"
+  },
+  "Indica la fecha completa y la zona horaria si hace falta. Publicar una encuesta no crea todavía una actividad.": {
+    "ca": "Indica la data completa i la zona horària si cal. Publicar una enquesta encara no crea una activitat.",
+    "en": "Include the full date and time zone if needed. Publishing a poll does not create an activity yet."
+  },
+  "Publicar encuesta y avisar": {
+    "ca": "Publica l’enquesta i avisa",
+    "en": "Publish poll and notify"
+  },
+  "Cargando encuestas…": {
+    "ca": "Carregant enquestes…",
+    "en": "Loading polls…"
+  },
+  "No se pudieron cargar las encuestas.": {
+    "ca": "No s’han pogut carregar les enquestes.",
+    "en": "Couldn't load polls."
+  },
+  "Reintentar encuestas": {
+    "ca": "Torna a carregar les enquestes",
+    "en": "Retry polls"
+  },
+  "Aún no hay encuestas. Propón opciones para decidir el próximo plan.": {
+    "ca": "Encara no hi ha enquestes. Proposa opcions per decidir el pròxim pla.",
+    "en": "No polls yet. Suggest options to decide your next plan."
+  },
+  "Ver más encuestas": {
+    "ca": "Mostra més enquestes",
+    "en": "Show more polls"
+  },
+  "Cerrada": {
+    "ca": "Tancada",
+    "en": "Closed"
+  },
+  "Abierta": {
+    "ca": "Oberta",
+    "en": "Open"
+  },
+  "· Una opción por persona": {
+    "ca": "· Una opció per persona",
+    "en": "· One option per person"
+  },
+  "voto en total": {
+    "ca": "vot en total",
+    "en": "vote in total"
+  },
+  "votos en total": {
+    "ca": "vots en total",
+    "en": "votes in total"
+  },
+  "Solo cuentan los votos de miembros actuales. No se publican nombres de votantes.": {
+    "ca": "Només compten els vots dels membres actuals. No es publiquen noms de votants.",
+    "en": "Only current members' votes count. Voter names are not published."
+  },
+  "Retirar mi voto": {
+    "ca": "Retira el meu vot",
+    "en": "Withdraw my vote"
+  },
+  "Cerrar encuesta": {
+    "ca": "Tanca l’enquesta",
+    "en": "Close poll"
+  },
+  "Se conservarán los resultados y ya no se podrá votar ni cambiar votos. Esta acción no se puede deshacer.": {
+    "ca": "Es conservaran els resultats i ja no es podrà votar ni canviar vots. Aquesta acció no es pot desfer.",
+    "en": "Results will be kept and voting or changing votes will no longer be possible. This cannot be undone."
+  },
+  "Cerrando…": {
+    "ca": "Tancant…",
+    "en": "Closing…"
+  },
+  "Confirmar cierre": {
+    "ca": "Confirma el tancament",
+    "en": "Confirm closure"
+  },
+  "Buscar y filtrar temas": {
+    "ca": "Cerca i filtra temes",
+    "en": "Search and filter topics"
+  },
+  "Encuentra tu tema": {
+    "ca": "Troba el teu tema",
+    "en": "Find your topic"
+  },
+  "Buscar por nombre, descripción o categoría": {
+    "ca": "Cerca per nom, descripció o categoria",
+    "en": "Search by name, description or category"
+  },
+  "Por ejemplo: fotografía, ajedrez…": {
+    "ca": "Per exemple: fotografia, escacs…",
+    "en": "For example: photography, chess…"
+  },
+  "Todas las categorías": {
+    "ca": "Totes les categories",
+    "en": "All categories"
+  },
+  "Estado del grupo": {
+    "ca": "Estat del grup",
+    "en": "Group status"
+  },
+  "Todos los estados": {
+    "ca": "Tots els estats",
+    "en": "All statuses"
+  },
+  "Grupo activo": {
+    "ca": "Grup actiu",
+    "en": "Active group"
+  },
+  "En formación": {
+    "ca": "En formació",
+    "en": "Forming"
+  },
+  "Mi selección": {
+    "ca": "La meva selecció",
+    "en": "My selection"
+  },
+  "Todos los temas": {
+    "ca": "Tots els temes",
+    "en": "All topics"
+  },
+  "Sin ver": {
+    "ca": "Sense veure",
+    "en": "Unseen"
+  },
+  "Me interesan": {
+    "ca": "M’interessen",
+    "en": "Interested"
+  },
+  "Pasados": {
+    "ca": "Passats",
+    "en": "Passed"
+  },
+  "Ver lista de temas": {
+    "ca": "Veure la llista de temes",
+    "en": "View topic list"
+  },
+  "Volver a tarjetas": {
+    "ca": "Torna a les targetes",
+    "en": "Back to cards"
+  },
+  "Limpiar filtros": {
+    "ca": "Neteja els filtres",
+    "en": "Clear filters"
+  },
+  "Busca también entre los temas que ya viste. Abre uno para consultar sus detalles y decidir si te interesa.": {
+    "ca": "Cerca també entre els temes que ja has vist. Obre’n un per consultar-ne els detalls i decidir si t’interessa.",
+    "en": "Search topics you've already seen too. Open one to view its details and decide if you're interested."
+  },
+  "Resultados de temas": {
+    "ca": "Resultats de temes",
+    "en": "Topic results"
+  },
+  "tema encontrado": {
+    "ca": "tema trobat",
+    "en": "topic found"
+  },
+  "temas encontrados": {
+    "ca": "temes trobats",
+    "en": "topics found"
+  },
+  "No hay temas con esos filtros": {
+    "ca": "No hi ha temes amb aquests filtres",
+    "en": "No topics match these filters"
+  },
+  "Prueba otra palabra o amplía la selección. También puedes crear tu propio grupo desde el botón de arriba.": {
+    "ca": "Prova una altra paraula o amplia la selecció. També pots crear el teu propi grup des del botó de dalt.",
+    "en": "Try another word or broaden your filters. You can also create your own group using the button above."
+  },
+  "Mostrar todos los temas": {
+    "ca": "Mostra tots els temes",
+    "en": "Show all topics"
+  },
+  "Grupo activo · {0} miembros": {
+    "ca": "Grup actiu · {0} membres",
+    "en": "Active group · {0} members"
+  },
+  "En formación · {0}": {
+    "ca": "En formació · {0}",
+    "en": "Forming · {0}"
+  },
+  "✓ Te interesa": {
+    "ca": "✓ T’interessa",
+    "en": "✓ You're interested"
+  },
+  "Lo pasaste anteriormente": {
+    "ca": "L’havies passat abans",
+    "en": "You passed this before"
+  },
+  "Aún sin decidir": {
+    "ca": "Encara sense decidir",
+    "en": "Not decided yet"
+  },
+  "Ver tema {0}": {
+    "ca": "Veure el tema {0}",
+    "en": "View topic {0}"
+  },
+  "Ver tema": {
+    "ca": "Veure el tema",
+    "en": "View topic"
+  },
+  "Mostrar más temas (": {
+    "ca": "Mostra més temes (",
+    "en": "Show more topics ("
+  },
+  "restantes)": {
+    "ca": "restants)",
+    "en": "remaining)"
+  },
+  "Comprobando sesión": {
+    "ca": "Comprovant la sessió",
+    "en": "Checking session"
+  },
+  "Entrar": {
+    "ca": "Entra",
+    "en": "Sign in"
+  },
+  "Información y convivencia": {
+    "ca": "Informació i convivència",
+    "en": "Information and community"
+  },
+  "Privacidad": {
+    "ca": "Privacitat",
+    "en": "Privacy"
+  },
+  "Normas de convivencia": {
+    "ca": "Normes de convivència",
+    "en": "Community rules"
+  },
+  "Versión de trabajo · 28 de octubre de 2026": {
+    "ca": "Versió de treball · 28 d’octubre de 2026",
+    "en": "Working draft · 28 October 2026"
+  },
+  "Encuentra tu gente": {
+    "ca": "Troba la teva gent",
+    "en": "Find your people"
+  },
+  "Cargando ubicación…": {
+    "ca": "Carregant la ubicació…",
+    "en": "Loading location…"
+  },
+  "No se pudieron cargar las coincidencias.": {
+    "ca": "No s’han pogut carregar les coincidències.",
+    "en": "Couldn't load matches."
+  },
+  "Reintentar": {
+    "ca": "Torna-ho a provar",
+    "en": "Retry"
+  },
+  "Indica tu ciudad o elige participar online para encontrar intereses con otras personas.": {
+    "ca": "Indica la ciutat o tria participar en línia per trobar interessos amb altres persones.",
+    "en": "Enter your city or choose online participation to find interests with other people."
+  },
+  "Configurar ubicación": {
+    "ca": "Configura la ubicació",
+    "en": "Set location"
+  },
+  "Coincidencias online": {
+    "ca": "Coincidències en línia",
+    "en": "Online matches"
+  },
+  "· También online": {
+    "ca": "· També en línia",
+    "en": "· Also online"
+  },
+  "Buscando coincidencias…": {
+    "ca": "Buscant coincidències…",
+    "en": "Finding matches…"
+  },
+  "Todavía no hay otras personas con intereses y preferencias compatibles. Invita a alguien desde tus grupos para empezar.": {
+    "ca": "Encara no hi ha altres persones amb interessos i preferències compatibles. Convida algú des dels teus grups per començar.",
+    "en": "No other people have compatible interests and preferences yet. Invite someone from your groups to get started."
+  },
+  "otra persona en tu ciudad": {
+    "ca": "altra persona a la teva ciutat",
+    "en": "other person in your city"
+  },
+  "otras personas en tu ciudad": {
+    "ca": "altres persones a la teva ciutat",
+    "en": "other people in your city"
+  },
+  "otra persona online": {
+    "ca": "altra persona en línia",
+    "en": "other person online"
+  },
+  "otras personas online": {
+    "ca": "altres persones en línia",
+    "en": "other people online"
+  },
+  "Las coincidencias no limitan quién puede unirse. Consulta la zona indicada en cada grupo.": {
+    "ca": "Les coincidències no limiten qui s’hi pot unir. Consulta la zona indicada a cada grup.",
+    "en": "Matches do not restrict who can join. Check the area shown for each group."
+  },
+  "Cambiar ubicación o modalidad": {
+    "ca": "Canvia la ubicació o la modalitat",
+    "en": "Change location or meeting format"
+  },
+  "Ubicación y preferencias eliminadas": {
+    "ca": "Ubicació i preferències eliminades",
+    "en": "Location and preferences deleted"
+  },
+  "Preferencias guardadas": {
+    "ca": "Preferències desades",
+    "en": "Preferences saved"
+  },
+  "No se pudo guardar. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut desar. Torna-ho a provar.",
+    "en": "Couldn't save. Please try again."
+  },
+  "Tu ubicación": {
+    "ca": "La teva ubicació",
+    "en": "Your location"
+  },
+  "Encuentra intereses con otras personas de tu ciudad o participa online. Es opcional: puedes seguir usando afín sin indicar ubicación.": {
+    "ca": "Troba interessos amb altres persones de la teva ciutat o participa en línia. És opcional: pots continuar fent servir afín sense indicar la ubicació.",
+    "en": "Find interests with other people in your city or join online. It's optional: you can keep using afín without providing a location."
+  },
+  "Cargando preferencias…": {
+    "ca": "Carregant preferències…",
+    "en": "Loading preferences…"
+  },
+  "No se pudieron cargar tus preferencias.": {
+    "ca": "No s’han pogut carregar les preferències.",
+    "en": "Couldn't load your preferences."
+  },
+  "¿Cómo quieres participar?": {
+    "ca": "Com vols participar?",
+    "en": "How would you like to participate?"
+  },
+  "Presencial, en mi ciudad": {
+    "ca": "Presencial, a la meva ciutat",
+    "en": "In person, in my city"
+  },
+  "Solo online": {
+    "ca": "Només en línia",
+    "en": "Online only"
+  },
+  "País": {
+    "ca": "País",
+    "en": "Country"
+  },
+  "Provincia o región": {
+    "ca": "Província o regió",
+    "en": "Province or region"
+  },
+  "Ej.: Barcelona": {
+    "ca": "Ex.: Barcelona",
+    "en": "E.g. Barcelona"
+  },
+  "Ciudad o municipio": {
+    "ca": "Ciutat o municipi",
+    "en": "City or town"
+  },
+  "Ej.: Castelldefels": {
+    "ca": "Ex.: Castelldefels",
+    "en": "E.g. Castelldefels"
+  },
+  "Para participar solo online no guardaremos país, provincia ni ciudad.": {
+    "ca": "Per participar només en línia no desarem país, província ni ciutat.",
+    "en": "For online-only participation, we won't store a country, province or city."
+  },
+  "No pedimos GPS ni dirección. Tu ubicación no se muestra en tu perfil: solo se usa para contar coincidencias por ciudad. Usa el nombre habitual de tu municipio y provincia para facilitar las coincidencias.": {
+    "ca": "No demanem GPS ni adreça. La ubicació no es mostra al perfil: només es fa servir per comptar coincidències per ciutat. Fes servir el nom habitual del municipi i la província per facilitar les coincidències.",
+    "en": "We don't ask for GPS or an address. Your location isn't shown on your profile: it is only used to count matches by city. Use your town and region's usual names to help find matches."
+  },
+  "Guardando…": {
+    "ca": "Desant…",
+    "en": "Saving…"
+  },
+  "Guardar preferencias": {
+    "ca": "Desa les preferències",
+    "en": "Save preferences"
+  },
+  "Eliminar ubicación y preferencias": {
+    "ca": "Elimina la ubicació i les preferències",
+    "en": "Delete location and preferences"
+  },
+  "afín": {
+    "ca": "afín",
+    "en": "afín"
+  },
+  "Expulsión levantada": {
+    "ca": "Expulsió aixecada",
+    "en": "Restriction lifted"
+  },
+  "No se pudo levantar la expulsión. Revisa tus permisos e inténtalo de nuevo.": {
+    "ca": "No s’ha pogut aixecar l’expulsió. Revisa els permisos i torna-ho a provar.",
+    "en": "Couldn't lift the restriction. Check your permissions and try again."
+  },
+  "Expulsiones activas": {
+    "ca": "Expulsions actives",
+    "en": "Active restrictions"
+  },
+  "Cargando expulsiones…": {
+    "ca": "Carregant expulsions…",
+    "en": "Loading restrictions…"
+  },
+  "No se pudieron cargar las expulsiones.": {
+    "ca": "No s’han pogut carregar les expulsions.",
+    "en": "Couldn't load restrictions."
+  },
+  "No hay expulsiones en los grupos que moderas.": {
+    "ca": "No hi ha expulsions als grups que moderes.",
+    "en": "No restrictions in the groups you moderate."
+  },
+  "Levantar expulsión": {
+    "ca": "Aixeca l’expulsió",
+    "en": "Lift restriction"
+  },
+  "Ver más expulsiones": {
+    "ca": "Mostra més expulsions",
+    "en": "Show more restrictions"
+  },
+  "podrá volver a unirse a": {
+    "ca": "podrà tornar a unir-se a",
+    "en": "will be able to rejoin"
+  },
+  ". No se incorporará automáticamente.": {
+    "ca": ". No s’hi incorporarà automàticament.",
+    "en": ". They will not be added automatically."
+  },
+  "Aplicando…": {
+    "ca": "Aplicant…",
+    "en": "Applying…"
+  },
+  "Confirmar: levantar expulsión": {
+    "ca": "Confirma: aixeca l’expulsió",
+    "en": "Confirm: lift restriction"
+  },
+  "Revisar denuncias": {
+    "ca": "Revisa les denúncies",
+    "en": "Review reports"
+  },
+  "Notificaciones: no se pudo consultar el contador": {
+    "ca": "Notificacions: no s’ha pogut consultar el comptador",
+    "en": "Notifications: couldn't check the count"
+  },
+  ", {0} sin leer": {
+    "ca": ", {0} sense llegir",
+    "en": ", {0} unread"
+  },
+  "Aún no ha añadido su presentación.": {
+    "ca": "Encara no ha afegit la presentació.",
+    "en": "No introduction added yet."
+  },
+  "Sin indicar": {
+    "ca": "Sense indicar",
+    "en": "Not specified"
+  },
+  "Presentación guardada": {
+    "ca": "Presentació desada",
+    "en": "Introduction saved"
+  },
+  "Tu presentación breve": {
+    "ca": "La teva presentació breu",
+    "en": "Your short introduction"
+  },
+  "Cuenta qué te apetece compartir. Es opcional y solo la ven quienes comparten grupo contigo. No incluye tu correo, teléfono ni enlaces.": {
+    "ca": "Explica què et ve de gust compartir. És opcional i només ho veuen les persones amb qui comparteixes grup. No inclou correu, telèfon ni enllaços.",
+    "en": "Share what you'd like to do. It's optional and only visible to people in your groups. It doesn't include your email, phone number or links."
+  },
+  "Cargando presentación…": {
+    "ca": "Carregant la presentació…",
+    "en": "Loading introduction…"
+  },
+  "No se pudo cargar tu presentación.": {
+    "ca": "No s’ha pogut carregar la presentació.",
+    "en": "Couldn't load your introduction."
+  },
+  "(hasta 8)": {
+    "ca": "(fins a 8)",
+    "en": "(up to 8)"
+  },
+  "Estos intereses son los que decides mostrar: no publican tus temas marcados ni te unen a grupos. La disponibilidad es orientativa, no un calendario.": {
+    "ca": "Aquests interessos són els que decideixes mostrar: no publiquen els temes que has marcat ni t’uneixen a grups. La disponibilitat és orientativa, no un calendari.",
+    "en": "These are the interests you choose to display: they don't publish your selected topics or join you to groups. Availability is a general guide, not a calendar."
+  },
+  "Así se verá": {
+    "ca": "Així es veurà",
+    "en": "Preview"
+  },
+  "No se ha guardado la presentación. Tus cambios siguen aquí; vuelve a intentarlo.": {
+    "ca": "No s’ha desat la presentació. Els canvis continuen aquí; torna-ho a provar.",
+    "en": "Your introduction wasn't saved. Your changes are still here; please try again."
+  },
+  "Guardar presentación": {
+    "ca": "Desa la presentació",
+    "en": "Save introduction"
+  },
+  "Vaciar selección": {
+    "ca": "Buida la selecció",
+    "en": "Clear selection"
+  },
+  "Para retirar tu presentación, vacía la selección y guarda.": {
+    "ca": "Per retirar la presentació, buida la selecció i desa-la.",
+    "en": "To remove your introduction, clear the selection and save."
+  },
+  "Ver presentación de {0}": {
+    "ca": "Veure la presentació de {0}",
+    "en": "View {0}'s introduction"
+  },
+  "Ver presentación": {
+    "ca": "Veure la presentació",
+    "en": "View introduction"
+  },
+  "Presentación compartida con sus compañeros de grupo, sin datos de contacto.": {
+    "ca": "Presentació compartida amb els companys de grup, sense dades de contacte.",
+    "en": "Introduction shared with group members, without contact details."
+  },
+  "Buscando personas con grupos en común…": {
+    "ca": "Buscant persones amb grups en comú…",
+    "en": "Finding people with shared groups…"
+  },
+  "No se pudieron consultar los grupos en común.": {
+    "ca": "No s’han pogut consultar els grups en comú.",
+    "en": "Couldn't load shared groups."
+  },
+  "Reintentar coincidencias": {
+    "ca": "Torna a cercar coincidències",
+    "en": "Retry matches"
+  },
+  "Personas con grupos en común": {
+    "ca": "Persones amb grups en comú",
+    "en": "People with shared groups"
+  },
+  "Coincidís en varios grupos": {
+    "ca": "Coincidiu en diversos grups",
+    "en": "You share several groups"
+  },
+  "Hay personas de este grupo con las que también coincides en otros.": {
+    "ca": "Hi ha persones d’aquest grup amb qui també coincideixes en altres.",
+    "en": "Some people in this group also share other groups with you."
+  },
+  "Compartes más de un grupo con {0} {1}.": {
+    "ca": "Comparteixes més d’un grup amb {0} {1}.",
+    "en": "You share more than one group with {0} {1}."
+  },
+  "grupos en común": {
+    "ca": "grups en comú",
+    "en": "shared groups"
+  },
+  "contando este": {
+    "ca": "comptant aquest",
+    "en": "including this one"
+  },
+  "Ver los otros grupos que compartís": {
+    "ca": "Veure els altres grups que compartiu",
+    "en": "View your other shared groups"
+  },
+  "Ver los grupos que compartís": {
+    "ca": "Veure els grups que compartiu",
+    "en": "View your shared groups"
+  },
+  "Usuario bloqueado para ti": {
+    "ca": "Usuari bloquejat per a tu",
+    "en": "User blocked for you"
+  },
+  "Usuario desbloqueado": {
+    "ca": "Usuari desbloquejat",
+    "en": "User unblocked"
+  },
+  "No se pudo guardar el bloqueo. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut desar el bloqueig. Torna-ho a provar.",
+    "en": "Couldn't save the block. Please try again."
+  },
+  "No se pudo guardar el bloqueo.": {
+    "ca": "No s’ha pogut desar el bloqueig.",
+    "en": "Couldn't save the block."
+  },
+  "Denuncia enviada para revisión": {
+    "ca": "Denúncia enviada per revisar",
+    "en": "Report submitted for review"
+  },
+  "No se pudo enviar la denuncia. Comprueba que sigues en el grupo e inténtalo de nuevo.": {
+    "ca": "No s’ha pogut enviar la denúncia. Comprova que continues al grup i torna-ho a provar.",
+    "en": "Couldn't submit the report. Check that you're still in the group and try again."
+  },
+  "Opciones de {0}": {
+    "ca": "Opcions de {0}",
+    "en": "Options for {0}"
+  },
+  "Desbloquear usuario": {
+    "ca": "Desbloqueja l’usuari",
+    "en": "Unblock user"
+  },
+  "Bloquear usuario": {
+    "ca": "Bloqueja l’usuari",
+    "en": "Block user"
+  },
+  "Denunciar mensaje": {
+    "ca": "Denuncia el missatge",
+    "en": "Report message"
+  },
+  "Denunciar usuario": {
+    "ca": "Denuncia l’usuari",
+    "en": "Report user"
+  },
+  "Bloquear a {0}": {
+    "ca": "Bloqueja {0}",
+    "en": "Block {0}"
+  },
+  "Denunciar a {0}": {
+    "ca": "Denuncia {0}",
+    "en": "Report {0}"
+  },
+  "Dejarás de ver sus mensajes y actividades y de recibir los avisos correspondientes. El bloqueo es personal: esa persona puede seguir en los mismos grupos. Puedes deshacerlo desde Seguridad.": {
+    "ca": "Deixaràs de veure els seus missatges i activitats i de rebre’n els avisos. El bloqueig és personal: aquesta persona pot continuar als mateixos grups. Pots desfer-lo des de Seguretat.",
+    "en": "You'll stop seeing their messages and activities and receiving related notifications. Blocking is personal: they can remain in the same groups. You can undo it from Safety."
+  },
+  "La denuncia se enviará a moderación. Tu identidad no se muestra en el panel de denuncias y no se avisa a la persona denunciada.": {
+    "ca": "La denúncia s’enviarà a moderació. La teva identitat no es mostra al panell de denúncies i no s’avisa la persona denunciada.",
+    "en": "The report will be sent to moderation. Your identity isn't shown in the reports panel and the reported person isn't notified."
+  },
+  "Bloqueando…": {
+    "ca": "Bloquejant…",
+    "en": "Blocking…"
+  },
+  "Confirmar bloqueo": {
+    "ca": "Confirma el bloqueig",
+    "en": "Confirm block"
+  },
+  "Motivo": {
+    "ca": "Motiu",
+    "en": "Reason"
+  },
+  "Selecciona un motivo": {
+    "ca": "Selecciona un motiu",
+    "en": "Select a reason"
+  },
+  "Detalles (opcional)": {
+    "ca": "Detalls (opcional)",
+    "en": "Details (optional)"
+  },
+  "Explica qué ha ocurrido para facilitar la revisión.": {
+    "ca": "Explica què ha passat per facilitar la revisió.",
+    "en": "Explain what happened to help the review."
+  },
+  "Enviando…": {
+    "ca": "Enviant…",
+    "en": "Sending…"
+  },
+  "Enviar denuncia": {
+    "ca": "Envia la denúncia",
+    "en": "Submit report"
+  },
+  "El nombre debe tener entre 3 y 80 caracteres.": {
+    "ca": "El nom ha de tenir entre 3 i 80 caràcters.",
+    "en": "The name must contain 3–80 characters."
+  },
+  "Describe el grupo con entre 10 y 500 caracteres.": {
+    "ca": "Descriu el grup amb entre 10 i 500 caràcters.",
+    "en": "Describe the group in 10–500 characters."
+  },
+  "Escribe una categoría de entre 2 y 40 caracteres.": {
+    "ca": "Escriu una categoria d’entre 2 i 40 caràcters.",
+    "en": "Enter a category with 2–40 characters."
+  },
+  "Grupo sin zona definida": {
+    "ca": "Grup sense zona definida",
+    "en": "Group with no set area"
+  },
+  "¡Grupo formado!": {
+    "ca": "Grup format!",
+    "en": "Group formed!"
+  },
+  "Falta 1 persona para formar el grupo": {
+    "ca": "Falta 1 persona per formar el grup",
+    "en": "1 more person needed to form the group"
+  },
+  "Faltan {0} personas para formar el grupo": {
+    "ca": "Falten {0} persones per formar el grup",
+    "en": "{0} more people needed to form the group"
+  },
+  "Escribe al menos 2 caracteres.": {
+    "ca": "Escriu almenys 2 caràcters.",
+    "en": "Enter at least 2 characters."
+  },
+  "Máximo 80 caracteres.": {
+    "ca": "Màxim 80 caràcters.",
+    "en": "Maximum 80 characters."
+  },
+  "Selecciona un país.": {
+    "ca": "Selecciona un país.",
+    "en": "Select a country."
+  },
+  "Nuevo grupo: «{0}»": {
+    "ca": "Grup nou: «{0}»",
+    "en": "New group: “{0}”"
+  },
+  "Tu grupo «{0}» ya está disponible": {
+    "ca": "El teu grup «{0}» ja està disponible",
+    "en": "Your group “{0}” is now available"
+  },
+  "Nueva encuesta en «{0}»": {
+    "ca": "Enquesta nova a «{0}»",
+    "en": "New poll in “{0}”"
+  },
+  "Nueva actividad propuesta en «{0}»": {
+    "ca": "Activitat nova proposada a «{0}»",
+    "en": "New activity proposed in “{0}”"
+  },
+  "Nuevo mensaje en «{0}»": {
+    "ca": "Missatge nou a «{0}»",
+    "en": "New message in “{0}”"
+  },
+  "Gratuita": {
+    "ca": "Gratuïta",
+    "en": "Free"
+  },
+  "Empieza a encontrar tu gente.": {
+    "ca": "Comença a trobar la teva gent.",
+    "en": "Start finding your people."
+  },
+  "Crear o participar en hasta 3 grupos": {
+    "ca": "Crea grups o participa en fins a 3 grups",
+    "en": "Create or join up to 3 groups"
+  },
+  "Descubrir intereses": {
+    "ca": "Descobreix interessos",
+    "en": "Discover interests"
+  },
+  "Chat en todos tus grupos": {
+    "ca": "Xat a tots els teus grups",
+    "en": "Chat in all your groups"
+  },
+  "Pro": {
+    "ca": "Pro",
+    "en": "Pro"
+  },
+  "Más grupos para compartir tus aficiones.": {
+    "ca": "Més grups per compartir les teves aficions.",
+    "en": "More groups to share your interests."
+  },
+  "Crear o participar en hasta 5 grupos": {
+    "ca": "Crea grups o participa en fins a 5 grups",
+    "en": "Create or join up to 5 groups"
+  },
+  "Premium": {
+    "ca": "Premium",
+    "en": "Premium"
+  },
+  "Un espacio para cada una de tus aficiones.": {
+    "ca": "Un espai per a cadascuna de les teves aficions.",
+    "en": "A space for every one of your interests."
+  },
+  "Crear o participar en grupos ilimitados": {
+    "ca": "Crea grups o participa en grups sense límit",
+    "en": "Create or join unlimited groups"
+  },
+  "Has alcanzado el límite de grupos de tu plan. Sal de un grupo o retira un interés en formación desde Mis grupos para liberar una plaza.": {
+    "ca": "Has arribat al límit de grups del teu pla. Surt d’un grup o retira un interès en formació des d’Els meus grups per alliberar una plaça.",
+    "en": "You've reached your plan's group limit. Leave a group or remove a forming interest from My groups to free a slot."
+  },
+  "Tu acceso a este grupo ha sido restringido por moderación.": {
+    "ca": "Moderació ha restringit el teu accés a aquest grup.",
+    "en": "Moderation has restricted your access to this group."
+  },
+  "Esta encuesta ya está cerrada. Actualiza para ver el resultado.": {
+    "ca": "Aquesta enquesta ja està tancada. Actualitza per veure’n el resultat.",
+    "en": "This poll is already closed. Refresh to see the result."
+  },
+  "Ya no tienes acceso a esta encuesta o permiso para esta acción.": {
+    "ca": "Ja no tens accés a aquesta enquesta o permís per a aquesta acció.",
+    "en": "You no longer have access to this poll or permission for this action."
+  },
+  "No se pudo confirmar la acción. Tus datos siguen aquí; inténtalo de nuevo.": {
+    "ca": "No s’ha pogut confirmar l’acció. Les dades continuen aquí; torna-ho a provar.",
+    "en": "Couldn't confirm the action. Your data is still here; please try again."
+  },
+  "Conocer gente": {
+    "ca": "Conèixer gent",
+    "en": "Meet people"
+  },
+  "Hacer planes": {
+    "ca": "Fer plans",
+    "en": "Make plans"
+  },
+  "Compartir aficiones": {
+    "ca": "Compartir aficions",
+    "en": "Share interests"
+  },
+  "Aprender en compañía": {
+    "ca": "Aprendre en companyia",
+    "en": "Learn together"
+  },
+  "Practicar deporte": {
+    "ca": "Practicar esport",
+    "en": "Play sports"
+  },
+  "Conversar": {
+    "ca": "Conversar",
+    "en": "Have conversations"
+  },
+  "Fotografía": {
+    "ca": "Fotografia",
+    "en": "Photography"
+  },
+  "Ajedrez": {
+    "ca": "Escacs",
+    "en": "Chess"
+  },
+  "Lectura": {
+    "ca": "Lectura",
+    "en": "Reading"
+  },
+  "Cine y series": {
+    "ca": "Cinema i sèries",
+    "en": "Films and series"
+  },
+  "Música": {
+    "ca": "Música",
+    "en": "Music"
+  },
+  "Senderismo": {
+    "ca": "Senderisme",
+    "en": "Hiking"
+  },
+  "Deporte": {
+    "ca": "Esport",
+    "en": "Sport"
+  },
+  "Cocina": {
+    "ca": "Cuina",
+    "en": "Cooking"
+  },
+  "Viajes": {
+    "ca": "Viatges",
+    "en": "Travel"
+  },
+  "Arte": {
+    "ca": "Art",
+    "en": "Art"
+  },
+  "Tecnología": {
+    "ca": "Tecnologia",
+    "en": "Technology"
+  },
+  "Videojuegos": {
+    "ca": "Videojocs",
+    "en": "Video games"
+  },
+  "Juegos de mesa": {
+    "ca": "Jocs de taula",
+    "en": "Board games"
+  },
+  "Idiomas": {
+    "ca": "Idiomes",
+    "en": "Languages"
+  },
+  "Baile": {
+    "ca": "Ball",
+    "en": "Dancing"
+  },
+  "Naturaleza": {
+    "ca": "Natura",
+    "en": "Nature"
+  },
+  "Manualidades": {
+    "ca": "Manualitats",
+    "en": "Crafts"
+  },
+  "Voluntariado": {
+    "ca": "Voluntariat",
+    "en": "Volunteering"
+  },
+  "Entre semana · mañanas": {
+    "ca": "Entre setmana · matins",
+    "en": "Weekdays · mornings"
+  },
+  "Entre semana · tardes": {
+    "ca": "Entre setmana · tardes",
+    "en": "Weekdays · afternoons"
+  },
+  "Entre semana · noches": {
+    "ca": "Entre setmana · nits",
+    "en": "Weekdays · evenings"
+  },
+  "Fines de semana · mañanas": {
+    "ca": "Caps de setmana · matins",
+    "en": "Weekends · mornings"
+  },
+  "Fines de semana · tardes": {
+    "ca": "Caps de setmana · tardes",
+    "en": "Weekends · afternoons"
+  },
+  "Fines de semana · noches": {
+    "ca": "Caps de setmana · nits",
+    "en": "Weekends · evenings"
+  },
+  "Qué busco": {
+    "ca": "Què busco",
+    "en": "What I'm looking for"
+  },
+  "Mis intereses": {
+    "ca": "Els meus interessos",
+    "en": "My interests"
+  },
+  "Disponibilidad": {
+    "ca": "Disponibilitat",
+    "en": "Availability"
+  },
+  "Spam o publicidad": {
+    "ca": "Spam o publicitat",
+    "en": "Spam or advertising"
+  },
+  "Acoso o comportamiento molesto": {
+    "ca": "Assetjament o comportament molest",
+    "en": "Harassment or disruptive behaviour"
+  },
+  "Odio o discriminación": {
+    "ca": "Odi o discriminació",
+    "en": "Hate or discrimination"
+  },
+  "Amenazas o contenido peligroso": {
+    "ca": "Amenaces o contingut perillós",
+    "en": "Threats or dangerous content"
+  },
+  "Otro motivo": {
+    "ca": "Un altre motiu",
+    "en": "Another reason"
+  },
+  "Pendiente de revisión": {
+    "ca": "Pendent de revisió",
+    "en": "Awaiting review"
+  },
+  "Se han tomado medidas": {
+    "ca": "S’han pres mesures",
+    "en": "Action taken"
+  },
+  "Revisada sin medidas": {
+    "ca": "Revisada sense mesures",
+    "en": "Reviewed, no action taken"
+  },
+  "No se pudo confirmar el cambio.": {
+    "ca": "No s’ha pogut confirmar el canvi.",
+    "en": "Couldn't confirm the change."
+  },
+  "No se pudo consultar la participación en grupos.": {
+    "ca": "No s’ha pogut consultar la participació en grups.",
+    "en": "Couldn't check group participation."
+  },
+  "Página no encontrada": {
+    "ca": "Pàgina no trobada",
+    "en": "Page not found"
+  },
+  "La página que buscas no existe o se ha movido.": {
+    "ca": "La pàgina que busques no existeix o s’ha mogut.",
+    "en": "The page you're looking for doesn't exist or has moved."
+  },
+  "Volver al inicio": {
+    "ca": "Torna a l’inici",
+    "en": "Back to home"
+  },
+  "Esta página no ha cargado": {
+    "ca": "Aquesta pàgina no s’ha carregat",
+    "en": "This page didn't load"
+  },
+  "Algo ha fallado. Prueba a recargar o vuelve al inicio.": {
+    "ca": "Alguna cosa ha fallat. Prova de recarregar o torna a l’inici.",
+    "en": "Something went wrong. Try reloading or go back to home."
+  },
+  "afín — encuentra a tu gente": {
+    "ca": "afín — troba la teva gent",
+    "en": "afín — find your people"
+  },
+  "Dinos qué te gusta y afín te une automáticamente a grupos de personas con tus mismos intereses.": {
+    "ca": "Digues què t’agrada i afín t’uneix automàticament a grups de persones amb els mateixos interessos.",
+    "en": "Tell us what you like and afín automatically connects you with groups of people who share your interests."
+  },
+  "Mi cuenta — afín": {
+    "ca": "El meu compte — afín",
+    "en": "My account — afín"
+  },
+  "Introduce un nombre de entre 1 y 40 caracteres.": {
+    "ca": "Introdueix un nom d’entre 1 i 40 caràcters.",
+    "en": "Enter a name with 1–40 characters."
+  },
+  "Nombre actualizado": {
+    "ca": "Nom actualitzat",
+    "en": "Name updated"
+  },
+  "No se pudo guardar el nombre. Comprueba el campo e inténtalo de nuevo.": {
+    "ca": "No s’ha pogut desar el nom. Comprova el camp i torna-ho a provar.",
+    "en": "Couldn't save your name. Check the field and try again."
+  },
+  "Tu perfil y tu plan, en un mismo sitio.": {
+    "ca": "El teu perfil i el teu pla, en un mateix lloc.",
+    "en": "Your profile and plan, in one place."
+  },
+  "Tu perfil": {
+    "ca": "El teu perfil",
+    "en": "Your profile"
+  },
+  "Cargando perfil…": {
+    "ca": "Carregant el perfil…",
+    "en": "Loading profile…"
+  },
+  "No se pudo cargar tu perfil.": {
+    "ca": "No s’ha pogut carregar el perfil.",
+    "en": "Couldn't load your profile."
+  },
+  "Nombre": {
+    "ca": "Nom",
+    "en": "Name"
+  },
+  "Email": {
+    "ca": "Correu electrònic",
+    "en": "Email"
+  },
+  "No disponible": {
+    "ca": "No disponible",
+    "en": "Unavailable"
+  },
+  "Guardar nombre": {
+    "ca": "Desa el nom",
+    "en": "Save name"
+  },
+  "Seguridad y convivencia": {
+    "ca": "Seguretat i convivència",
+    "en": "Safety and community"
+  },
+  "Gestiona tus bloqueos y consulta el estado de tus denuncias.": {
+    "ca": "Gestiona els bloquejos i consulta l’estat de les denúncies.",
+    "en": "Manage your blocks and check the status of your reports."
+  },
+  "Bloqueos y denuncias": {
+    "ca": "Bloquejos i denúncies",
+    "en": "Blocks and reports"
+  },
+  "Tu plan": {
+    "ca": "El teu pla",
+    "en": "Your plan"
+  },
+  "Consultando tu plan…": {
+    "ca": "Consultant el pla…",
+    "en": "Checking your plan…"
+  },
+  "No se pudo consultar tu plan. Inténtalo de nuevo más tarde.": {
+    "ca": "No s’ha pogut consultar el pla. Torna-ho a provar més tard.",
+    "en": "Couldn't check your plan. Please try again later."
+  },
+  "Pro: 1 € al mes o 10 € al año. Premium: 3 € al mes o 30 € al año. La contratación de estos planes estará disponible próximamente.": {
+    "ca": "Pro: 1 € al mes o 10 € l’any. Premium: 3 € al mes o 30 € l’any. Aquests plans es podran contractar pròximament.",
+    "en": "Pro: €1 per month or €10 per year. Premium: €3 per month or €30 per year. These plans will be available to purchase soon."
+  },
+  "Privacidad (borrador)": {
+    "ca": "Privacitat (esborrany)",
+    "en": "Privacy (draft)"
+  },
+  "Descubrir intereses — afín": {
+    "ca": "Descobreix interessos — afín",
+    "en": "Discover interests — afín"
+  },
+  "Di sí o no a cada tema y deja que afín forme tus grupos.": {
+    "ca": "Digues sí o no a cada tema i deixa que afín formi els teus grups.",
+    "en": "Say yes or no to each topic and let afín form your groups."
+  },
+  "Desliza temas y encuentra tu gente.": {
+    "ca": "Explora temes i troba la teva gent.",
+    "en": "Explore topics and find your people."
+  },
+  "Te has unido a {0} {1}": {
+    "ca": "T’has unit a {0} {1}",
+    "en": "You've joined {0} {1}"
+  },
+  "¡Nace el grupo {0} {1}!": {
+    "ca": "Neix el grup {0} {1}!",
+    "en": "The group {0} {1} is born!"
+  },
+  "Ya puedes saludar en el chat.": {
+    "ca": "Ja pots saludar al xat.",
+    "en": "You can now say hello in the chat."
+  },
+  "Habéis coincidido suficientes personas. Entra a presentarte.": {
+    "ca": "Ja heu coincidit prou persones. Entra a presentar-te.",
+    "en": "Enough people have matched. Join in and introduce yourself."
+  },
+  "Ir al grupo": {
+    "ca": "Ves al grup",
+    "en": "Go to group"
+  },
+  "No se pudieron recuperar los temas. Inténtalo de nuevo.": {
+    "ca": "No s’han pogut recuperar els temes. Torna-ho a provar.",
+    "en": "Couldn't restore the topics. Please try again."
+  },
+  "¿Te interesa?": {
+    "ca": "T’interessa?",
+    "en": "Interested?"
+  },
+  "Desliza o pulsa. Los temas sin grupo se convierten en uno al coincidir 3 personas. También puedes crear el tuyo.": {
+    "ca": "Llisca o prem. Els temes sense grup es converteixen en un en coincidir 3 persones. També pots crear el teu.",
+    "en": "Swipe or tap. Topics without a group become one when 3 people match. You can also create your own."
+  },
+  "Pasar": {
+    "ca": "Passa",
+    "en": "Pass"
+  },
+  "por ver": {
+    "ca": "per veure",
+    "en": "left to see"
+  },
+  "Me interesa": {
+    "ca": "M’interessa",
+    "en": "I'm interested"
+  },
+  "Atajos: ← pasar · → me interesa": {
+    "ca": "Dreceres: ← passa · → m’interessa",
+    "en": "Shortcuts: ← pass · → interested"
+  },
+  "Has visto todos los temas": {
+    "ca": "Has vist tots els temes",
+    "en": "You've seen all the topics"
+  },
+  "Consulta tus grupos para ver cuáles se han formado.": {
+    "ca": "Consulta els teus grups per veure quins s’han format.",
+    "en": "Check your groups to see which ones have formed."
+  },
+  "Ver mis grupos": {
+    "ca": "Veure els meus grups",
+    "en": "View my groups"
+  },
+  "Repasar los": {
+    "ca": "Repassa els",
+    "en": "Review the"
+  },
+  "que pasé": {
+    "ca": "que he passat",
+    "en": "I passed"
+  },
+  "Tu actividad": {
+    "ca": "La teva activitat",
+    "en": "Your activity"
+  },
+  "Grupos activos": {
+    "ca": "Grups actius",
+    "en": "Active groups"
+  },
+  "Todavía ninguno. ¡Sé de las primeras personas!": {
+    "ca": "Encara cap. Sigues de les primeres persones!",
+    "en": "None yet. Be one of the first!"
+  },
+  "ME INTERESA": {
+    "ca": "M’INTERESSA",
+    "en": "INTERESTED"
+  },
+  "🟢 Grupo activo ·": {
+    "ca": "🟢 Grup actiu ·",
+    "en": "🟢 Active group ·"
+  },
+  "persona interesada": {
+    "ca": "persona interessada",
+    "en": "interested person"
+  },
+  "personas interesadas": {
+    "ca": "persones interessades",
+    "en": "interested people"
+  },
+  "Grupo": {
+    "ca": "Grup",
+    "en": "Group"
+  },
+  "Chat del grupo {0} en afín.": {
+    "ca": "Xat del grup {0} a afín.",
+    "en": "Chat for the {0} group on afín."
+  },
+  "Un grupo nacido de intereses compartidos.": {
+    "ca": "Un grup nascut d’interessos compartits.",
+    "en": "A group born from shared interests."
+  },
+  "Este grupo no existe": {
+    "ca": "Aquest grup no existeix",
+    "en": "This group doesn't exist"
+  },
+  "Volver a mis grupos": {
+    "ca": "Torna als meus grups",
+    "en": "Back to my groups"
+  },
+  "No se pudo enviar el mensaje": {
+    "ca": "No s’ha pogut enviar el missatge",
+    "en": "Couldn't send the message"
+  },
+  "Te has unido a {0}": {
+    "ca": "T’has unit a {0}",
+    "en": "You've joined {0}"
+  },
+  "Has salido del grupo": {
+    "ca": "Has sortit del grup",
+    "en": "You've left the group"
+  },
+  "No se pudo actualizar tu participación. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut actualitzar la participació. Torna-ho a provar.",
+    "en": "Couldn't update your participation. Please try again."
+  },
+  "Salir del grupo": {
+    "ca": "Surt del grup",
+    "en": "Leave group"
+  },
+  "Salir": {
+    "ca": "Surt",
+    "en": "Leave"
+  },
+  "Unirme": {
+    "ca": "Uneix-m’hi",
+    "en": "Join"
+  },
+  "Nadie ha escrito todavía. ¡Rompe el hielo!": {
+    "ca": "Encara no ha escrit ningú. Trenca el gel!",
+    "en": "No one has written yet. Break the ice!"
+  },
+  "Alguien": {
+    "ca": "Algú",
+    "en": "Someone"
+  },
+  "Tú": {
+    "ca": "Tu",
+    "en": "You"
+  },
+  "Únete para leer el chat": {
+    "ca": "Uneix-te per llegir el xat",
+    "en": "Join to read the chat"
+  },
+  "Las conversaciones son solo para miembros.": {
+    "ca": "Les converses són només per als membres.",
+    "en": "Conversations are for members only."
+  },
+  "Miembros ·": {
+    "ca": "Membres ·",
+    "en": "Members ·"
+  },
+  "Únete para ver quién está.": {
+    "ca": "Uneix-te per veure qui hi ha.",
+    "en": "Join to see who's here."
+  },
+  "Mis grupos — afín": {
+    "ca": "Els meus grups — afín",
+    "en": "My groups — afín"
+  },
+  "Tus grupos, los que están a punto de nacer y otros para explorar.": {
+    "ca": "Els teus grups, els que estan a punt de néixer i d’altres per explorar.",
+    "en": "Your groups, those about to form and others to explore."
+  },
+  "Tus grupos por intereses en afín.": {
+    "ca": "Els teus grups per interessos a afín.",
+    "en": "Your interest groups on afín."
+  },
+  "No se pudo unir al grupo": {
+    "ca": "No t’has pogut unir al grup",
+    "en": "Couldn't join the group"
+  },
+  "Ya no estás apuntado a {0}": {
+    "ca": "Ja no estàs apuntat a {0}",
+    "en": "You're no longer signed up for {0}"
+  },
+  "No se pudo quitar. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut retirar. Torna-ho a provar.",
+    "en": "Couldn't remove it. Please try again."
+  },
+  "Aún no estás en ningún grupo": {
+    "ca": "Encara no formes part de cap grup",
+    "en": "You haven't joined any groups yet"
+  },
+  "Crea un grupo sobre lo que quieras o descubre temas para encontrar tu gente.": {
+    "ca": "Crea un grup sobre el que vulguis o descobreix temes per trobar la teva gent.",
+    "en": "Create a group about anything you like or discover topics to find your people."
+  },
+  "Descubrir temas": {
+    "ca": "Descobreix temes",
+    "en": "Discover topics"
+  },
+  "miembros": {
+    "ca": "membres",
+    "en": "members"
+  },
+  "Abrir chat": {
+    "ca": "Obre el xat",
+    "en": "Open chat"
+  },
+  "A punto de nacer": {
+    "ca": "A punt de néixer",
+    "en": "About to form"
+  },
+  "Te interesan, pero aún no hay suficiente gente. Invita a alguien.": {
+    "ca": "T’interessen, però encara falta gent. Convida algú.",
+    "en": "You're interested, but more people are needed. Invite someone."
+  },
+  "Quitarme de {0}": {
+    "ca": "Retira’m de {0}",
+    "en": "Remove me from {0}"
+  },
+  "Quitarme": {
+    "ca": "Retira’m",
+    "en": "Remove me"
+  },
+  "Otros grupos activos": {
+    "ca": "Altres grups actius",
+    "en": "Other active groups"
+  },
+  "Comunidades que ya existen. Puedes unirte si tienes una plaza disponible en tu plan.": {
+    "ca": "Comunitats que ja existeixen. T’hi pots unir si tens una plaça disponible al teu pla.",
+    "en": "Communities that already exist. You can join if you have a free slot in your plan."
+  },
+  "Este tema no existe": {
+    "ca": "Aquest tema no existeix",
+    "en": "This topic doesn't exist"
+  },
+  "Te has apuntado a {0}": {
+    "ca": "T’has apuntat a {0}",
+    "en": "You've signed up for {0}"
+  },
+  "Te invitan a": {
+    "ca": "Et conviden a",
+    "en": "You're invited to"
+  },
+  "Este grupo ya está formado.": {
+    "ca": "Aquest grup ja està format.",
+    "en": "This group has already formed."
+  },
+  "Cuando coincidáis 3 personas, se creará el grupo y se abrirá el chat.": {
+    "ca": "Quan coincidiu 3 persones, es crearà el grup i s’obrirà el xat.",
+    "en": "When 3 people match, the group will be created and the chat will open."
+  },
+  "Abrir grupo": {
+    "ca": "Obre el grup",
+    "en": "Open group"
+  },
+  "Ya estás apuntado.": {
+    "ca": "Ja hi estàs apuntat.",
+    "en": "You're already signed up."
+  },
+  "Moderación — afín": {
+    "ca": "Moderació — afín",
+    "en": "Moderation — afín"
+  },
+  "Denuncia revisada y acción registrada": {
+    "ca": "Denúncia revisada i acció registrada",
+    "en": "Report reviewed and action recorded"
+  },
+  "No se puede expulsar al creador ni a un moderador general. Puedes revisar sus mensajes por separado.": {
+    "ca": "No es pot expulsar el creador ni un moderador general. Pots revisar-ne els missatges per separat.",
+    "en": "You can't remove the creator or a global moderator. You can review their messages separately."
+  },
+  "Esta denuncia ya ha sido revisada. Cierra y actualiza la lista.": {
+    "ca": "Aquesta denúncia ja s’ha revisat. Tanca i actualitza la llista.",
+    "en": "This report has already been reviewed. Close and refresh the list."
+  },
+  "No se pudo completar la acción. Revisa tus permisos y vuelve a intentarlo.": {
+    "ca": "No s’ha pogut completar l’acció. Revisa els permisos i torna-ho a provar.",
+    "en": "Couldn't complete the action. Check your permissions and try again."
+  },
+  "Comprobando permisos…": {
+    "ca": "Comprovant permisos…",
+    "en": "Checking permissions…"
+  },
+  "No se pudieron comprobar tus permisos.": {
+    "ca": "No s’han pogut comprovar els permisos.",
+    "en": "Couldn't check your permissions."
+  },
+  "Acceso reservado a moderación": {
+    "ca": "Accés reservat a moderació",
+    "en": "Moderation access only"
+  },
+  "Expulsar del grupo": {
+    "ca": "Expulsa del grup",
+    "en": "Remove from group"
+  },
+  "Retirar mensaje": {
+    "ca": "Retira el missatge",
+    "en": "Remove message"
+  },
+  "Cerrar sin medidas": {
+    "ca": "Tanca sense mesures",
+    "en": "Close without action"
+  },
+  "Moderación": {
+    "ca": "Moderació",
+    "en": "Moderation"
+  },
+  "Revisa las denuncias antes de tomar medidas. Los creadores ven los casos de sus grupos; el equipo general puede revisar todos. Las acciones quedan registradas.": {
+    "ca": "Revisa les denúncies abans de prendre mesures. Els creadors veuen els casos dels seus grups; l’equip general els pot revisar tots. Les accions queden registrades.",
+    "en": "Review reports before taking action. Creators see cases from their groups; the global team can review all cases. Actions are recorded."
+  },
+  "Estado": {
+    "ca": "Estat",
+    "en": "Status"
+  },
+  "Pendientes": {
+    "ca": "Pendents",
+    "en": "Pending"
+  },
+  "Todas": {
+    "ca": "Totes",
+    "en": "All"
+  },
+  "Con medidas": {
+    "ca": "Amb mesures",
+    "en": "Action taken"
+  },
+  "Sin medidas": {
+    "ca": "Sense mesures",
+    "en": "No action"
+  },
+  "Cargando denuncias…": {
+    "ca": "Carregant denúncies…",
+    "en": "Loading reports…"
+  },
+  "No se pudieron cargar las denuncias.": {
+    "ca": "No s’han pogut carregar les denúncies.",
+    "en": "Couldn't load reports."
+  },
+  "No hay denuncias en este estado.": {
+    "ca": "No hi ha denúncies en aquest estat.",
+    "en": "No reports with this status."
+  },
+  "Persona denunciada:": {
+    "ca": "Persona denunciada:",
+    "en": "Reported person:"
+  },
+  "Ver grupo": {
+    "ca": "Veure el grup",
+    "en": "View group"
+  },
+  "Ver más denuncias": {
+    "ca": "Mostra més denúncies",
+    "en": "Show more reports"
+  },
+  "La persona saldrá de este grupo y no podrá volver a unirse. Sus mensajes anteriores se gestionan por separado.": {
+    "ca": "La persona sortirà d’aquest grup i no s’hi podrà tornar a unir. Els missatges anteriors es gestionen per separat.",
+    "en": "The person will leave this group and won't be able to rejoin. Their previous messages are handled separately."
+  },
+  "El contenido se sustituirá por un aviso de moderación para todos los miembros. La copia de la denuncia se conserva para revisión.": {
+    "ca": "El contingut se substituirà per un avís de moderació per a tots els membres. La còpia de la denúncia es conserva per revisar-la.",
+    "en": "The content will be replaced by a moderation notice for all members. The report copy is kept for review."
+  },
+  "La denuncia se marcará como revisada sin tomar medidas.": {
+    "ca": "La denúncia es marcarà com a revisada sense prendre mesures.",
+    "en": "The report will be marked as reviewed with no action taken."
+  },
+  "Nota interna (opcional)": {
+    "ca": "Nota interna (opcional)",
+    "en": "Internal note (optional)"
+  },
+  "Confirmar: {0}": {
+    "ca": "Confirma: {0}",
+    "en": "Confirm: {0}"
+  },
+  "Notificaciones — afín": {
+    "ca": "Notificacions — afín",
+    "en": "Notifications — afín"
+  },
+  "No se pudo marcar como leído. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut marcar com a llegit. Torna-ho a provar.",
+    "en": "Couldn't mark as read. Please try again."
+  },
+  "Notificaciones": {
+    "ca": "Notificacions",
+    "en": "Notifications"
+  },
+  "Marcar todas como leídas": {
+    "ca": "Marca-les totes com a llegides",
+    "en": "Mark all as read"
+  },
+  "Nuevos grupos para descubrir y avisos de tus grupos. Los mensajes y las actividades solo se muestran mientras perteneces al grupo.": {
+    "ca": "Grups nous per descobrir i avisos dels teus grups. Els missatges i les activitats només es mostren mentre pertanys al grup.",
+    "en": "New groups to discover and updates from your groups. Messages and activities are only shown while you belong to the group."
+  },
+  "Cargando notificaciones…": {
+    "ca": "Carregant notificacions…",
+    "en": "Loading notifications…"
+  },
+  "No se pudieron cargar las notificaciones.": {
+    "ca": "No s’han pogut carregar les notificacions.",
+    "en": "Couldn't load notifications."
+  },
+  "Todavía no tienes notificaciones": {
+    "ca": "Encara no tens notificacions",
+    "en": "No notifications yet"
+  },
+  "Aquí aparecerán los próximos avisos de tus grupos.": {
+    "ca": "Aquí apareixeran els pròxims avisos dels teus grups.",
+    "en": "Your groups' next updates will appear here."
+  },
+  "· Sin leer": {
+    "ca": "· Sense llegir",
+    "en": "· Unread"
+  },
+  "Marcar como leída": {
+    "ca": "Marca com a llegida",
+    "en": "Mark as read"
+  },
+  "Ver más notificaciones": {
+    "ca": "Mostra més notificacions",
+    "en": "Show more notifications"
+  },
+  "Seguridad — afín": {
+    "ca": "Seguretat — afín",
+    "en": "Safety — afín"
+  },
+  "No se pudo desbloquear. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut desbloquejar. Torna-ho a provar.",
+    "en": "Couldn't unblock. Please try again."
+  },
+  "Seguridad": {
+    "ca": "Seguretat",
+    "en": "Safety"
+  },
+  "Usuarios bloqueados": {
+    "ca": "Usuaris bloquejats",
+    "en": "Blocked users"
+  },
+  "El bloqueo oculta sus mensajes y actividades para ti. No expulsa a nadie de un grupo.": {
+    "ca": "El bloqueig amaga els seus missatges i activitats per a tu. No expulsa ningú d’un grup.",
+    "en": "Blocking hides their messages and activities from you. It doesn't remove anyone from a group."
+  },
+  "Cargando bloqueos…": {
+    "ca": "Carregant bloquejos…",
+    "en": "Loading blocks…"
+  },
+  "No se pudieron cargar los bloqueos.": {
+    "ca": "No s’han pogut carregar els bloquejos.",
+    "en": "Couldn't load blocks."
+  },
+  "No tienes usuarios bloqueados.": {
+    "ca": "No tens usuaris bloquejats.",
+    "en": "You haven't blocked any users."
+  },
+  "Desbloquear": {
+    "ca": "Desbloqueja",
+    "en": "Unblock"
+  },
+  "Tus denuncias": {
+    "ca": "Les teves denúncies",
+    "en": "Your reports"
+  },
+  "Últimas 100 denuncias enviadas. La revisión puede terminar con medidas o sin ellas.": {
+    "ca": "Últimes 100 denúncies enviades. La revisió pot acabar amb mesures o sense.",
+    "en": "Your last 100 submitted reports. Reviews may result in action or no action."
+  },
+  "No se pudieron cargar tus denuncias.": {
+    "ca": "No s’han pogut carregar les teves denúncies.",
+    "en": "Couldn't load your reports."
+  },
+  "No has enviado denuncias.": {
+    "ca": "No has enviat denúncies.",
+    "en": "You haven't submitted any reports."
+  },
+  "Entrar — afín": {
+    "ca": "Entra — afín",
+    "en": "Sign in — afín"
+  },
+  "Crea tu cuenta o entra en afín para encontrar tu gente.": {
+    "ca": "Crea el teu compte o entra a afín per trobar la teva gent.",
+    "en": "Create an account or sign in to afín to find your people."
+  },
+  "Crea tu cuenta o entra en afín.": {
+    "ca": "Crea el teu compte o entra a afín.",
+    "en": "Create an account or sign in to afín."
+  },
+  "Algo ha fallado": {
+    "ca": "Alguna cosa ha fallat",
+    "en": "Something went wrong"
+  },
+  "Email o contraseña incorrectos": {
+    "ca": "Correu o contrasenya incorrectes",
+    "en": "Incorrect email or password"
+  },
+  "No se pudo iniciar sesión con Google. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut iniciar sessió amb Google. Torna-ho a provar.",
+    "en": "Couldn't sign in with Google. Please try again."
+  },
+  "Revisa tu email": {
+    "ca": "Revisa el correu",
+    "en": "Check your email"
+  },
+  "Te hemos enviado un enlace a": {
+    "ca": "T’hem enviat un enllaç a",
+    "en": "We've sent a link to"
+  },
+  "para confirmar tu cuenta.": {
+    "ca": "per confirmar el compte.",
+    "en": "to confirm your account."
+  },
+  "Ya lo he confirmado": {
+    "ca": "Ja ho he confirmat",
+    "en": "I've confirmed it"
+  },
+  "Únete a afín": {
+    "ca": "Uneix-te a afín",
+    "en": "Join afín"
+  },
+  "Hola de nuevo": {
+    "ca": "Hola de nou",
+    "en": "Welcome back"
+  },
+  "Usamos tu correo y nombre para crear la cuenta y tus intereses para formar grupos. Consulta el": {
+    "ca": "Fem servir el teu correu i nom per crear el compte i els teus interessos per formar grups. Consulta el",
+    "en": "We use your email and name to create your account and your interests to form groups. Read the"
+  },
+  "borrador de privacidad": {
+    "ca": "esborrany de privacitat",
+    "en": "privacy draft"
+  },
+  "y las": {
+    "ca": "i les",
+    "en": "and the"
+  },
+  "normas de convivencia": {
+    "ca": "normes de convivència",
+    "en": "community rules"
+  },
+  ". La información del responsable está pendiente de completar antes de abrir la beta al público.": {
+    "ca": ". La informació del responsable està pendent de completar abans d’obrir la beta al públic.",
+    "en": ". The controller's details must be completed before opening the beta to the public."
+  },
+  "Crea tu cuenta y empieza a encontrar tu gente.": {
+    "ca": "Crea el teu compte i comença a trobar la teva gent.",
+    "en": "Create your account and start finding your people."
+  },
+  "Entra para ver tus grupos.": {
+    "ca": "Entra per veure els teus grups.",
+    "en": "Sign in to see your groups."
+  },
+  "Continuar con Google": {
+    "ca": "Continua amb Google",
+    "en": "Continue with Google"
+  },
+  "o con email": {
+    "ca": "o amb correu",
+    "en": "or with email"
+  },
+  "Tu nombre": {
+    "ca": "El teu nom",
+    "en": "Your name"
+  },
+  "Lucía": {
+    "ca": "Lucia",
+    "en": "Lucy"
+  },
+  "Contraseña": {
+    "ca": "Contrasenya",
+    "en": "Password"
+  },
+  "Un momento…": {
+    "ca": "Un moment…",
+    "en": "One moment…"
+  },
+  "Crear cuenta": {
+    "ca": "Crea un compte",
+    "en": "Create account"
+  },
+  "He olvidado mi contraseña": {
+    "ca": "He oblidat la contrasenya",
+    "en": "Forgot password"
+  },
+  "¿Ya tienes cuenta?": {
+    "ca": "Ja tens compte?",
+    "en": "Already have an account?"
+  },
+  "¿Aún no tienes cuenta?": {
+    "ca": "Encara no tens compte?",
+    "en": "Don't have an account yet?"
+  },
+  "Entra": {
+    "ca": "Entra",
+    "en": "Sign in"
+  },
+  "Regístrate": {
+    "ca": "Registra’t",
+    "en": "Sign up"
+  },
+  "Cuenta eliminada — afín": {
+    "ca": "Compte eliminat — afín",
+    "en": "Account deleted — afín"
+  },
+  "Después de eliminar tu cuenta": {
+    "ca": "Després d’eliminar el compte",
+    "en": "After deleting your account"
+  },
+  "Cuando el servicio confirma el borrado, se retiran tu cuenta y los datos descritos en la confirmación. Las copias necesarias para revisar denuncias o reclamaciones pueden conservarse con acceso restringido.": {
+    "ca": "Quan el servei confirma l’eliminació, es retiren el compte i les dades descrites a la confirmació. Les còpies necessàries per revisar denúncies o reclamacions es poden conservar amb accés restringit.",
+    "en": "When the service confirms deletion, your account and the data listed in the confirmation are removed. Copies needed to review reports or claims may be retained with restricted access."
+  },
+  "Esta página informativa, por sí sola, no verifica el estado de una cuenta.": {
+    "ca": "Aquesta pàgina informativa, per si sola, no verifica l’estat d’un compte.",
+    "en": "This information page alone does not verify an account's status."
+  },
+  "Volver a la portada": {
+    "ca": "Torna a la portada",
+    "en": "Back to the home page"
+  },
+  "afín — encuentra a tu gente por lo que te gusta": {
+    "ca": "afín — troba la teva gent amb el que t’agrada",
+    "en": "afín — find your people through what you love"
+  },
+  "Desliza temas que te interesan. Cuando 3 personas coinciden, afín crea el grupo y os abre un chat.": {
+    "ca": "Explora temes que t’interessen. Quan coincideixen 3 persones, afín crea el grup i us obre un xat.",
+    "en": "Explore topics you like. When 3 people match, afín creates the group and opens a chat."
+  },
+  "Grupos que nacen solos a partir de lo que te gusta.": {
+    "ca": "Grups que neixen sols a partir del que t’agrada.",
+    "en": "Groups that form naturally around what you love."
+  },
+  "Desliza temas": {
+    "ca": "Explora temes",
+    "en": "Explore topics"
+  },
+  "Simulación, música, senderismo… di sí o no a cada afición.": {
+    "ca": "Simulació, música, senderisme… digues sí o no a cada afició.",
+    "en": "Simulation, music, hiking… say yes or no to each interest."
+  },
+  "Coincidís": {
+    "ca": "Coincidiu",
+    "en": "You match"
+  },
+  "Cuando 3 personas comparten un interés, el grupo nace solo.": {
+    "ca": "Quan 3 persones comparteixen un interès, el grup neix sol.",
+    "en": "When 3 people share an interest, the group forms naturally."
+  },
+  "Habláis": {
+    "ca": "Parleu",
+    "en": "You connect"
+  },
+  "Entras directo al chat del grupo para conoceros y quedar.": {
+    "ca": "Entres directament al xat del grup per conèixer-vos i quedar.",
+    "en": "Go straight to the group chat to meet people and make plans."
+  },
+  "Planes": {
+    "ca": "Plans",
+    "en": "Plans"
+  },
+  "Grupos que nacen solos": {
+    "ca": "Grups que neixen sols",
+    "en": "Groups that form naturally"
+  },
+  "Lo que te gusta te lleva a": {
+    "ca": "El que t’agrada et porta a",
+    "en": "What you love brings you to"
+  },
+  "tu gente": {
+    "ca": "la teva gent",
+    "en": "your people"
+  },
+  "Dinos qué te interesa y afín te une automáticamente con personas que sienten lo mismo.": {
+    "ca": "Digues què t’interessa i afín t’uneix automàticament amb persones que senten el mateix.",
+    "en": "Tell us what interests you and afín automatically connects you with like-minded people."
+  },
+  "Empezar a descubrir": {
+    "ca": "Comença a descobrir",
+    "en": "Start discovering"
+  },
+  "Grupos de personas compartiendo aficiones: senderismo, música, lectura, plantas y ajedrez": {
+    "ca": "Grups de persones compartint aficions: senderisme, música, lectura, plantes i escacs",
+    "en": "Groups of people sharing interests: hiking, music, reading, plants and chess"
+  },
+  "Simulación de F1": {
+    "ca": "Simulació de F1",
+    "en": "F1 simulation"
+  },
+  "¡Nace el grupo!": {
+    "ca": "Neix el grup!",
+    "en": "A group is born!"
+  },
+  "Planes — afín": {
+    "ca": "Plans — afín",
+    "en": "Plans — afín"
+  },
+  "afín, inicio": {
+    "ca": "afín, inici",
+    "en": "afín, home"
+  },
+  "A tu ritmo": {
+    "ca": "Al teu ritme",
+    "en": "At your own pace"
+  },
+  "Tu gente empieza aquí.": {
+    "ca": "La teva gent comença aquí.",
+    "en": "Your people start here."
+  },
+  "Tres grupos para empezar, cinco para descubrir más o todos los que quieras. Elige el ritmo que va contigo.": {
+    "ca": "Tres grups per començar, cinc per descobrir-ne més o tots els que vulguis. Tria el ritme que va amb tu.",
+    "en": "Three groups to get started, five to explore more, or as many as you like. Choose the pace that suits you."
+  },
+  "Periodo de facturación": {
+    "ca": "Període de facturació",
+    "en": "Billing period"
+  },
+  "Mensual": {
+    "ca": "Mensual",
+    "en": "Monthly"
+  },
+  "Anual": {
+    "ca": "Anual",
+    "en": "Yearly"
+  },
+  "Disponible": {
+    "ca": "Disponible",
+    "en": "Available"
+  },
+  "Próximamente": {
+    "ca": "Pròximament",
+    "en": "Coming soon"
+  },
+  "/ mes": {
+    "ca": "/ mes",
+    "en": "/ month"
+  },
+  "/ año": {
+    "ca": "/ any",
+    "en": "/ year"
+  },
+  "Sin suscripción de pago": {
+    "ca": "Sense subscripció de pagament",
+    "en": "No paid subscription"
+  },
+  "O {0} al año": {
+    "ca": "O {0} l’any",
+    "en": "Or {0} per year"
+  },
+  "Un pago anual de {0}": {
+    "ca": "Un pagament anual de {0}",
+    "en": "One yearly payment of {0}"
+  },
+  "Crear cuenta gratuita": {
+    "ca": "Crea un compte gratuït",
+    "en": "Create free account"
+  },
+  "Los límites incluyen los grupos activos y en formación, tanto al crearlos como al unirte. Pro y Premium aún no se pueden contratar; los precios mostrados son los previstos.": {
+    "ca": "Els límits inclouen els grups actius i en formació, tant en crear-los com en unir-t’hi. Pro i Premium encara no es poden contractar; els preus mostrats són els previstos.",
+    "en": "Limits include active and forming groups, whether you create or join them. Pro and Premium aren't available to purchase yet; displayed prices are planned prices."
+  },
+  "Recuperar contraseña — afín": {
+    "ca": "Recupera la contrasenya — afín",
+    "en": "Reset password — afín"
+  },
+  "Recupera tu contraseña": {
+    "ca": "Recupera la contrasenya",
+    "en": "Reset your password"
+  },
+  "Si existe una cuenta con ese email, recibirás un enlace para cambiar la contraseña. Revisa también la carpeta de spam.": {
+    "ca": "Si hi ha un compte amb aquest correu, rebràs un enllaç per canviar la contrasenya. Revisa també el correu brossa.",
+    "en": "If an account exists with that email, you'll receive a link to change your password. Check your spam folder too."
+  },
+  "No se pudo procesar la solicitud. Inténtalo más tarde.": {
+    "ca": "No s’ha pogut processar la sol·licitud. Torna-ho a provar més tard.",
+    "en": "Couldn't process the request. Please try again later."
+  },
+  "Enviar enlace": {
+    "ca": "Envia l’enllaç",
+    "en": "Send link"
+  },
+  "Volver a entrar": {
+    "ca": "Torna a entrar",
+    "en": "Back to sign in"
+  },
+  "Nueva contraseña — afín": {
+    "ca": "Contrasenya nova — afín",
+    "en": "New password — afín"
+  },
+  "Las contraseñas no coinciden.": {
+    "ca": "Les contrasenyes no coincideixen.",
+    "en": "Passwords don't match."
+  },
+  "No se pudo actualizar. Comprueba el enlace o solicita uno nuevo.": {
+    "ca": "No s’ha pogut actualitzar. Comprova l’enllaç o demana’n un de nou.",
+    "en": "Couldn't update it. Check the link or request a new one."
+  },
+  "Nueva contraseña": {
+    "ca": "Contrasenya nova",
+    "en": "New password"
+  },
+  "Comprobando enlace…": {
+    "ca": "Comprovant l’enllaç…",
+    "en": "Checking link…"
+  },
+  "Contraseña actualizada.": {
+    "ca": "Contrasenya actualitzada.",
+    "en": "Password updated."
+  },
+  "Ir a mi cuenta": {
+    "ca": "Ves al meu compte",
+    "en": "Go to my account"
+  },
+  "El enlace no es válido o ha caducado.": {
+    "ca": "L’enllaç no és vàlid o ha caducat.",
+    "en": "The link is invalid or has expired."
+  },
+  "Solicitar otro enlace": {
+    "ca": "Demana un altre enllaç",
+    "en": "Request another link"
+  },
+  "Repetir contraseña": {
+    "ca": "Repeteix la contrasenya",
+    "en": "Repeat password"
+  },
+  "Guardar contraseña": {
+    "ca": "Desa la contrasenya",
+    "en": "Save password"
+  },
+  "Escribe algo al grupo…": {
+    "ca": "Escriu alguna cosa al grup…",
+    "en": "Write something to the group…"
+  },
+  "Mensaje": {
+    "ca": "Missatge",
+    "en": "Message"
+  },
+  "Enviar": {
+    "ca": "Envia",
+    "en": "Send"
+  },
+  "Normas de convivencia — afín": {
+    "ca": "Normes de convivència — afín",
+    "en": "Community rules — afín"
+  },
+  "afín sirve para conocer personas con intereses comunes y organizar planes. Estas son las reglas de convivencia para grupos, mensajes, actividades, encuestas y perfiles.": {
+    "ca": "afín serveix per conèixer persones amb interessos comuns i organitzar plans. Aquestes són les regles de convivència per a grups, missatges, activitats, enquestes i perfils.",
+    "en": "afín helps people with shared interests meet and make plans. These community rules apply to groups, messages, activities, polls and profiles."
+  },
+  "Respeta a las personas": {
+    "ca": "Respecta les persones",
+    "en": "Respect people"
+  },
+  "No se permiten acoso, amenazas, insultos reiterados, discriminación, odio, contenido sexual no solicitado ni comportamientos que intimiden a otros miembros. Respeta un «no» y no insistas si alguien no quiere participar.": {
+    "ca": "No es permeten l’assetjament, les amenaces, els insults reiterats, la discriminació, l’odi, el contingut sexual no sol·licitat ni comportaments que intimidin altres membres. Respecta un «no» i no insisteixis si algú no vol participar.",
+    "en": "Harassment, threats, repeated insults, discrimination, hate, unsolicited sexual content and intimidating behaviour are not allowed. Respect a “no” and don't insist if someone doesn't want to participate."
+  },
+  "Cuida la privacidad": {
+    "ca": "Cuida la privacitat",
+    "en": "Protect privacy"
+  },
+  "No publiques datos de contacto, imágenes privadas ni información personal de otra persona sin su permiso. Evita compartir direcciones particulares, documentos o información sensible. No suplantes identidades ni te hagas pasar por un administrador.": {
+    "ca": "No publiquis dades de contacte, imatges privades ni informació personal d’una altra persona sense permís. Evita compartir adreces particulars, documents o informació sensible. No suplantis identitats ni et facis passar per un administrador.",
+    "en": "Don't publish another person's contact details, private images or personal information without permission. Avoid sharing home addresses, documents or sensitive information. Don't impersonate people or administrators."
+  },
+  "La presentación breve utiliza opciones sin campos de contacto. Lo que escribas en mensajes o descripciones sí puede ser leído por sus destinatarios.": {
+    "ca": "La presentació breu utilitza opcions sense camps de contacte. El que escriguis en missatges o descripcions sí que pot ser llegit pels destinataris.",
+    "en": "The short introduction uses options without contact fields. Messages and descriptions you write can be read by their recipients."
+  },
+  "Grupos y contenido adecuados": {
+    "ca": "Grups i contingut adequats",
+    "en": "Appropriate groups and content"
+  },
+  "Elige un título y una descripción honestos y relacionados con la actividad. No uses afín para estafas, spam, publicidad invasiva, venta de datos, contenido ilegal o instrucciones para causar daño. Respeta los derechos de autor.": {
+    "ca": "Tria un títol i una descripció honestos i relacionats amb l’activitat. No facis servir afín per a estafes, spam, publicitat invasiva, venda de dades, contingut il·legal o instruccions per causar dany. Respecta els drets d’autor.",
+    "en": "Choose an honest title and description related to the activity. Don't use afín for scams, spam, intrusive advertising, selling data, illegal content or instructions to cause harm. Respect copyright."
+  },
+  "Si creas un grupo, explica qué propones y cuida su convivencia. No uses las encuestas para señalar o humillar a una persona. Una encuesta no crea ni confirma automáticamente una actividad.": {
+    "ca": "Si crees un grup, explica què proposes i cuida’n la convivència. No utilitzis les enquestes per assenyalar o humiliar una persona. Una enquesta no crea ni confirma automàticament una activitat.",
+    "en": "If you create a group, explain your proposal and look after its community. Don't use polls to target or humiliate someone. A poll doesn't automatically create or confirm an activity."
+  },
+  "Planes con cuidado": {
+    "ca": "Plans amb cura",
+    "en": "Plan with care"
+  },
+  "Describe con claridad el lugar, fecha, coste si lo hubiera y condiciones del plan. Acordad los detalles antes de asistir. Para los primeros encuentros, prioriza lugares públicos y comparte solo la información necesaria.": {
+    "ca": "Descriu clarament el lloc, la data, el cost si n’hi ha i les condicions del pla. Acordeu els detalls abans d’assistir-hi. Per a les primeres trobades, prioritza llocs públics i comparteix només la informació necessària.",
+    "en": "Clearly describe the place, date, any cost and the conditions of the plan. Agree on details before attending. For first meetings, choose public places and share only necessary information."
+  },
+  "Los planes los proponen los miembros; el nombre de un grupo o el hecho de aparecer en afín no supone una verificación de su organizador.": {
+    "ca": "Els plans els proposen els membres; el nom d’un grup o el fet d’aparèixer a afín no suposa una verificació de l’organitzador.",
+    "en": "Plans are proposed by members; a group's name or its presence on afín does not mean the organiser has been verified."
+  },
+  "Bloquea o denuncia": {
+    "ca": "Bloqueja o denuncia",
+    "en": "Block or report"
+  },
+  "Usa el menú «…» de una persona o mensaje para bloquear o denunciar. Bloquear oculta su contenido para ti y no la expulsa del grupo. Al denunciar, elige un motivo y aporta contexto veraz. No utilices las denuncias como forma de represalia.": {
+    "ca": "Fes servir el menú «…» d’una persona o missatge per bloquejar o denunciar. Bloquejar n’amaga el contingut per a tu i no l’expulsa del grup. Quan denunciïs, tria un motiu i aporta context verídic. No utilitzis les denúncies com a represàlia.",
+    "en": "Use the “…” menu on a person or message to block or report. Blocking hides their content from you without removing them from the group. When reporting, choose a reason and provide truthful context. Don't use reports as retaliation."
+  },
+  "En": {
+    "ca": "A",
+    "en": "In"
+  },
+  "puedes desbloquear personas y consultar el estado de tus casos. Ante un peligro inmediato, utiliza los servicios de emergencia correspondientes; una denuncia dentro de afín no sustituye ese canal.": {
+    "ca": "pots desbloquejar persones i consultar l’estat dels casos. Davant d’un perill immediat, utilitza els serveis d’emergència corresponents; una denúncia dins d’afín no substitueix aquest canal.",
+    "en": "you can unblock people and check your cases' status. If there is immediate danger, contact the appropriate emergency services; an in-app report does not replace that channel."
+  },
+  "Qué puede hacer moderación": {
+    "ca": "Què pot fer moderació",
+    "en": "What moderation can do"
+  },
+  "Los creadores revisan los casos de sus grupos según sus permisos. El administrador general puede revisar denuncias de todos los grupos. Las medidas disponibles incluyen retirar mensajes, expulsar de un grupo y levantar esa restricción. El creador puede eliminar su propio grupo y el administrador general puede eliminar cualquier grupo inadecuado.": {
+    "ca": "Els creadors revisen els casos dels seus grups segons els permisos. L’administrador general pot revisar denúncies de tots els grups. Les mesures disponibles inclouen retirar missatges, expulsar d’un grup i aixecar aquesta restricció. El creador pot eliminar el seu grup i l’administrador general pot eliminar qualsevol grup inadequat.",
+    "en": "Creators review cases in their own groups according to their permissions. The global administrator can review reports from all groups. Available actions include removing messages, restricting group access and lifting restrictions. Creators can delete their own groups and the global administrator can delete any inappropriate group."
+  },
+  "Las acciones quedan registradas. Las denuncias contra el creador de un grupo se reservan a moderación general. Para pedir revisión de una medida, el canal de contacto del responsable debe completarse antes de la apertura pública.": {
+    "ca": "Les accions queden registrades. Les denúncies contra el creador d’un grup es reserven a moderació general. Per demanar la revisió d’una mesura, cal completar el canal de contacte del responsable abans de l’obertura pública.",
+    "en": "Actions are recorded. Reports against a group's creator are reserved for global moderation. The controller's contact channel for requesting a review of an action must be completed before public launch."
+  },
+  "Cuenta y salida de afín": {
+    "ca": "Compte i sortida d’afín",
+    "en": "Your account and leaving afín"
+  },
+  "Puedes salir de un grupo o": {
+    "ca": "Pots sortir d’un grup o",
+    "en": "You can leave a group or"
+  },
+  "eliminar tu cuenta": {
+    "ca": "eliminar el compte",
+    "en": "delete your account"
+  },
+  ". Antes del borrado se explican los datos y grupos afectados y se pide confirmación. Consulta también el": {
+    "ca": ". Abans de l’eliminació s’expliquen les dades i els grups afectats i es demana confirmació. Consulta també l’",
+    "en": ". Before deletion, the affected data and groups are explained and confirmation is required. Also read the"
+  },
+  "Estas normas de convivencia están preparadas para la beta. Quedan pendientes la identificación y el contacto del responsable, la política de edad de acceso y las condiciones completas del servicio antes de abrirlo al público.": {
+    "ca": "Aquestes normes de convivència estan preparades per a la beta. Abans d’obrir-la al públic, falten la identificació i el contacte del responsable, la política d’edat d’accés i les condicions completes del servei.",
+    "en": "These community rules have been prepared for the beta. The controller's identity and contact details, access age policy and full service terms must be completed before public launch."
+  },
+  "Privacidad — afín": {
+    "ca": "Privacitat — afín",
+    "en": "Privacy — afín"
+  },
+  "Privacidad en afín": {
+    "ca": "Privacitat a afín",
+    "en": "Privacy on afín"
+  },
+  "Borrador pendiente de completar antes de abrir afín al público": {
+    "ca": "Esborrany pendent de completar abans d’obrir afín al públic",
+    "en": "Draft to be completed before afín opens to the public"
+  },
+  "Faltan la identidad legal del responsable, su dirección y el correo para ejercer derechos. También deben concretarse los plazos de conservación y las condiciones de los proveedores. Este texto describe la versión actual de la app y todavía no es la política definitiva.": {
+    "ca": "Falten la identitat legal del responsable, la seva adreça i el correu per exercir drets. També cal concretar els terminis de conservació i les condicions dels proveïdors. Aquest text descriu la versió actual de l’app i encara no és la política definitiva.",
+    "en": "The controller's legal identity, address and rights contact email are missing. Retention periods and provider terms also need to be specified. This text describes the app's current version and is not yet the final policy."
+  },
+  "Quién se hace responsable": {
+    "ca": "Qui n’és el responsable",
+    "en": "Who is responsible"
+  },
+  "Responsable legal": {
+    "ca": "Responsable legal",
+    "en": "Legal controller"
+  },
+  "Pendiente de facilitar.": {
+    "ca": "Pendent de facilitar.",
+    "en": "To be provided."
+  },
+  "Dirección de contacto": {
+    "ca": "Adreça de contacte",
+    "en": "Contact address"
+  },
+  "Correo de privacidad y derechos": {
+    "ca": "Correu de privacitat i drets",
+    "en": "Privacy and rights email"
+  },
+  "Pendiente de facilitar. La cuenta de administrador no se publica automáticamente como contacto.": {
+    "ca": "Pendent de facilitar. El compte d’administrador no es publica automàticament com a contacte.",
+    "en": "To be provided. The administrator account is not automatically published as a contact."
+  },
+  "Qué datos utilizamos y para qué": {
+    "ca": "Quines dades fem servir i per a què",
+    "en": "What data we use and why"
+  },
+  "Cuenta:": {
+    "ca": "Compte:",
+    "en": "Account:"
+  },
+  "correo, nombre de perfil y datos de autenticación para registrarte, identificarte y recuperar el acceso. La contraseña la gestiona Supabase Auth y no se muestra en los grupos.": {
+    "ca": "correu, nom de perfil i dades d’autenticació per registrar-te, identificar-te i recuperar l’accés. La contrasenya la gestiona Supabase Auth i no es mostra als grups.",
+    "en": "email, profile name and authentication data to register, identify you and recover access. Supabase Auth manages the password, which isn't shown in groups."
+  },
+  "Intereses y grupos:": {
+    "ca": "Interessos i grups:",
+    "en": "Interests and groups:"
+  },
+  "tus selecciones, pertenencia y grupos creados permiten encontrar coincidencias, aplicar los límites del plan y organizar la comunidad. Los temas del catálogo forman un grupo al coincidir tres personas; los grupos personalizados se crean directamente. Puedes cambiar tus intereses o salir.": {
+    "ca": "les seleccions, pertinences i grups creats permeten trobar coincidències, aplicar els límits del pla i organitzar la comunitat. Els temes del catàleg formen un grup en coincidir tres persones; els grups personalitzats es creen directament. Pots canviar els interessos o sortir-ne.",
+    "en": "your selections, memberships and created groups help find matches, apply plan limits and organise the community. Catalogue topics form a group when three people match; custom groups are created directly. You can change your interests or leave."
+  },
+  "Presentación y ubicación opcionales:": {
+    "ca": "Presentació i ubicació opcionals:",
+    "en": "Optional introduction and location:"
+  },
+  "qué buscas, intereses que decides mostrar, disponibilidad y municipio/región/país. No pedimos GPS. La ubicación de un grupo que tú publiques es diferente de tu preferencia privada.": {
+    "ca": "què busques, els interessos que decideixes mostrar, la disponibilitat i municipi/regió/país. No demanem GPS. La ubicació d’un grup que publiques és diferent de la preferència privada.",
+    "en": "what you're looking for, interests you choose to show, availability and town/region/country. We don't ask for GPS. A group's published location is separate from your private preference."
+  },
+  "Participación:": {
+    "ca": "Participació:",
+    "en": "Participation:"
+  },
+  "mensajes, propuestas, encuestas y votos, para comunicarte y decidir planes. Las notificaciones de esta versión se muestran dentro de afín.": {
+    "ca": "missatges, propostes, enquestes i vots, per comunicar-te i decidir plans. Les notificacions d’aquesta versió es mostren dins d’afín.",
+    "en": "messages, proposals, polls and votes to communicate and decide plans. Notifications in this version appear within afín."
+  },
+  "Seguridad:": {
+    "ca": "Seguretat:",
+    "en": "Safety:"
+  },
+  "bloqueos, denuncias, copias de contenido denunciado y acciones de moderación para gestionar incidencias. El alojamiento y la autenticación pueden generar registros técnicos de funcionamiento y seguridad.": {
+    "ca": "bloquejos, denúncies, còpies de contingut denunciat i accions de moderació per gestionar incidències. L’allotjament i l’autenticació poden generar registres tècnics de funcionament i seguretat.",
+    "en": "blocks, reports, copies of reported content and moderation actions to handle incidents. Hosting and authentication may generate technical operation and security logs."
+  },
+  "No se solicitan datos bancarios ni se han activado cobros de Pro o Premium en esta versión.": {
+    "ca": "No es demanen dades bancàries ni s’han activat cobraments de Pro o Premium en aquesta versió.",
+    "en": "No banking details are requested and Pro or Premium charges are not active in this version."
+  },
+  "Qué pueden ver otras personas": {
+    "ca": "Què poden veure altres persones",
+    "en": "What other people can see"
+  },
+  "Los usuarios con sesión pueden explorar temas y grupos, su descripción, ubicación publicada y el nombre de su creador, incluso antes de unirse.": {
+    "ca": "Els usuaris amb sessió poden explorar temes i grups, la descripció, la ubicació publicada i el nom del creador, fins i tot abans d’unir-s’hi.",
+    "en": "Signed-in users can explore topics and groups, their descriptions, published locations and creator names, even before joining."
+  },
+  "Quienes comparten grupo contigo pueden ver tu nombre y tu presentación opcional. Tu correo no se añade a esa presentación.": {
+    "ca": "Qui comparteix grup amb tu pot veure el nom i la presentació opcional. El correu no s’afegeix a aquesta presentació.",
+    "en": "People who share a group with you can see your name and optional introduction. Your email isn't added to this introduction."
+  },
+  "Las conversaciones, actividades y encuestas requieren ser miembro. Las encuestas muestran recuentos y tu propio voto, sin publicar quién votó cada opción.": {
+    "ca": "Les converses, les activitats i les enquestes requereixen ser membre. Les enquestes mostren recomptes i el teu vot, sense publicar qui ha votat cada opció.",
+    "en": "Conversations, activities and polls require membership. Polls show totals and your own vote without publishing who chose each option."
+  },
+  "Las selecciones individuales de temas y las preferencias de ubicación no son un listado público. Aun así, participar en un grupo puede revelar una afición a tus compañeros.": {
+    "ca": "Les seleccions individuals de temes i les preferències d’ubicació no són una llista pública. Tot i això, participar en un grup pot revelar una afició als companys.",
+    "en": "Individual topic selections and location preferences aren't a public list. However, belonging to a group may reveal an interest to fellow members."
+  },
+  "Moderación puede revisar las denuncias y sus copias de contenido según sus permisos. La identidad del denunciante no se muestra en el panel de moderación.": {
+    "ca": "Moderació pot revisar les denúncies i les còpies de contingut segons els permisos. La identitat del denunciant no es mostra al panell de moderació.",
+    "en": "Moderation can review reports and content copies according to its permissions. The reporter's identity isn't shown in the moderation panel."
+  },
+  "Evita escribir teléfonos, direcciones particulares u otros datos sensibles en mensajes o descripciones que compartas.": {
+    "ca": "Evita escriure telèfons, adreces particulars o altres dades sensibles en missatges o descripcions que comparteixis.",
+    "en": "Avoid writing phone numbers, home addresses or other sensitive data in messages or descriptions you share."
+  },
+  "Base del tratamiento: propuesta para revisión": {
+    "ca": "Base del tractament: proposta per revisar",
+    "en": "Basis for processing: proposal for review"
+  },
+  "La propuesta es utilizar la ejecución del servicio solicitado para cuenta, grupos y comunicaciones; la elección voluntaria de funciones opcionales para presentación y ubicación; y el interés legítimo de mantener la comunidad segura para gestionar abusos y reclamaciones. El responsable debe validar y documentar estas bases y, cuando proceda, el consentimiento específico y su retirada antes de la apertura pública.": {
+    "ca": "La proposta és fer servir l’execució del servei sol·licitat per al compte, els grups i les comunicacions; la tria voluntària de funcions opcionals per a presentació i ubicació; i l’interès legítim de mantenir segura la comunitat per gestionar abusos i reclamacions. El responsable ha de validar i documentar aquestes bases i, quan correspongui, el consentiment específic i la retirada abans de l’obertura pública.",
+    "en": "The proposal is to rely on performance of the requested service for accounts, groups and communications; voluntary choice of optional introduction and location features; and the legitimate interest of keeping the community safe to handle abuse and claims. The controller must validate and document these bases and, where applicable, specific consent and its withdrawal before public launch."
+  },
+  "Vaciar y guardar la presentación o borrar las preferencias de ubicación permite retirar esos datos de la app. No se ha añadido una finalidad publicitaria o de venta de datos.": {
+    "ca": "Buidar i desar la presentació o esborrar les preferències d’ubicació permet retirar aquestes dades de l’app. No s’hi ha afegit cap finalitat publicitària ni de venda de dades.",
+    "en": "Clearing and saving your introduction or deleting location preferences removes those data from the app. No advertising or data-selling purpose has been added."
+  },
+  "Proveedores y comunicaciones": {
+    "ca": "Proveïdors i comunicacions",
+    "en": "Providers and communications"
+  },
+  "La app utiliza Supabase para autenticación y base de datos, y Sites para publicar la web, sobre infraestructura de alojamiento que incluye Cloudflare. Los correos de acceso se gestionan con la configuración de envío del proyecto; falta identificar aquí el proveedor concreto y sus condiciones.": {
+    "ca": "L’app utilitza Supabase per a autenticació i base de dades, i Sites per publicar la web, sobre infraestructura d’allotjament que inclou Cloudflare. Els correus d’accés es gestionen amb la configuració d’enviament del projecte; falta identificar aquí el proveïdor concret i les condicions.",
+    "en": "The app uses Supabase for authentication and its database, and Sites to publish the website on hosting infrastructure that includes Cloudflare. Access emails use the project's email configuration; the specific provider and terms still need to be identified here."
+  },
+  "El navegador carga fuentes desde Google Fonts. Si se habilita el acceso con Google y lo eliges, también interviene ese proveedor de identidad.": {
+    "ca": "El navegador carrega tipografies de Google Fonts. Si s’habilita l’accés amb Google i el tries, també hi intervé aquest proveïdor d’identitat.",
+    "en": "The browser loads fonts from Google Fonts. If Google sign-in is enabled and you choose it, that identity provider also participates."
+  },
+  "Antes de abrir al público deben confirmarse los contratos, subencargados, ubicaciones y garantías de posibles transferencias internacionales. La ubicación europea de la base de datos, por sí sola, no permite afirmar que todos los proveedores tratan los datos exclusivamente en la UE.": {
+    "ca": "Abans d’obrir al públic cal confirmar els contractes, subencarregats, ubicacions i garanties de possibles transferències internacionals. Que la base de dades sigui a Europa, per si sol, no permet afirmar que tots els proveïdors tractin les dades exclusivament a la UE.",
+    "en": "Contracts, subprocessors, locations and safeguards for possible international transfers must be confirmed before public launch. A European database location alone doesn't establish that every provider processes data exclusively in the EU."
+  },
+  "Conservación y eliminación": {
+    "ca": "Conservació i eliminació",
+    "en": "Retention and deletion"
+  },
+  "Los datos de uso permanecen mientras mantengas la cuenta o hasta que los retires mediante las opciones disponibles. Salir de un grupo no borra por sí solo tus mensajes anteriores.": {
+    "ca": "Les dades d’ús es mantenen mentre conservis el compte o fins que les retiris amb les opcions disponibles. Sortir d’un grup no esborra per si sol els missatges anteriors.",
+    "en": "Usage data remain while you keep your account or until you remove them using the available options. Leaving a group doesn't automatically delete your earlier messages."
+  },
+  "puedes solicitar la eliminación definitiva de la cuenta desde la app. El borrado retira perfil, preferencias, selecciones, membresías, votos, bloqueos y notificaciones, además de tus mensajes, propuestas y encuestas. Los grupos creados por ti se eliminan con su contenido para todos sus miembros. Se revocan las sesiones renovables y se cierra la sesión en el dispositivo utilizado.": {
+    "ca": "pots sol·licitar l’eliminació definitiva del compte des de l’app. El procés d’eliminació retira perfil, preferències, seleccions, pertinences, vots, bloquejos i notificacions, a més de missatges, propostes i enquestes. Els grups creats per tu s’eliminen amb el contingut per a tots els membres. Es revoquen les sessions renovables i es tanca la sessió al dispositiu utilitzat.",
+    "en": "you can request permanent account deletion in the app. Deletion removes your profile, preferences, selections, memberships, votes, blocks and notifications, plus your messages, proposals and polls. Groups you created and their content are deleted for all members. Renewable sessions are revoked and you are signed out on the device used."
+  },
+  "Las copias de denuncias y registros necesarios para moderación o reclamaciones pueden mantenerse con acceso restringido, sin el vínculo activo a tu cuenta. Queda pendiente fijar su plazo máximo y procedimiento de revisión. Los identificadores técnicos de solicitudes de grupos se conservan sin perfil ni contacto para impedir que un reintento antiguo vuelva a crear un grupo borrado.": {
+    "ca": "Les còpies de denúncies i els registres necessaris per a moderació o reclamacions es poden mantenir amb accés restringit, sense el vincle actiu al compte. Falta fixar-ne el termini màxim i el procediment de revisió. Es conserven els identificadors tècnics de sol·licituds de grups sense perfil ni contacte per impedir que un reintent antic torni a crear un grup esborrat.",
+    "en": "Report copies and records needed for moderation or claims may be kept with restricted access, without an active account link. Their maximum retention period and review process are still to be defined. Technical group request IDs are kept without profile or contact data to prevent old retries from recreating a deleted group."
+  },
+  "Los registros y copias de los proveedores tienen sus propios ciclos de conservación, todavía pendientes de concretar aquí. El borrado no elimina copias que hayan guardado otras personas.": {
+    "ca": "Els registres i les còpies dels proveïdors tenen cicles de conservació propis, que encara cal concretar aquí. L’eliminació no esborra les còpies que hagin desat altres persones.",
+    "en": "Provider logs and backups have their own retention cycles, still to be specified here. Deletion doesn't remove copies saved by other people."
+  },
+  "Almacenamiento en el dispositivo": {
+    "ca": "Emmagatzematge al dispositiu",
+    "en": "Storage on your device"
+  },
+  "La sesión utiliza almacenamiento del navegador para mantener el acceso. No se ha incorporado a esta versión un sistema de publicidad o analítica de terceros. La plataforma de alojamiento puede emplear mecanismos propios de acceso y seguridad. Falta completar el inventario de cookies y almacenamiento antes de publicar una versión definitiva de esta información.": {
+    "ca": "La sessió utilitza l’emmagatzematge del navegador per mantenir l’accés. Aquesta versió no incorpora publicitat ni analítica de tercers. La plataforma d’allotjament pot fer servir mecanismes propis d’accés i seguretat. Cal completar l’inventari de galetes i emmagatzematge abans de publicar la versió definitiva d’aquesta informació.",
+    "en": "The session uses browser storage to keep you signed in. This version has no third-party advertising or analytics system. The hosting platform may use its own access and security mechanisms. The cookie and storage inventory must be completed before publishing the final version of this information."
+  },
+  "Tus derechos": {
+    "ca": "Els teus drets",
+    "en": "Your rights"
+  },
+  "Puedes solicitar acceso, rectificación, supresión, oposición, limitación y portabilidad cuando correspondan, y retirar un consentimiento sin afectar al tratamiento previo. El canal de contacto del responsable está pendiente de completar; por ello esta política no está lista para una apertura pública.": {
+    "ca": "Pots sol·licitar accés, rectificació, supressió, oposició, limitació i portabilitat quan corresponguin, i retirar un consentiment sense afectar el tractament previ. El canal de contacte del responsable està pendent; per això aquesta política encara no està preparada per a una obertura pública.",
+    "en": "You can request access, correction, erasure, objection, restriction and portability where applicable, and withdraw consent without affecting earlier processing. The controller's contact channel is still missing, so this policy isn't ready for public launch."
+  },
+  "Puedes consultar información y presentar una reclamación ante la": {
+    "ca": "Pots consultar informació i presentar una reclamació davant de l’",
+    "en": "You can find information and lodge a complaint with the"
+  },
+  "Agencia Española de Protección de Datos": {
+    "ca": "Agència Espanyola de Protecció de Dades",
+    "en": "Spanish Data Protection Agency"
+  },
+  "Referencia para la revisión del borrador:": {
+    "ca": "Referència per revisar l’esborrany:",
+    "en": "Reference for reviewing the draft:"
+  },
+  "derecho de información de la AEPD": {
+    "ca": "dret d’informació de l’AEPD",
+    "en": "AEPD right to information"
+  },
+  ". La identidad del responsable, bases, plazos y garantías deben completarse para el caso real de afín.": {
+    "ca": ". La identitat del responsable, les bases, els terminis i les garanties s’han de completar per al cas real d’afín.",
+    "en": ". The controller's identity, bases, periods and safeguards must be completed for afín's actual circumstances."
+  },
+  "Idioma": {
+    "ca": "Idioma",
+    "en": "Language"
+  },
+  "Cambiar idioma": {
+    "ca": "Canvia l’idioma",
+    "en": "Change language"
+  },
+  "Horario flexible": {
+    "ca": "Horari flexible",
+    "en": "Flexible schedule"
+  },
+  "persona": {
+    "ca": "persona",
+    "en": "person"
+  },
+  "personas": {
+    "ca": "persones",
+    "en": "people"
+  },
+  "miembro": {
+    "ca": "membre",
+    "en": "member"
+  },
+  "voto": {
+    "ca": "vot",
+    "en": "vote"
+  },
+  "votos": {
+    "ca": "vots",
+    "en": "votes"
+  },
+  "me interesan": {
+    "ca": "m’interessen",
+    "en": "interested"
+  },
+  "pasados": {
+    "ca": "passats",
+    "en": "passed"
+  },
+  "Cerrar": {
+    "ca": "Tanca",
+    "en": "Close"
+  },
+  "Mensaje retirado por moderación": {
+    "ca": "Missatge retirat per moderació",
+    "en": "Message removed by moderation"
+  },
+  "La preferencia de idioma se guarda en este navegador y puedes cambiarla en cualquier momento.": {
+    "ca": "La preferència d’idioma es desa en aquest navegador i la pots canviar en qualsevol moment.",
+    "en": "Your language preference is saved in this browser and you can change it at any time."
+  },
+  "PASO": {
+    "ca": "PASSO",
+    "en": "PASS"
+  },
+  "Aire libre": {
+    "ca": "Aire lliure",
+    "en": "Outdoors"
+  },
+  "Bienestar": {
+    "ca": "Benestar",
+    "en": "Wellbeing"
+  },
+  "Creatividad": {
+    "ca": "Creativitat",
+    "en": "Creativity"
+  },
+  "Gastronomía": {
+    "ca": "Gastronomia",
+    "en": "Food and drink"
+  },
+  "Cultura": {
+    "ca": "Cultura",
+    "en": "Culture"
+  },
+  "Ocio": {
+    "ca": "Lleure",
+    "en": "Leisure"
+  },
+  "Hogar": {
+    "ca": "Llar",
+    "en": "Home"
+  },
+  "Aprendizaje": {
+    "ca": "Aprenentatge",
+    "en": "Learning"
+  },
+  "Comunidad": {
+    "ca": "Comunitat",
+    "en": "Community"
+  },
+  "Escalada": {
+    "ca": "Escalada",
+    "en": "Climbing"
+  },
+  "Running": {
+    "ca": "Córrer",
+    "en": "Running"
+  },
+  "Yoga": {
+    "ca": "Ioga",
+    "en": "Yoga"
+  },
+  "Pádel": {
+    "ca": "Pàdel",
+    "en": "Padel"
+  },
+  "Ciclismo": {
+    "ca": "Ciclisme",
+    "en": "Cycling"
+  },
+  "Ilustración": {
+    "ca": "Il·lustració",
+    "en": "Illustration"
+  },
+  "Escritura": {
+    "ca": "Escriptura",
+    "en": "Writing"
+  },
+  "Cerámica": {
+    "ca": "Ceràmica",
+    "en": "Pottery"
+  },
+  "Vino": {
+    "ca": "Vi",
+    "en": "Wine"
+  },
+  "Café de especialidad": {
+    "ca": "Cafè d’especialitat",
+    "en": "Speciality coffee"
+  },
+  "Club de lectura": {
+    "ca": "Club de lectura",
+    "en": "Book club"
+  },
+  "Cine": {
+    "ca": "Cinema",
+    "en": "Cinema"
+  },
+  "Teatro": {
+    "ca": "Teatre",
+    "en": "Theatre"
+  },
+  "Conciertos": {
+    "ca": "Concerts",
+    "en": "Concerts"
+  },
+  "Tocar música": {
+    "ca": "Tocar música",
+    "en": "Playing music"
+  },
+  "Programación": {
+    "ca": "Programació",
+    "en": "Programming"
+  },
+  "Emprendimiento": {
+    "ca": "Emprenedoria",
+    "en": "Entrepreneurship"
+  },
+  "Inteligencia artificial": {
+    "ca": "Intel·ligència artificial",
+    "en": "Artificial intelligence"
+  },
+  "Plantas": {
+    "ca": "Plantes",
+    "en": "Plants"
+  },
+  "Intercambio de idiomas": {
+    "ca": "Intercanvi d’idiomes",
+    "en": "Language exchange"
+  },
+  "Perros y mascotas": {
+    "ca": "Gossos i mascotes",
+    "en": "Dogs and pets"
+  },
+  "Rutas de montaña, picnics en la cima y planes de domingo.": {
+    "ca": "Rutes de muntanya, pícnics al cim i plans de diumenge.",
+    "en": "Mountain trails, summit picnics and Sunday plans."
+  },
+  "Rocódromo entre semana, roca de verdad el finde.": {
+    "ca": "Rocòdrom entre setmana, roca de veritat el cap de setmana.",
+    "en": "Indoor climbing on weekdays, real rock at weekends."
+  },
+  "Quedadas para correr al amanecer o preparar tu primera carrera.": {
+    "ca": "Trobades per córrer a l’alba o preparar la primera cursa.",
+    "en": "Meet for a sunrise run or train for your first race."
+  },
+  "Respirar, estirar y desconectar en compañía.": {
+    "ca": "Respirar, estirar i desconnectar en companyia.",
+    "en": "Breathe, stretch and unwind together."
+  },
+  "Partidos de cuatro y piques sanos.": {
+    "ca": "Partits de quatre i rivalitat sana.",
+    "en": "Doubles matches and friendly competition."
+  },
+  "Carretera, gravel o paseos tranquilos por la ciudad.": {
+    "ca": "Carretera, gravel o passejades tranquil·les per la ciutat.",
+    "en": "Road cycling, gravel rides or relaxed city outings."
+  },
+  "Paseos fotográficos y críticas constructivas.": {
+    "ca": "Passejades fotogràfiques i crítica constructiva.",
+    "en": "Photo walks and constructive feedback."
+  },
+  "Cuadernos, acuarelas y dibujo en cafeterías.": {
+    "ca": "Quaderns, aquarel·les i dibuix a cafeteries.",
+    "en": "Sketchbooks, watercolours and drawing in cafés."
+  },
+  "Relatos, poesía y talleres para compartir textos.": {
+    "ca": "Relats, poesia i tallers per compartir textos.",
+    "en": "Stories, poetry and workshops to share your writing."
+  },
+  "Barro, torno y tazas imperfectas.": {
+    "ca": "Fang, torn i tasses imperfectes.",
+    "en": "Clay, pottery wheels and imperfect mugs."
+  },
+  "Recetas, cenas compartidas e intercambio de trucos.": {
+    "ca": "Receptes, sopars compartits i intercanvi de trucs.",
+    "en": "Recipes, shared dinners and tips to exchange."
+  },
+  "Catas, bodegas pequeñas y maridajes.": {
+    "ca": "Tastos, cellers petits i maridatges.",
+    "en": "Tastings, small wineries and food pairings."
+  },
+  "Cafeterías nuevas, métodos de filtrado y tostadores.": {
+    "ca": "Cafeteries noves, mètodes de filtratge i torradors.",
+    "en": "New cafés, brewing methods and coffee roasters."
+  },
+  "Un libro al mes y una buena charla.": {
+    "ca": "Un llibre al mes i una bona conversa.",
+    "en": "One book a month and a good conversation."
+  },
+  "Estrenos, clásicos y debates al salir de la sala.": {
+    "ca": "Estrenes, clàssics i debats en sortir de la sala.",
+    "en": "New releases, classics and discussions after the film."
+  },
+  "Funciones, impro y quien se atreva, a escena.": {
+    "ca": "Funcions, impro i, qui s’hi atreveixi, a escena.",
+    "en": "Shows, improv and taking the stage if you dare."
+  },
+  "Salas pequeñas, festivales y descubrir bandas.": {
+    "ca": "Sales petites, festivals i descobrir bandes.",
+    "en": "Small venues, festivals and discovering bands."
+  },
+  "Jams, ensayos y montar algo juntos.": {
+    "ca": "Jams, assajos i crear alguna cosa junts.",
+    "en": "Jam sessions, rehearsals and making something together."
+  },
+  "Coop, competitivo o indies raros.": {
+    "ca": "Cooperatiu, competitiu o indies singulars.",
+    "en": "Co-op, competitive games or unusual indies."
+  },
+  "Tardes de eurogames, rol y partidas largas.": {
+    "ca": "Tardes d’eurogames, rol i partides llargues.",
+    "en": "Afternoons of eurogames, role-playing and long sessions."
+  },
+  "Partidas rápidas y aperturas para comentar.": {
+    "ca": "Partides ràpides i obertures per comentar.",
+    "en": "Quick games and openings to discuss."
+  },
+  "Side projects, hackathons y aprender juntos.": {
+    "ca": "Projectes personals, hackatons i aprendre junts.",
+    "en": "Side projects, hackathons and learning together."
+  },
+  "Ideas, feedback honesto y networking real.": {
+    "ca": "Idees, opinions sinceres i contactes reals.",
+    "en": "Ideas, honest feedback and real connections."
+  },
+  "Herramientas, experimentos y debates sobre el futuro.": {
+    "ca": "Eines, experiments i debats sobre el futur.",
+    "en": "Tools, experiments and debates about the future."
+  },
+  "Esquejes, huertos urbanos y salvar plantas moribundas.": {
+    "ca": "Esqueixos, horts urbans i salvar plantes moribundes.",
+    "en": "Cuttings, urban gardens and rescuing struggling plants."
+  },
+  "Practicar idiomas tomando algo.": {
+    "ca": "Practicar idiomes mentre prens alguna cosa.",
+    "en": "Practise languages over a drink."
+  },
+  "Escapadas, mochilas y compañeros de ruta.": {
+    "ca": "Escapades, motxilles i companys de ruta.",
+    "en": "Getaways, backpacks and travel companions."
+  },
+  "Ayudar en tu barrio con más gente.": {
+    "ca": "Ajuda al teu barri amb més gent.",
+    "en": "Help out in your neighbourhood with others."
+  },
+  "Paseos caninos y quedadas en el parque.": {
+    "ca": "Passejades amb gossos i trobades al parc.",
+    "en": "Dog walks and meet-ups in the park."
+  },
+  "Salsa, swing, bachata o lo que suene.": {
+    "ca": "Salsa, swing, bachata o el que soni.",
+    "en": "Salsa, swing, bachata or whatever's playing."
+  },
+  "¡Nace el grupo! {0} personas habéis coincidido en {1}. Presentaos 👋": {
+    "ca": "Neix el grup! {0} persones heu coincidit a {1}. Presenteu-vos 👋",
+    "en": "A group is born! {0} people have matched on {1}. Introduce yourselves 👋"
+  }
+}

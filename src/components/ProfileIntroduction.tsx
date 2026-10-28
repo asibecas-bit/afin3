@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -12,31 +13,33 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { profileOptions, profileLabels, emptyIntroduction, type Introduction } from "@/lib/profile";
-
 const fields = Object.keys(profileOptions) as (keyof Introduction)[];
 export function IntroductionSummary({ value }: { value: Introduction }) {
+  useLanguage();
   const hasContent = fields.some((key) => value[key]?.length);
   if (!hasContent)
-    return <p className="text-sm text-muted-foreground">Aún no ha añadido su presentación.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">{t("Aún no ha añadido su presentación.")}</p>
+    );
   return (
     <dl className="grid gap-5">
       {fields.map((key) => (
         <div key={key}>
           <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-            {profileLabels[key]}
+            {t(profileLabels[key])}
           </dt>
           <dd className="mt-2 flex flex-wrap gap-2">
             {value[key]?.length ? (
               value[key].map((item) => (
                 <span
-                  key={item}
+                  key={t(item)}
                   className="rounded-full border border-border bg-secondary px-3 py-1 text-sm"
                 >
-                  {item}
+                  {t(item)}
                 </span>
               ))
             ) : (
-              <span className="text-sm text-muted-foreground">Sin indicar</span>
+              <span className="text-sm text-muted-foreground">{t("Sin indicar")}</span>
             )}
           </dd>
         </div>
@@ -44,8 +47,8 @@ export function IntroductionSummary({ value }: { value: Introduction }) {
     </dl>
   );
 }
-
 export function ProfileIntroduction({ userId }: { userId: string }) {
+  useLanguage();
   const qc = useQueryClient();
   const [draft, setDraft] = useState<Introduction | null>(null);
   const profile = useQuery({
@@ -77,25 +80,26 @@ export function ProfileIntroduction({ userId }: { userId: string }) {
         qc.invalidateQueries({ queryKey: ["group-members"] }),
       ]);
       setDraft(null);
-      toast.success("Presentación guardada");
+      toast.success(t("Presentación guardada"));
     },
   });
   return (
     <section className="sticker mt-6 p-6">
-      <h2 className="text-2xl font-bold">Tu presentación breve</h2>
+      <h2 className="text-2xl font-bold">{t("Tu presentación breve")}</h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Cuenta qué te apetece compartir. Es opcional y solo la ven quienes comparten grupo contigo.
-        No incluye tu correo, teléfono ni enlaces.
+        {t(
+          "Cuenta qué te apetece compartir. Es opcional y solo la ven quienes comparten grupo contigo. No incluye tu correo, teléfono ni enlaces.",
+        )}
       </p>
       {profile.isPending ? (
         <p role="status" className="mt-4">
-          Cargando presentación…
+          {t("Cargando presentación…")}
         </p>
       ) : profile.isError ? (
         <div role="alert" className="mt-4">
-          No se pudo cargar tu presentación.{" "}
+          {t("No se pudo cargar tu presentación.")}{" "}
           <Button variant="outline" onClick={() => profile.refetch()}>
-            Reintentar
+            {t("Reintentar")}
           </Button>
         </div>
       ) : (
@@ -109,13 +113,13 @@ export function ProfileIntroduction({ userId }: { userId: string }) {
           {fields.map((key) => (
             <fieldset disabled={save.isPending} key={key}>
               <legend className="font-bold">
-                {profileLabels[key]}{" "}
-                <span className="text-xs font-normal text-muted-foreground">(hasta 8)</span>
+                {t(profileLabels[key])}{" "}
+                <span className="text-xs font-normal text-muted-foreground">{t("(hasta 8)")}</span>
               </legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {profileOptions[key].map((option) => (
                   <label
-                    key={option}
+                    key={t(option)}
                     className={`flex cursor-pointer items-center gap-2 rounded-2xl border px-3 py-2 text-sm ${value[key].includes(option) ? "border-foreground bg-secondary" : "border-border"}`}
                   >
                     <input
@@ -132,28 +136,31 @@ export function ProfileIntroduction({ userId }: { userId: string }) {
                         save.reset();
                       }}
                     />
-                    {option}
+                    {t(option)}
                   </label>
                 ))}
               </div>
             </fieldset>
           ))}
           <p className="text-xs text-muted-foreground">
-            Estos intereses son los que decides mostrar: no publican tus temas marcados ni te unen a
-            grupos. La disponibilidad es orientativa, no un calendario.
+            {t(
+              "Estos intereses son los que decides mostrar: no publican tus temas marcados ni te unen a grupos. La disponibilidad es orientativa, no un calendario.",
+            )}
           </p>
           <div className="rounded-2xl bg-muted/50 p-4">
-            <h3 className="mb-4 font-bold">Así se verá</h3>
+            <h3 className="mb-4 font-bold">{t("Así se verá")}</h3>
             <IntroductionSummary value={value} />
           </div>
           {save.isError && (
             <p role="alert" className="text-sm text-destructive">
-              No se ha guardado la presentación. Tus cambios siguen aquí; vuelve a intentarlo.
+              {t(
+                "No se ha guardado la presentación. Tus cambios siguen aquí; vuelve a intentarlo.",
+              )}
             </p>
           )}
           <div className="flex flex-wrap gap-3">
             <Button type="submit" disabled={save.isPending || !draft}>
-              {save.isPending ? "Guardando…" : "Guardar presentación"}
+              {save.isPending ? t("Guardando…") : t("Guardar presentación")}
             </Button>
             <Button
               type="button"
@@ -164,39 +171,41 @@ export function ProfileIntroduction({ userId }: { userId: string }) {
                 save.reset();
               }}
             >
-              Vaciar selección
+              {t("Vaciar selección")}
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Para retirar tu presentación, vacía la selección y guarda.
+            {t("Para retirar tu presentación, vacía la selección y guarda.")}
           </p>
         </form>
       )}
     </section>
   );
 }
-
 export function MemberIntroduction({
   profile,
 }: {
-  profile: Introduction & { display_name: string };
+  profile: Introduction & {
+    display_name: string;
+  };
 }) {
+  useLanguage();
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button
           variant="link"
           className="h-auto p-0 text-xs"
-          aria-label={`Ver presentación de ${profile.display_name}`}
+          aria-label={t("Ver presentación de {0}", profile.display_name)}
         >
-          Ver presentación
+          {t("Ver presentación")}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{profile.display_name}</DialogTitle>
           <DialogDescription>
-            Presentación compartida con sus compañeros de grupo, sin datos de contacto.
+            {t("Presentación compartida con sus compañeros de grupo, sin datos de contacto.")}
           </DialogDescription>
         </DialogHeader>
         <IntroductionSummary value={profile} />

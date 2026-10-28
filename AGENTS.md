@@ -55,3 +55,14 @@ Self-service account deletion uses the delete-account Supabase Edge Function (ve
 The private cleanup_deleted_account trigger runs atomically with Auth user deletion: removes owned custom group/topic roots (including everyone’s content there), the user’s remaining messages, activities, polls and actor notifications; Auth foreign keys cascade profile/preferences/reactions/memberships/votes/blocks/administrator role. Reports and moderation audit evidence can remain restricted for necessary review; target display names are replaced and account FKs set null. Retention criteria are flagged as incomplete in the privacy draft. A private default-deny retired_group_requests table retains only request UUIDs after account deletion so old group creation requests cannot resurrect removed groups. No client can invoke a deletion RPC against another user.
 
 Checks: handler tests cover caller-derived identity, rejecting target IDs, confirmation, recent authentication and revoke/delete failures. PostgreSQL tests cover cleanup, unaffected other groups, private evidence and retired IDs. A disposable Auth account was signed in through the real password endpoint, created a group and deleted itself through the deployed function (HTTP 200); Auth user lookup with the old token returned 403, and account/profile/session/group row counts were zero. No real user account was deleted.
+
+
+## Idiomas
+
+La interfaz está disponible en castellano, catalán e inglés desde el selector global. Se utiliza el idioma compatible del navegador en la primera visita (castellano como alternativa) y la selección se conserva en `afin-language` del almacenamiento local. No cambia datos de perfil ni envía texto a servicios externos de traducción.
+
+`src/i18n/catalog.json` contiene el catálogo; `src/i18n/index.ts` gestiona suscripciones de React, interpolación, fechas, precios y nombres de países. Las constantes de presentación usan getters para actualizarse al cambiar de idioma. Los componentes se suscriben con `useLanguage()`. El servidor mantiene castellano; las páginas dentro de Outlet se montan con ClientOnly después de restaurar la preferencia para evitar desajustes con la hidratación diferida. La cabecera, selector y pie pertenecen al shell.
+
+Los nombres y contenidos escritos por personas, mensajes, actividades y encuestas se conservan. Solo los temas del catálogo inicial se traducen; los temas `grupo-*` conservan el contenido original. Los identificadores, valores de perfil y la confirmación `ELIMINAR MI CUENTA` siguen siendo canónicos. Los textos legales están traducidos pero privacidad sigue siendo un borrador pendiente de completar. Las plantillas de correo y pantallas de proveedores externos no forman parte de esta traducción.
+
+Ejecutar `npm run check:i18n` para comprobar que toda llamada estática a `t()` tiene traducciones y `npm test` para verificar interpolaciones, persistencia, borradores y valores enviados al guardar perfiles.

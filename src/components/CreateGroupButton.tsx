@@ -1,3 +1,5 @@
+import { countryLabel } from "@/i18n";
+import { t, useLanguage } from "@/i18n";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -22,7 +24,6 @@ import { myLocationQuery } from "@/lib/queries";
 import { countries } from "@/lib/countries";
 import { parseCustomGroup, newGroupRequestId, type CustomGroupDraft } from "@/lib/custom-groups";
 import { reactionErrorMessage } from "@/lib/plans";
-
 const initial: CustomGroupDraft = {
   name: "",
   description: "",
@@ -35,6 +36,7 @@ const initial: CustomGroupDraft = {
 const selectClass =
   "h-11 w-full rounded-xl border-2 border-ink bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 export function CreateGroupButton({ userId }: { userId: string }) {
+  useLanguage();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const location = useQuery(myLocationQuery(userId));
@@ -95,15 +97,15 @@ export function CreateGroupButton({ userId }: { userId: string }) {
         ].map((key) => qc.invalidateQueries({ queryKey: [key] })),
       );
       setOpen(false);
-      toast.success("Grupo creado. ¡Ya puedes invitar a tu gente!");
+      toast.success(t("Grupo creado. ¡Ya puedes invitar a tu gente!"));
       await navigate({ to: "/grupos/$groupId", params: { groupId: data } });
     } catch (e) {
       setError(
         e instanceof ZodError
-          ? (e.issues[0]?.message ?? "Comprueba los campos.")
+          ? (e.issues[0]?.message ?? t("Comprueba los campos."))
           : reactionErrorMessage(
               e,
-              "No se pudo crear el grupo. Revisa los datos e inténtalo de nuevo.",
+              t("No se pudo crear el grupo. Revisa los datos e inténtalo de nuevo."),
             ),
       );
     } finally {
@@ -114,73 +116,77 @@ export function CreateGroupButton({ userId }: { userId: string }) {
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogTrigger asChild>
         <Button>
-          <Plus aria-hidden /> Crear grupo
+          <Plus aria-hidden />
+          {t(" Crear grupo")}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-y-auto rounded-2xl border-2 border-ink sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="pr-5 text-2xl font-extrabold">Crea tu propio grupo</DialogTitle>
+          <DialogTitle className="pr-5 text-2xl font-extrabold">
+            {t("Crea tu propio grupo")}
+          </DialogTitle>
           <DialogDescription>
-            Elige el tema que quieras. El chat estará disponible al crearlo, sin esperar a reunir
-            tres personas.
+            {t(
+              "Elige el tema que quieras. El chat estará disponible al crearlo, sin esperar a reunir tres personas.",
+            )}
           </DialogDescription>
         </DialogHeader>
         <GroupAllowance userId={userId} />
         <form onSubmit={create} className="grid gap-4">
           <fieldset disabled={busy} className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="new-group-name">Nombre del grupo</Label>
+              <Label htmlFor="new-group-name">{t("Nombre del grupo")}</Label>
               <Input
                 id="new-group-name"
                 required
                 minLength={3}
                 maxLength={80}
-                placeholder="Ej.: Rutas fotográficas al atardecer"
+                placeholder={t("Ej.: Rutas fotográficas al atardecer")}
                 value={draft.name}
                 onChange={(e) => edit("name", e.target.value)}
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="new-group-description">¿De qué trata?</Label>
+              <Label htmlFor="new-group-description">{t("¿De qué trata?")}</Label>
               <Textarea
                 id="new-group-description"
                 required
                 minLength={10}
                 maxLength={500}
-                placeholder="Cuenta qué os une y qué actividades te gustaría compartir."
+                placeholder={t("Cuenta qué os une y qué actividades te gustaría compartir.")}
                 value={draft.description}
                 onChange={(e) => edit("description", e.target.value)}
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="new-group-category">Categoría</Label>
+              <Label htmlFor="new-group-category">{t("Categoría")}</Label>
               <Input
                 id="new-group-category"
                 required
                 minLength={2}
                 maxLength={40}
-                placeholder="Ej.: Fotografía, historia, música…"
+                placeholder={t("Ej.: Fotografía, historia, música…")}
                 value={draft.category}
                 onChange={(e) => edit("category", e.target.value)}
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="new-group-mode">Modalidad</Label>
+              <Label htmlFor="new-group-mode">{t("Modalidad")}</Label>
               <select
                 id="new-group-mode"
                 className={selectClass}
                 value={draft.participation}
                 onChange={(e) => edit("participation", e.target.value)}
               >
-                <option value="online">Online</option>
-                <option value="local">Presencial</option>
-                <option value="both">Presencial y online</option>
+                <option value="online">{t("Online")}</option>
+                <option value="local">{t("Presencial")}</option>
+                <option value="both">{t("Presencial y online")}</option>
               </select>
             </div>
             {draft.participation !== "online" && (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-2 sm:col-span-2">
-                  <Label htmlFor="new-group-country">País del grupo</Label>
+                  <Label htmlFor="new-group-country">{t("País del grupo")}</Label>
                   <select
                     id="new-group-country"
                     className={selectClass}
@@ -189,13 +195,13 @@ export function CreateGroupButton({ userId }: { userId: string }) {
                   >
                     {countries.map((c) => (
                       <option key={c.code} value={c.code}>
-                        {c.name}
+                        {countryLabel(c.code)}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="new-group-region">Provincia o región del grupo</Label>
+                  <Label htmlFor="new-group-region">{t("Provincia o región del grupo")}</Label>
                   <Input
                     id="new-group-region"
                     required
@@ -206,7 +212,7 @@ export function CreateGroupButton({ userId }: { userId: string }) {
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="new-group-city">Ciudad o municipio del grupo</Label>
+                  <Label htmlFor="new-group-city">{t("Ciudad o municipio del grupo")}</Label>
                   <Input
                     id="new-group-city"
                     required
@@ -219,16 +225,16 @@ export function CreateGroupButton({ userId }: { userId: string }) {
               </div>
             )}
             <p className="text-sm text-muted-foreground">
-              El nombre, la descripción y la zona del grupo serán visibles para las personas
-              registradas. El chat solo será visible para sus miembros. Crear un grupo ocupa una
-              plaza de tu plan.
+              {t(
+                "El nombre, la descripción y la zona del grupo serán visibles para las personas registradas. El chat solo será visible para sus miembros. Crear un grupo ocupa una plaza de tu plan.",
+              )}
             </p>
             {error && (
               <p role="alert" className="text-sm text-destructive">
-                {error}
+                {t(error)}
               </p>
             )}
-            <Button type="submit">{busy ? "Creando grupo…" : "Crear y abrir grupo"}</Button>
+            <Button type="submit">{busy ? t("Creando grupo…") : t("Crear y abrir grupo")}</Button>
           </fieldset>
         </form>
       </DialogContent>

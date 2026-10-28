@@ -1,3 +1,5 @@
+import { topicText } from "@/i18n";
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -22,17 +24,20 @@ import {
   myReactionsQuery,
   reactToInterest,
 } from "@/lib/queries";
-
 export const Route = createFileRoute("/_authenticated/grupos/")({
   head: () => ({
     meta: [
-      { title: "Mis grupos — afín" },
+      {
+        get title() {
+          return t("Mis grupos — afín");
+        },
+      },
       {
         name: "description",
-        content: "Tus grupos, los que están a punto de nacer y otros para explorar.",
+        content: t("Tus grupos, los que están a punto de nacer y otros para explorar."),
       },
-      { property: "og:title", content: "Mis grupos — afín" },
-      { property: "og:description", content: "Tus grupos por intereses en afín." },
+      { property: "og:title", content: t("Mis grupos — afín") },
+      { property: "og:description", content: t("Tus grupos por intereses en afín.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -50,8 +55,8 @@ export const Route = createFileRoute("/_authenticated/grupos/")({
   },
   component: GroupsPage,
 });
-
 function GroupsPage() {
+  useLanguage();
   const { user } = Route.useRouteContext();
   const qc = useQueryClient();
   const { data: interests } = useSuspenseQuery(interestsQuery);
@@ -61,7 +66,6 @@ function GroupsPage() {
   const { data: memberCounts } = useSuspenseQuery(memberCountsQuery);
   const { data: memberships } = useSuspenseQuery(myMembershipsQuery(user.id));
   const [joining, setJoining] = useState<string | null>(null);
-
   const interestById = new Map(interests.map((i) => [i.id, i]));
   const groupInterestIds = new Set(groups.map((g) => g.interest_id));
   const mine = groups.filter((g) => memberships.has(g.id));
@@ -71,7 +75,6 @@ function GroupsPage() {
     .map((r) => interestById.get(r.interest_id))
     .filter((i): i is NonNullable<typeof i> => Boolean(i))
     .sort((a, b) => (likeCounts[b.id] ?? 0) - (likeCounts[a.id] ?? 0));
-
   async function join(interestId: string, name: string) {
     setJoining(interestId);
     try {
@@ -85,14 +88,13 @@ function GroupsPage() {
         qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
         qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
       ]);
-      toast.success(`Te has unido a ${name}`);
+      toast.success(t("Te has unido a {0}", name));
     } catch (error) {
-      toast.error(reactionErrorMessage(error, "No se pudo unir al grupo"));
+      toast.error(reactionErrorMessage(error, t("No se pudo unir al grupo")));
     } finally {
       setJoining(null);
     }
   }
-
   async function withdraw(interestId: string, name: string) {
     setJoining(interestId);
     try {
@@ -104,19 +106,18 @@ function GroupsPage() {
         qc.invalidateQueries({ queryKey: ["notifications", user.id] }),
         qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
       ]);
-      toast(`Ya no estás apuntado a ${name}`);
+      toast(t("Ya no estás apuntado a {0}", name));
     } catch {
-      toast.error("No se pudo quitar. Inténtalo de nuevo.");
+      toast.error(t("No se pudo quitar. Inténtalo de nuevo."));
     } finally {
       setJoining(null);
     }
   }
-
   return (
     <div className="grid gap-12">
       <section>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-4xl font-extrabold sm:text-5xl">Mis grupos</h1>
+          <h1 className="text-4xl font-extrabold sm:text-5xl">{t("Mis grupos")}</h1>
           <CreateGroupButton userId={user.id} />
         </div>
         <div className="mt-5">
@@ -125,14 +126,15 @@ function GroupsPage() {
         {mine.length === 0 ? (
           <div className="sticker mt-6 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-bold">Aún no estás en ningún grupo</h2>
+              <h2 className="text-xl font-bold">{t("Aún no estás en ningún grupo")}</h2>
               <p className="text-muted-foreground">
-                Crea un grupo sobre lo que quieras o descubre temas para encontrar tu gente.
+                {t("Crea un grupo sobre lo que quieras o descubre temas para encontrar tu gente.")}
               </p>
             </div>
             <Button asChild>
               <Link to="/descubrir">
-                <Sparkles /> Descubrir temas
+                <Sparkles />
+                {t(" Descubrir temas")}
               </Link>
             </Button>
           </div>
@@ -153,9 +155,12 @@ function GroupsPage() {
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{g.description}</p>
                   <p className="mt-2 text-xs font-semibold">{groupMeetingLabel(g)}</p>
                   <div className="mt-4 flex items-center justify-between text-sm font-semibold">
-                    <span>{memberCounts[g.id] ?? 0} miembros</span>
+                    <span>
+                      {memberCounts[g.id] ?? 0}
+                      {t(" miembros")}
+                    </span>
                     <span className="inline-flex items-center gap-1 text-primary">
-                      Abrir chat{" "}
+                      {t("Abrir chat")}{" "}
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
@@ -171,9 +176,9 @@ function GroupsPage() {
 
       {pending.length > 0 && (
         <section>
-          <h2 className="text-2xl font-extrabold">A punto de nacer</h2>
+          <h2 className="text-2xl font-extrabold">{t("A punto de nacer")}</h2>
           <p className="text-muted-foreground">
-            Te interesan, pero aún no hay suficiente gente. Invita a alguien.
+            {t("Te interesan, pero aún no hay suficiente gente. Invita a alguien.")}
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {pending.map((i) => {
@@ -183,22 +188,23 @@ function GroupsPage() {
                 <div key={i.id} className="sticker flex flex-wrap items-center gap-4 p-4">
                   <span className="text-4xl">{i.emoji}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold">{i.name}</p>
+                    <p className="font-bold">{topicText(i, "name")}</p>
                     <div className="mt-1.5 h-2.5 overflow-hidden rounded-full border-2 border-ink bg-muted">
                       <div className="h-full bg-sage" style={{ width: `${p.percent}%` }} />
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{progressLabel(likes)}</p>
                   </div>
                   <div className="flex w-full justify-end gap-2">
-                    <GroupInviteButton interestId={i.id} groupName={i.name} />
+                    <GroupInviteButton interestId={i.id} groupName={topicText(i, "name")} />
                     <Button
                       size="sm"
                       variant="outline"
                       disabled={joining === i.id}
                       onClick={() => withdraw(i.id, i.name)}
-                      aria-label={`Quitarme de ${i.name}`}
+                      aria-label={t("Quitarme de {0}", i.name)}
                     >
-                      <X /> Quitarme
+                      <X />
+                      {t(" Quitarme")}
                     </Button>
                   </div>
                 </div>
@@ -210,9 +216,11 @@ function GroupsPage() {
 
       {others.length > 0 && (
         <section>
-          <h2 className="text-2xl font-extrabold">Otros grupos activos</h2>
+          <h2 className="text-2xl font-extrabold">{t("Otros grupos activos")}</h2>
           <p className="text-muted-foreground">
-            Comunidades que ya existen. Puedes unirte si tienes una plaza disponible en tu plan.
+            {t(
+              "Comunidades que ya existen. Puedes unirte si tienes una plaza disponible en tu plan.",
+            )}
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((g) => {
@@ -230,7 +238,8 @@ function GroupsPage() {
                     </Link>
                     <GroupCreator groupId={g.id} userId={user.id} />
                     <p className="text-xs text-muted-foreground">
-                      {memberCounts[g.id] ?? 0} miembros
+                      {memberCounts[g.id] ?? 0}
+                      {t(" miembros")}
                     </p>
                     <p className="text-xs text-muted-foreground">{groupMeetingLabel(g)}</p>
                   </div>
@@ -240,7 +249,8 @@ function GroupsPage() {
                     disabled={joining === g.interest_id}
                     onClick={() => join(g.interest_id, g.name)}
                   >
-                    <Plus /> Unirme
+                    <Plus />
+                    {t(" Unirme")}
                   </Button>
                 </div>
               );

@@ -1,6 +1,6 @@
+import { useLanguage } from "@/i18n";
 import { avatarTone, initials } from "@/lib/groups";
 import { cn } from "@/lib/utils";
-
 export function PersonAvatar({
   id,
   name,
@@ -10,6 +10,7 @@ export function PersonAvatar({
   name: string;
   className?: string;
 }) {
+  useLanguage();
   return (
     <span
       className={cn(

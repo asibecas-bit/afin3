@@ -1,20 +1,46 @@
+import { t } from "@/i18n";
 import { infiniteQueryOptions, queryOptions, type QueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import type { SharedConnection } from "@/lib/shared-groups";
 export const reportReasons = [
-  { id: "spam", label: "Spam o publicidad" },
-  { id: "harassment", label: "Acoso o comportamiento molesto" },
-  { id: "hate", label: "Odio o discriminación" },
-  { id: "unsafe", label: "Amenazas o contenido peligroso" },
-  { id: "other", label: "Otro motivo" },
+  {
+    id: "spam",
+    get label() {
+      return t("Spam o publicidad");
+    },
+  },
+  {
+    id: "harassment",
+    get label() {
+      return t("Acoso o comportamiento molesto");
+    },
+  },
+  {
+    id: "hate",
+    get label() {
+      return t("Odio o discriminación");
+    },
+  },
+  {
+    id: "unsafe",
+    get label() {
+      return t("Amenazas o contenido peligroso");
+    },
+  },
+  {
+    id: "other",
+    get label() {
+      return t("Otro motivo");
+    },
+  },
 ];
 export const reportStatus = (status: string) =>
   status === "open"
-    ? "Pendiente de revisión"
+    ? t("Pendiente de revisión")
     : status === "actioned"
-      ? "Se han tomado medidas"
-      : "Revisada sin medidas";
+      ? t("Se han tomado medidas")
+      : t("Revisada sin medidas");
 export const myBlocksQuery = (userId: string) =>
   queryOptions({
     queryKey: ["my-blocks", userId],
@@ -27,7 +53,7 @@ export const myBlocksQuery = (userId: string) =>
       if (error) throw error;
       return data;
     },
-    staleTime: 30_000,
+    staleTime: 30000,
   });
 export const myReportsQuery = (userId: string) =>
   queryOptions({
@@ -99,7 +125,7 @@ export async function setUserBlock(
     p_block: block,
   });
   if (error) throw error;
-  if (data !== true) throw new Error("No se pudo confirmar el cambio.");
+  if (data !== true) throw new Error(t("No se pudo confirmar el cambio."));
   qc.setQueryData<Tables<"user_blocks">[]>(["my-blocks", userId], (old) =>
     block
       ? [
@@ -119,7 +145,6 @@ export async function setUserBlock(
     );
   await refreshSafety(qc);
 }
-
 export const moderationBansQuery = (userId: string) =>
   infiniteQueryOptions({
     queryKey: ["moderation-bans", userId],

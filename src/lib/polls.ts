@@ -1,3 +1,4 @@
+import { t } from "@/i18n";
 import { infiniteQueryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 export type GroupPoll = {
@@ -7,7 +8,10 @@ export type GroupPoll = {
   closed_at: string | null;
   can_close: boolean;
   my_vote: number | null;
-  options: { label: string; votes: number }[];
+  options: {
+    label: string;
+    votes: number;
+  }[];
 };
 export const groupPollsQuery = (groupId: string, userId: string) =>
   infiniteQueryOptions({
@@ -28,8 +32,8 @@ export function pollError(error: unknown) {
   const text =
     typeof error === "object" && error && "message" in error ? String(error.message) : "";
   if (text.includes("AFIN_POLL_CLOSED"))
-    return "Esta encuesta ya está cerrada. Actualiza para ver el resultado.";
+    return t("Esta encuesta ya está cerrada. Actualiza para ver el resultado.");
   if (text.includes("AFIN_POLL_FORBIDDEN"))
-    return "Ya no tienes acceso a esta encuesta o permiso para esta acción.";
-  return "No se pudo confirmar la acción. Tus datos siguen aquí; inténtalo de nuevo.";
+    return t("Ya no tienes acceso a esta encuesta o permiso para esta acción.");
+  return t("No se pudo confirmar la acción. Tus datos siguen aquí; inténtalo de nuevo.");
 }

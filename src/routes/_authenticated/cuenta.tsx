@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { DeleteAccount } from "@/components/DeleteAccount";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -12,15 +13,21 @@ import { mySubscriptionQuery } from "@/lib/queries";
 import { ModerationLink } from "@/components/ModerationLink";
 import { LocationSettings } from "@/components/LocationSettings";
 import { GroupAllowance } from "@/components/GroupAllowance";
-
 import { ProfileIntroduction } from "@/components/ProfileIntroduction";
-
 export const Route = createFileRoute("/_authenticated/cuenta")({
-  head: () => ({ meta: [{ title: "Mi cuenta — afín" }] }),
+  head: () => ({
+    meta: [
+      {
+        get title() {
+          return t("Mi cuenta — afín");
+        },
+      },
+    ],
+  }),
   component: AccountPage,
 });
-
 function AccountPage() {
+  useLanguage();
   const { user } = Route.useRouteContext();
   const qc = useQueryClient();
   const [name, setName] = useState<string | null>(null);
@@ -41,7 +48,7 @@ function AccountPage() {
     mutationFn: async () => {
       const value = (name ?? profile.data?.display_name ?? "").trim();
       if (value.length < 1 || value.length > 40)
-        throw new Error("Introduce un nombre de entre 1 y 40 caracteres.");
+        throw new Error(t("Introduce un nombre de entre 1 y 40 caracteres."));
       const { error } = await supabase
         .from("profiles")
         .update({ display_name: value })
@@ -56,29 +63,29 @@ function AccountPage() {
         qc.invalidateQueries({ queryKey: ["group-members"] }),
       ]);
       setName(null);
-      toast.success("Nombre actualizado");
+      toast.success(t("Nombre actualizado"));
     },
     onError: () =>
-      toast.error("No se pudo guardar el nombre. Comprueba el campo e inténtalo de nuevo."),
+      toast.error(t("No se pudo guardar el nombre. Comprueba el campo e inténtalo de nuevo.")),
   });
   const plan = subscription.data
     ? plans.find((p) => p.id === effectivePlan(subscription.data.plan, subscription.data.status))
     : undefined;
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-4xl font-extrabold">Mi cuenta</h1>
-      <p className="mt-2 text-muted-foreground">Tu perfil y tu plan, en un mismo sitio.</p>
+      <h1 className="text-4xl font-extrabold">{t("Mi cuenta")}</h1>
+      <p className="mt-2 text-muted-foreground">{t("Tu perfil y tu plan, en un mismo sitio.")}</p>
       <section className="sticker mt-8 p-6">
-        <h2 className="text-2xl font-bold">Tu perfil</h2>
+        <h2 className="text-2xl font-bold">{t("Tu perfil")}</h2>
         {profile.isPending ? (
           <p role="status" className="mt-4">
-            Cargando perfil…
+            {t("Cargando perfil…")}
           </p>
         ) : profile.isError ? (
           <div role="alert" className="mt-4">
-            <p>No se pudo cargar tu perfil.</p>
+            <p>{t("No se pudo cargar tu perfil.")}</p>
             <Button variant="outline" onClick={() => profile.refetch()}>
-              Reintentar
+              {t("Reintentar")}
             </Button>
           </div>
         ) : (
@@ -90,7 +97,7 @@ function AccountPage() {
             }}
           >
             <div className="grid gap-2">
-              <Label htmlFor="account-name">Nombre</Label>
+              <Label htmlFor="account-name">{t("Nombre")}</Label>
               <Input
                 id="account-name"
                 required
@@ -101,28 +108,28 @@ function AccountPage() {
               />
             </div>
             <div>
-              <p className="text-sm font-semibold">Email</p>
+              <p className="text-sm font-semibold">{t("Email")}</p>
               <p className="mt-1 break-all text-muted-foreground">
-                {user.email ?? "No disponible"}
+                {user.email ?? t("No disponible")}
               </p>
             </div>
             <Button
               disabled={save.isPending || !(name ?? profile.data.display_name).trim()}
               type="submit"
             >
-              {save.isPending ? "Guardando…" : "Guardar nombre"}
+              {save.isPending ? t("Guardando…") : t("Guardar nombre")}
             </Button>
           </form>
         )}
       </section>
       <section className="sticker mt-6 grid gap-4 p-6">
-        <h2 className="text-2xl font-bold">Seguridad y convivencia</h2>
+        <h2 className="text-2xl font-bold">{t("Seguridad y convivencia")}</h2>
         <p className="text-sm text-muted-foreground">
-          Gestiona tus bloqueos y consulta el estado de tus denuncias.
+          {t("Gestiona tus bloqueos y consulta el estado de tus denuncias.")}
         </p>
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="outline">
-            <Link to="/seguridad">Bloqueos y denuncias</Link>
+            <Link to="/seguridad">{t("Bloqueos y denuncias")}</Link>
           </Button>
           <ModerationLink userId={user.id} />
         </div>
@@ -130,16 +137,16 @@ function AccountPage() {
       <ProfileIntroduction userId={user.id} />
       <LocationSettings userId={user.id} />
       <section className="sticker mt-6 p-6">
-        <h2 className="text-2xl font-bold">Tu plan</h2>
+        <h2 className="text-2xl font-bold">{t("Tu plan")}</h2>
         {subscription.isPending ? (
           <p role="status" className="mt-4">
-            Consultando tu plan…
+            {t("Consultando tu plan…")}
           </p>
         ) : subscription.isError ? (
           <div role="alert" className="mt-4">
-            <p>No se pudo consultar tu plan. Inténtalo de nuevo más tarde.</p>
+            <p>{t("No se pudo consultar tu plan. Inténtalo de nuevo más tarde.")}</p>
             <Button className="mt-3" variant="outline" onClick={() => subscription.refetch()}>
-              Reintentar
+              {t("Reintentar")}
             </Button>
           </div>
         ) : (
@@ -149,21 +156,22 @@ function AccountPage() {
           <GroupAllowance userId={user.id} />
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Pro: 1 € al mes o 10 € al año. Premium: 3 € al mes o 30 € al año. La contratación de estos
-          planes estará disponible próximamente.
+          {t(
+            "Pro: 1 € al mes o 10 € al año. Premium: 3 € al mes o 30 € al año. La contratación de estos planes estará disponible próximamente.",
+          )}
         </p>
         <Button asChild variant="outline" className="mt-5">
-          <Link to="/planes">Ver planes</Link>
+          <Link to="/planes">{t("Ver planes")}</Link>
         </Button>
       </section>
       <section className="sticker mt-6 p-6">
-        <h2 className="text-2xl font-bold">Información y convivencia</h2>
+        <h2 className="text-2xl font-bold">{t("Información y convivencia")}</h2>
         <div className="mt-4 flex flex-wrap gap-4">
           <Link className="underline" to="/privacidad">
-            Privacidad (borrador)
+            {t("Privacidad (borrador)")}
           </Link>
           <Link className="underline" to="/normas">
-            Normas de convivencia
+            {t("Normas de convivencia")}
           </Link>
         </div>
       </section>

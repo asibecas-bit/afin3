@@ -1,3 +1,5 @@
+import { setLanguage } from "@/i18n";
+import { act } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
@@ -8,6 +10,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 afterEach(() => {
   cleanup();
+  act(() => setLanguage("es"));
   vi.clearAllMocks();
 });
 function setup(error: unknown = null) {
@@ -68,4 +71,18 @@ it("opens a short member presentation with an honest empty state", () => {
   );
   fireEvent.click(screen.getByRole("button", { name: "Ver presentación de Ana" }));
   expect(screen.getByRole("dialog")).toHaveTextContent("Aún no ha añadido su presentación.");
+});
+
+it("saves canonical profile values when English labels are selected", async () => {
+  act(() => setLanguage("en"));
+  setup();
+  fireEvent.click(screen.getByLabelText("Photography"));
+  fireEvent.click(screen.getByRole("button", { name: "Save introduction" }));
+  await waitFor(() =>
+    expect(api.update).toHaveBeenCalledWith({
+      looking_for: ["Hacer planes"],
+      interest_tags: ["Fotografía"],
+      availability: [],
+    }),
+  );
 });

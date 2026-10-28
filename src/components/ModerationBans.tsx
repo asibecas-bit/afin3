@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { useState } from "react";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,6 +14,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { moderationBansQuery, refreshSafety } from "@/lib/safety";
 export function ModerationBans({ userId }: { userId: string }) {
+  useLanguage();
   const query = useInfiniteQuery(moderationBansQuery(userId));
   const qc = useQueryClient();
   const [selected, setSelected] = useState<{
@@ -36,9 +38,9 @@ export function ModerationBans({ userId }: { userId: string }) {
       if (data !== true) throw new Error("Not confirmed");
       await refreshSafety(qc);
       setSelected(null);
-      toast.success("Expulsión levantada");
+      toast.success(t("Expulsión levantada"));
     } catch {
-      setError("No se pudo levantar la expulsión. Revisa tus permisos e inténtalo de nuevo.");
+      setError(t("No se pudo levantar la expulsión. Revisa tus permisos e inténtalo de nuevo."));
     } finally {
       setBusy(false);
     }
@@ -48,17 +50,17 @@ export function ModerationBans({ userId }: { userId: string }) {
   ];
   return (
     <section className="sticker grid gap-4 p-5">
-      <h2 className="text-xl font-bold">Expulsiones activas</h2>
+      <h2 className="text-xl font-bold">{t("Expulsiones activas")}</h2>
       {query.isPending ? (
-        <p role="status">Cargando expulsiones…</p>
+        <p role="status">{t("Cargando expulsiones…")}</p>
       ) : query.isError ? (
         <div role="alert">
-          <p>No se pudieron cargar las expulsiones.</p>
-          <Button onClick={() => query.refetch()}>Reintentar</Button>
+          <p>{t("No se pudieron cargar las expulsiones.")}</p>
+          <Button onClick={() => query.refetch()}>{t("Reintentar")}</Button>
         </div>
       ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          No hay expulsiones en los grupos que moderas.
+          {t("No hay expulsiones en los grupos que moderas.")}
         </p>
       ) : (
         <ul className="grid gap-3">
@@ -80,7 +82,7 @@ export function ModerationBans({ userId }: { userId: string }) {
                   setError("");
                 }}
               >
-                Levantar expulsión
+                {t("Levantar expulsión")}
               </Button>
             </li>
           ))}
@@ -92,7 +94,7 @@ export function ModerationBans({ userId }: { userId: string }) {
           disabled={query.isFetchingNextPage}
           variant="outline"
         >
-          Ver más expulsiones
+          {t("Ver más expulsiones")}
         </Button>
       )}
       <Dialog
@@ -103,15 +105,17 @@ export function ModerationBans({ userId }: { userId: string }) {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Levantar expulsión</DialogTitle>
+            <DialogTitle>{t("Levantar expulsión")}</DialogTitle>
             <DialogDescription>
-              {selected?.target_name} podrá volver a unirse a {selected?.group_name}. No se
-              incorporará automáticamente.
+              {selected?.target_name}
+              {t(" podrá volver a unirse a ")}
+              {selected?.group_name}
+              {t(". No se incorporará automáticamente.")}
             </DialogDescription>
           </DialogHeader>
-          {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{t(error)}</p>}
           <Button disabled={busy} onClick={lift}>
-            {busy ? "Aplicando…" : "Confirmar: levantar expulsión"}
+            {busy ? t("Aplicando…") : t("Confirmar: levantar expulsión")}
           </Button>
         </DialogContent>
       </Dialog>

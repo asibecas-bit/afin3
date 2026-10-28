@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -16,7 +17,6 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { canDeleteGroupQuery, type Group, type Interest } from "@/lib/queries";
-
 export function DeleteGroupButton({
   userId,
   groupId,
@@ -28,6 +28,7 @@ export function DeleteGroupButton({
   interestId: string;
   groupName: string;
 }) {
+  useLanguage();
   const permission = useQuery(canDeleteGroupQuery(userId, groupId));
   const qc = useQueryClient();
   const navigate = useNavigate();
@@ -54,7 +55,7 @@ export function DeleteGroupButton({
       if (error) throw error;
       if (data !== true) throw new Error("Delete not confirmed");
     } catch {
-      setError("No se pudo confirmar la eliminación. Revisa tu conexión y vuelve a intentarlo.");
+      setError(t("No se pudo confirmar la eliminación. Revisa tu conexión y vuelve a intentarlo."));
       setBusy(false);
       return;
     }
@@ -62,7 +63,7 @@ export function DeleteGroupButton({
     qc.setQueryData<Group[]>(["groups"], (old) => old?.filter((g) => g.id !== groupId));
     qc.setQueryData<Interest[]>(["interests"], (old) => old?.filter((i) => i.id !== interestId));
     setOpen(false);
-    toast.success("Grupo y mensajes eliminados");
+    toast.success(t("Grupo y mensajes eliminados"));
     await navigate({ to: "/grupos" });
     qc.removeQueries({ queryKey: ["group", groupId], exact: true });
     qc.removeQueries({ queryKey: ["messages", groupId], exact: true });
@@ -91,7 +92,7 @@ export function DeleteGroupButton({
   if (permission.isError)
     return (
       <Button size="sm" variant="outline" onClick={() => permission.refetch()}>
-        Reintentar permisos de eliminación
+        {t("Reintentar permisos de eliminación")}
       </Button>
     );
   if (permission.data !== true) return null;
@@ -99,24 +100,26 @@ export function DeleteGroupButton({
     <Dialog open={open} onOpenChange={changeOpen}>
       <DialogTrigger asChild>
         <Button variant="destructive" size="sm">
-          <Trash2 aria-hidden /> Eliminar grupo
+          <Trash2 aria-hidden />
+          {t(" Eliminar grupo")}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-y-auto rounded-2xl border-2 border-ink sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="pr-5 text-2xl font-extrabold">Eliminar «{groupName}»</DialogTitle>
+          <DialogTitle className="pr-5 text-2xl font-extrabold">
+            {t("Eliminar «")}
+            {groupName}»
+          </DialogTitle>
           <DialogDescription>
-            Solo el creador o el administrador general pueden borrar este grupo. Se eliminarán
-            definitivamente el grupo, sus mensajes, actividades y encuestas para todas las personas.
-            Se quitará de los intereses y se liberará la plaza que ocupa en los planes de sus
-            miembros. Las copias incluidas en denuncias podrán conservarse para revisión de
-            moderación. Esta acción no se puede deshacer.
+            {t(
+              "Solo el creador o el administrador general pueden borrar este grupo. Se eliminarán definitivamente el grupo, sus mensajes, actividades y encuestas para todas las personas. Se quitará de los intereses y se liberará la plaza que ocupa en los planes de sus miembros. Las copias incluidas en denuncias podrán conservarse para revisión de moderación. Esta acción no se puede deshacer.",
+            )}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={remove} className="grid gap-4">
           <div className="grid gap-2">
             <Label htmlFor="delete-group-confirmation">
-              Escribe el nombre del grupo para confirmar
+              {t("Escribe el nombre del grupo para confirmar")}
             </Label>
             <p className="break-words text-sm font-bold">{groupName}</p>
             <Input
@@ -129,7 +132,7 @@ export function DeleteGroupButton({
           </div>
           {error && (
             <p role="alert" className="text-sm text-destructive">
-              {error}
+              {t(error)}
             </p>
           )}
           <div className="flex flex-wrap justify-end gap-3">
@@ -139,14 +142,14 @@ export function DeleteGroupButton({
               disabled={busy}
               onClick={() => changeOpen(false)}
             >
-              Cancelar
+              {t("Cancelar")}
             </Button>
             <Button
               type="submit"
               variant="destructive"
               disabled={busy || confirmation.trim() !== groupName}
             >
-              {busy ? "Eliminando…" : "Eliminar definitivamente"}
+              {busy ? t("Eliminando…") : t("Eliminar definitivamente")}
             </Button>
           </div>
         </form>

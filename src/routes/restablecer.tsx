@@ -1,17 +1,25 @@
+import { t, useLanguage } from "@/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-
 export const Route = createFileRoute("/restablecer")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Nueva contraseña — afín" }] }),
+  head: () => ({
+    meta: [
+      {
+        get title() {
+          return t("Nueva contraseña — afín");
+        },
+      },
+    ],
+  }),
   component: ResetPage,
 });
-
 function ResetPage() {
+  useLanguage();
   const [ready, setReady] = useState<boolean | null>(null);
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -40,7 +48,7 @@ function ResetPage() {
     e.preventDefault();
     setError("");
     if (password !== confirmation) {
-      setError("Las contraseñas no coinciden.");
+      setError(t("Las contraseñas no coinciden."));
       return;
     }
     setBusy(true);
@@ -51,7 +59,7 @@ function ResetPage() {
       setPassword("");
       setConfirmation("");
     } catch {
-      setError("No se pudo actualizar. Comprueba el enlace o solicita uno nuevo.");
+      setError(t("No se pudo actualizar. Comprueba el enlace o solicita uno nuevo."));
     } finally {
       setBusy(false);
     }
@@ -59,28 +67,28 @@ function ResetPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
       <section className="sticker p-7">
-        <h1 className="text-3xl font-extrabold">Nueva contraseña</h1>
+        <h1 className="text-3xl font-extrabold">{t("Nueva contraseña")}</h1>
         {ready === null ? (
           <p role="status" className="mt-5">
-            Comprobando enlace…
+            {t("Comprobando enlace…")}
           </p>
         ) : done ? (
           <div className="mt-5">
-            <p role="status">Contraseña actualizada.</p>
+            <p role="status">{t("Contraseña actualizada.")}</p>
             <Button asChild className="mt-5">
-              <Link to="/cuenta">Ir a mi cuenta</Link>
+              <Link to="/cuenta">{t("Ir a mi cuenta")}</Link>
             </Button>
           </div>
         ) : !ready ? (
           <div className="mt-5">
-            <p role="alert">El enlace no es válido o ha caducado.</p>
+            <p role="alert">{t("El enlace no es válido o ha caducado.")}</p>
             <Link to="/recuperar" className="mt-4 inline-block underline">
-              Solicitar otro enlace
+              {t("Solicitar otro enlace")}
             </Link>
           </div>
         ) : (
           <form className="mt-5 grid gap-4" onSubmit={submit}>
-            <Label htmlFor="new-password">Nueva contraseña</Label>
+            <Label htmlFor="new-password">{t("Nueva contraseña")}</Label>
             <Input
               id="new-password"
               type="password"
@@ -90,7 +98,7 @@ function ResetPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <Label htmlFor="confirm-password">Repetir contraseña</Label>
+            <Label htmlFor="confirm-password">{t("Repetir contraseña")}</Label>
             <Input
               id="confirm-password"
               type="password"
@@ -100,9 +108,9 @@ function ResetPage() {
               value={confirmation}
               onChange={(e) => setConfirmation(e.target.value)}
             />
-            {error && <p role="alert">{error}</p>}
+            {error && <p role="alert">{t(error)}</p>}
             <Button type="submit" disabled={busy}>
-              {busy ? "Guardando…" : "Guardar contraseña"}
+              {busy ? t("Guardando…") : t("Guardar contraseña")}
             </Button>
           </form>
         )}

@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -25,14 +26,24 @@ import {
 import type { Database } from "@/integrations/supabase/types";
 type Report = Database["public"]["Functions"]["moderation_reports"]["Returns"][number];
 export const Route = createFileRoute("/_authenticated/moderacion")({
-  head: () => ({ meta: [{ title: "Moderación — afín" }] }),
+  head: () => ({
+    meta: [
+      {
+        get title() {
+          return t("Moderación — afín");
+        },
+      },
+    ],
+  }),
   component: Page,
 });
 function Page() {
+  useLanguage();
   const { user } = Route.useRouteContext();
   return <ModerationCenter userId={user.id} />;
 }
 export function ModerationCenter({ userId }: { userId: string }) {
+  useLanguage();
   const access = useQuery(moderationAccessQuery(userId));
   const [status, setStatus] = useState("open");
   const reports = useInfiniteQuery({
@@ -40,7 +51,10 @@ export function ModerationCenter({ userId }: { userId: string }) {
     enabled: access.data === true,
   });
   const qc = useQueryClient();
-  const [selection, setSelection] = useState<{ report: Report; action: string } | null>(null);
+  const [selection, setSelection] = useState<{
+    report: Report;
+    action: string;
+  } | null>(null);
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -58,74 +72,77 @@ export function ModerationCenter({ userId }: { userId: string }) {
       if (data !== true) throw new Error("Not confirmed");
       await refreshSafety(qc);
       setSelection(null);
-      toast.success("Denuncia revisada y acción registrada");
+      toast.success(t("Denuncia revisada y acción registrada"));
     } catch (e) {
       const message = e && typeof e === "object" && "message" in e ? String(e.message) : "";
       setError(
         message === "AFIN_CANNOT_BAN_CREATOR"
-          ? "No se puede expulsar al creador ni a un moderador general. Puedes revisar sus mensajes por separado."
+          ? t(
+              "No se puede expulsar al creador ni a un moderador general. Puedes revisar sus mensajes por separado.",
+            )
           : message === "AFIN_REPORT_ALREADY_REVIEWED"
-            ? "Esta denuncia ya ha sido revisada. Cierra y actualiza la lista."
-            : "No se pudo completar la acción. Revisa tus permisos y vuelve a intentarlo.",
+            ? t("Esta denuncia ya ha sido revisada. Cierra y actualiza la lista.")
+            : t("No se pudo completar la acción. Revisa tus permisos y vuelve a intentarlo."),
       );
     } finally {
       setBusy(false);
     }
   }
-  if (access.isPending) return <p role="status">Comprobando permisos…</p>;
+  if (access.isPending) return <p role="status">{t("Comprobando permisos…")}</p>;
   if (access.isError)
     return (
       <div role="alert">
-        <p>No se pudieron comprobar tus permisos.</p>
-        <Button onClick={() => access.refetch()}>Reintentar</Button>
+        <p>{t("No se pudieron comprobar tus permisos.")}</p>
+        <Button onClick={() => access.refetch()}>{t("Reintentar")}</Button>
       </div>
     );
   if (!access.data)
     return (
       <div className="sticker p-6">
-        <h1 className="text-2xl font-bold">Acceso reservado a moderación</h1>
+        <h1 className="text-2xl font-bold">{t("Acceso reservado a moderación")}</h1>
         <Link to="/grupos" className="underline">
-          Volver a mis grupos
+          {t("Volver a mis grupos")}
         </Link>
       </div>
     );
   const rows = [...new Map(reports.data?.pages.flat().map((r) => [r.id, r])).values()];
   const actionLabel =
     selection?.action === "ban_member"
-      ? "Expulsar del grupo"
+      ? t("Expulsar del grupo")
       : selection?.action === "remove_message"
-        ? "Retirar mensaje"
-        : "Cerrar sin medidas";
+        ? t("Retirar mensaje")
+        : t("Cerrar sin medidas");
   return (
     <div className="grid gap-5">
-      <h1 className="text-3xl font-extrabold">Moderación</h1>
+      <h1 className="text-3xl font-extrabold">{t("Moderación")}</h1>
       <p className="text-sm text-muted-foreground">
-        Revisa las denuncias antes de tomar medidas. Los creadores ven los casos de sus grupos; el
-        equipo general puede revisar todos. Las acciones quedan registradas.
+        {t(
+          "Revisa las denuncias antes de tomar medidas. Los creadores ven los casos de sus grupos; el equipo general puede revisar todos. Las acciones quedan registradas.",
+        )}
       </p>
       <div className="grid max-w-xs gap-2">
-        <Label htmlFor="report-status-filter">Estado</Label>
+        <Label htmlFor="report-status-filter">{t("Estado")}</Label>
         <select
           id="report-status-filter"
           className="h-11 rounded-xl border-2 border-ink bg-background px-3"
           value={status}
           onChange={(e) => setStatus(e.target.value)}
         >
-          <option value="open">Pendientes</option>
-          <option value="all">Todas</option>
-          <option value="actioned">Con medidas</option>
-          <option value="dismissed">Sin medidas</option>
+          <option value="open">{t("Pendientes")}</option>
+          <option value="all">{t("Todas")}</option>
+          <option value="actioned">{t("Con medidas")}</option>
+          <option value="dismissed">{t("Sin medidas")}</option>
         </select>
       </div>
       {reports.isPending ? (
-        <p role="status">Cargando denuncias…</p>
+        <p role="status">{t("Cargando denuncias…")}</p>
       ) : reports.isError ? (
         <div role="alert">
-          <p>No se pudieron cargar las denuncias.</p>
-          <Button onClick={() => reports.refetch()}>Reintentar</Button>
+          <p>{t("No se pudieron cargar las denuncias.")}</p>
+          <Button onClick={() => reports.refetch()}>{t("Reintentar")}</Button>
         </div>
       ) : rows.length === 0 ? (
-        <p className="sticker p-5">No hay denuncias en este estado.</p>
+        <p className="sticker p-5">{t("No hay denuncias en este estado.")}</p>
       ) : (
         <ul className="grid gap-4">
           {rows.map((r) => (
@@ -133,7 +150,10 @@ export function ModerationCenter({ userId }: { userId: string }) {
               <div>
                 <h2 className="text-xl font-bold">{r.group_name}</h2>
                 {r.group_id && <GroupCreator groupId={r.group_id} userId={userId} />}
-                <p className="text-sm">Persona denunciada: {r.target_name}</p>
+                <p className="text-sm">
+                  {t("Persona denunciada: ")}
+                  {r.target_name}
+                </p>
                 <p className="text-sm font-semibold">
                   {reportReasons.find((reason) => reason.id === r.reason)?.label ?? r.reason} ·{" "}
                   {reportStatus(r.status)}
@@ -151,18 +171,37 @@ export function ModerationCenter({ userId }: { userId: string }) {
                   params={{ groupId: r.group_id }}
                   className="w-fit text-sm underline"
                 >
-                  Ver grupo
+                  {t("Ver grupo")}
                 </Link>
               )}
               {r.status === "open" && (
                 <div className="flex flex-wrap gap-2">
                   {[
-                    { action: "dismiss", label: "Cerrar sin medidas" },
+                    {
+                      action: "dismiss",
+                      get label() {
+                        return t("Cerrar sin medidas");
+                      },
+                    },
                     ...(r.message_id
-                      ? [{ action: "remove_message", label: "Retirar mensaje" }]
+                      ? [
+                          {
+                            action: "remove_message",
+                            get label() {
+                              return t("Retirar mensaje");
+                            },
+                          },
+                        ]
                       : []),
                     ...(r.group_id && r.target_id && r.target_id !== userId
-                      ? [{ action: "ban_member", label: "Expulsar del grupo" }]
+                      ? [
+                          {
+                            action: "ban_member",
+                            get label() {
+                              return t("Expulsar del grupo");
+                            },
+                          },
+                        ]
                       : []),
                   ].map((a) => (
                     <Button
@@ -190,7 +229,7 @@ export function ModerationCenter({ userId }: { userId: string }) {
           disabled={reports.isFetchingNextPage}
           onClick={() => reports.fetchNextPage()}
         >
-          Ver más denuncias
+          {t("Ver más denuncias")}
         </Button>
       )}
       <ModerationBans userId={userId} />
@@ -205,14 +244,18 @@ export function ModerationCenter({ userId }: { userId: string }) {
             <DialogTitle className="text-2xl font-bold">{actionLabel}</DialogTitle>
             <DialogDescription>
               {selection?.action === "ban_member"
-                ? "La persona saldrá de este grupo y no podrá volver a unirse. Sus mensajes anteriores se gestionan por separado."
+                ? t(
+                    "La persona saldrá de este grupo y no podrá volver a unirse. Sus mensajes anteriores se gestionan por separado.",
+                  )
                 : selection?.action === "remove_message"
-                  ? "El contenido se sustituirá por un aviso de moderación para todos los miembros. La copia de la denuncia se conserva para revisión."
-                  : "La denuncia se marcará como revisada sin tomar medidas."}
+                  ? t(
+                      "El contenido se sustituirá por un aviso de moderación para todos los miembros. La copia de la denuncia se conserva para revisión.",
+                    )
+                  : t("La denuncia se marcará como revisada sin tomar medidas.")}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-2">
-            <Label htmlFor="moderation-notes">Nota interna (opcional)</Label>
+            <Label htmlFor="moderation-notes">{t("Nota interna (opcional)")}</Label>
             <Textarea
               id="moderation-notes"
               disabled={busy}
@@ -223,7 +266,7 @@ export function ModerationCenter({ userId }: { userId: string }) {
           </div>
           {error && (
             <p role="alert" className="text-sm text-destructive">
-              {error}
+              {t(error)}
             </p>
           )}
           <Button
@@ -231,7 +274,7 @@ export function ModerationCenter({ userId }: { userId: string }) {
             variant={selection?.action === "dismiss" ? "outline" : "destructive"}
             onClick={review}
           >
-            {busy ? "Aplicando…" : `Confirmar: ${actionLabel}`}
+            {busy ? t("Aplicando…") : t("Confirmar: {0}", actionLabel)}
           </Button>
         </DialogContent>
       </Dialog>

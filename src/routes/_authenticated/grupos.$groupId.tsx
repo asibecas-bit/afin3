@@ -1,3 +1,5 @@
+import { systemMessageText, getLocale } from "@/i18n";
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { GroupPolls } from "@/components/GroupPolls";
 import { MemberIntroduction } from "@/components/ProfileIntroduction";
@@ -28,7 +30,6 @@ import {
   reactToInterest,
   type Message,
 } from "@/lib/queries";
-
 const groupQuery = (groupId: string) =>
   queryOptions({
     queryKey: ["group", groupId],
@@ -42,7 +43,6 @@ const groupQuery = (groupId: string) =>
       return data;
     },
   });
-
 export const Route = createFileRoute("/_authenticated/grupos/$groupId")({
   loader: async ({ context, params }) => {
     const group = await context.queryClient.ensureQueryData(groupQuery(params.groupId));
@@ -56,26 +56,26 @@ export const Route = createFileRoute("/_authenticated/grupos/$groupId")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.name ?? "Grupo"} — afín` },
-      { name: "description", content: `Chat del grupo ${loaderData?.name ?? ""} en afín.` },
-      { property: "og:title", content: `${loaderData?.name ?? "Grupo"} — afín` },
-      { property: "og:description", content: "Un grupo nacido de intereses compartidos." },
+      { title: t("{0} — afín", loaderData?.name ?? t("Grupo")) },
+      { name: "description", content: t("Chat del grupo {0} en afín.", loaderData?.name ?? "") },
+      { property: "og:title", content: t("{0} — afín", loaderData?.name ?? t("Grupo")) },
+      { property: "og:description", content: t("Un grupo nacido de intereses compartidos.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
   notFoundComponent: () => (
     <div className="sticker mx-auto max-w-md p-8 text-center">
-      <h1 className="text-2xl font-bold">Este grupo no existe</h1>
+      <h1 className="text-2xl font-bold">{t("Este grupo no existe")}</h1>
       <Button asChild className="mt-4">
-        <Link to="/grupos">Volver a mis grupos</Link>
+        <Link to="/grupos">{t("Volver a mis grupos")}</Link>
       </Button>
     </div>
   ),
   component: GroupPage,
 });
-
 function GroupPage() {
+  useLanguage();
   const { groupId } = Route.useParams();
   const { user } = Route.useRouteContext();
   const qc = useQueryClient();
@@ -94,9 +94,7 @@ function GroupPage() {
   const [membershipBusy, setMembershipBusy] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const isMember = memberships.has(groupId);
-
   const nameById = new Map(members.map((m) => [m.id, m.display_name]));
-
   useEffect(() => {
     if (!isMember) return;
     const channel = supabase
@@ -131,16 +129,13 @@ function GroupPage() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groupId, isMember, qc]);
-
   useEffect(() => {
     if (window.location.hash.startsWith("#activity-")) return;
     const chat = bottomRef.current?.parentElement;
     if (chat) chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" });
   }, [messages.length]);
-
   if (!group) return null;
   const interest = group.interests;
-
   async function send(e: React.FormEvent) {
     e.preventDefault();
     const content = text.trim();
@@ -153,7 +148,7 @@ function GroupPage() {
       .single();
     setSending(false);
     if (error) {
-      toast.error("No se pudo enviar el mensaje");
+      toast.error(t("No se pudo enviar el mensaje"));
       return;
     }
     setText("");
@@ -161,7 +156,6 @@ function GroupPage() {
       old.some((m) => m.id === data.id) ? old : [...old, data],
     );
   }
-
   async function refreshAll() {
     await Promise.all([
       qc.invalidateQueries({ queryKey: ["my-memberships", user.id] }),
@@ -176,31 +170,35 @@ function GroupPage() {
       qc.invalidateQueries({ queryKey: ["notifications-unread", user.id] }),
     ]);
   }
-
   async function changeMembership(reaction: "like" | "pass") {
     if (membershipBusy) return;
     setMembershipBusy(true);
     try {
       await reactToInterest(user.id, group!.interest_id, reaction);
       await refreshAll();
-      toast.success(reaction === "like" ? `Te has unido a ${group!.name}` : "Has salido del grupo");
+      toast.success(
+        reaction === "like" ? t("Te has unido a {0}", group!.name) : t("Has salido del grupo"),
+      );
       if (reaction === "pass") navigate({ to: "/grupos" });
     } catch (error) {
       toast.error(
-        reactionErrorMessage(error, "No se pudo actualizar tu participación. Inténtalo de nuevo."),
+        reactionErrorMessage(
+          error,
+          t("No se pudo actualizar tu participación. Inténtalo de nuevo."),
+        ),
       );
     } finally {
       setMembershipBusy(false);
     }
   }
-
   return (
     <div className="grid gap-4 sm:gap-6">
       <Link
         to="/grupos"
         className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-4" /> Mis grupos
+        <ArrowLeft className="size-4" />
+        {t(" Mis grupos")}
       </Link>
 
       <div className="sticker flex flex-wrap items-center gap-3 p-3 sm:gap-4 sm:p-5">
@@ -226,14 +224,15 @@ function GroupPage() {
                 size="sm"
                 onClick={() => changeMembership("pass")}
                 disabled={membershipBusy}
-                aria-label="Salir del grupo"
+                aria-label={t("Salir del grupo")}
               >
-                <LogOut /> <span className="hidden sm:inline">Salir</span>
+                <LogOut /> <span className="hidden sm:inline">{t("Salir")}</span>
               </Button>
             </div>
           ) : (
             <Button onClick={() => changeMembership("like")} disabled={membershipBusy}>
-              <Plus /> Unirme
+              <Plus />
+              {t(" Unirme")}
             </Button>
           )}
           <ModerationLink userId={user.id} groupId={groupId} />
@@ -257,7 +256,7 @@ function GroupPage() {
               <div className="flex-1 space-y-3 overflow-y-auto p-3 sm:p-5">
                 {visibleMessages.length === 0 && (
                   <p className="py-10 text-center text-muted-foreground">
-                    Nadie ha escrito todavía. ¡Rompe el hielo!
+                    {t("Nadie ha escrito todavía. ¡Rompe el hielo!")}
                   </p>
                 )}
                 {visibleMessages.map((m) => {
@@ -265,13 +264,13 @@ function GroupPage() {
                     return (
                       <div key={m.id} className="flex justify-center">
                         <span className="rounded-full border-2 border-ink bg-accent px-4 py-1.5 text-center text-sm font-semibold">
-                          {m.content}
+                          {systemMessageText(m.content)}
                         </span>
                       </div>
                     );
                   }
                   const mineMsg = m.user_id === user.id;
-                  const name = nameById.get(m.user_id ?? "") ?? "Alguien";
+                  const name = nameById.get(m.user_id ?? "") ?? t("Alguien");
                   return (
                     <div
                       key={m.id}
@@ -280,8 +279,11 @@ function GroupPage() {
                       <PersonAvatar id={m.user_id ?? m.id} name={name} className="size-8" />
                       <div className={`max-w-[75%] ${mineMsg ? "text-right" : ""}`}>
                         <p className="mb-0.5 text-xs text-muted-foreground">
-                          {mineMsg ? "Tú" : name} ·{" "}
-                          {format(new Date(m.created_at), "HH:mm", { locale: es })}
+                          {mineMsg ? t("Tú") : name} ·{" "}
+                          {new Intl.DateTimeFormat(getLocale(), {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          }).format(new Date(m.created_at))}
                           {!mineMsg && !m.removed_at && (
                             <UserSafetyMenu
                               userId={user.id}
@@ -293,11 +295,9 @@ function GroupPage() {
                           )}
                         </p>
                         <p
-                          className={`inline-block whitespace-pre-wrap break-words rounded-2xl border-2 border-ink px-4 py-2 text-left ${
-                            mineMsg ? "bg-primary text-primary-foreground" : "bg-card"
-                          }`}
+                          className={`inline-block whitespace-pre-wrap break-words rounded-2xl border-2 border-ink px-4 py-2 text-left ${mineMsg ? "bg-primary text-primary-foreground" : "bg-card"}`}
                         >
-                          {m.content}
+                          {m.removed_at ? t("Mensaje retirado por moderación") : m.content}
                         </p>
                       </div>
                     </div>
@@ -309,15 +309,15 @@ function GroupPage() {
                 <Input
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  placeholder="Escribe algo al grupo…"
+                  placeholder={t("Escribe algo al grupo…")}
                   maxLength={2000}
-                  aria-label="Mensaje"
+                  aria-label={t("Mensaje")}
                 />
                 <Button
                   type="submit"
                   size="icon"
                   disabled={sending || !text.trim()}
-                  aria-label="Enviar"
+                  aria-label={t("Enviar")}
                 >
                   <Send />
                 </Button>
@@ -326,9 +326,9 @@ function GroupPage() {
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
               <p className="text-5xl">🔒</p>
-              <h2 className="mt-3 text-xl font-bold">Únete para leer el chat</h2>
+              <h2 className="mt-3 text-xl font-bold">{t("Únete para leer el chat")}</h2>
               <p className="mt-1 text-muted-foreground">
-                Las conversaciones son solo para miembros.
+                {t("Las conversaciones son solo para miembros.")}
               </p>
             </div>
           )}
@@ -336,7 +336,8 @@ function GroupPage() {
 
         <aside className="sticker h-fit p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            Miembros · {members.length}
+            {t("Miembros · ")}
+            {members.length}
           </p>
           {isMember ? (
             <ul className="mt-4 grid gap-3">
@@ -346,7 +347,9 @@ function GroupPage() {
                   <div className="min-w-0 flex-1">
                     <span className="font-semibold">
                       {m.display_name}
-                      {m.id === user.id && <span className="text-muted-foreground"> (tú)</span>}
+                      {m.id === user.id && (
+                        <span className="text-muted-foreground">{t(" (tú)")}</span>
+                      )}
                     </span>
                     <div>
                       <MemberIntroduction profile={m} />
@@ -364,7 +367,7 @@ function GroupPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-3 text-sm text-muted-foreground">Únete para ver quién está.</p>
+            <p className="mt-3 text-sm text-muted-foreground">{t("Únete para ver quién está.")}</p>
           )}
         </aside>
       </div>

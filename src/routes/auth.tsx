@@ -1,3 +1,4 @@
+import { t, useLanguage } from "@/i18n";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -7,12 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/Logo";
-
 const searchSchema = z.object({
   redirect: z.string().optional(),
   mode: z.enum(["signup", "signin"]).optional(),
 });
-
 function safeRedirect(target?: string) {
   if (!target) return "/descubrir";
   try {
@@ -26,7 +25,6 @@ function safeRedirect(target?: string) {
   }
   return "/descubrir";
 }
-
 export const Route = createFileRoute("/auth")({
   ssr: false,
   validateSearch: searchSchema,
@@ -40,18 +38,25 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Entrar — afín" },
-      { name: "description", content: "Crea tu cuenta o entra en afín para encontrar tu gente." },
-      { property: "og:title", content: "Entrar — afín" },
-      { property: "og:description", content: "Crea tu cuenta o entra en afín." },
+      {
+        get title() {
+          return t("Entrar — afín");
+        },
+      },
+      {
+        name: "description",
+        content: t("Crea tu cuenta o entra en afín para encontrar tu gente."),
+      },
+      { property: "og:title", content: t("Entrar — afín") },
+      { property: "og:description", content: t("Crea tu cuenta o entra en afín.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,
 });
-
 function AuthPage() {
+  useLanguage();
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">(search.mode ?? "signup");
@@ -61,7 +66,6 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [checkEmail, setCheckEmail] = useState(false);
   const target = safeRedirect(search.redirect);
-
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -85,13 +89,12 @@ function AuthPage() {
         navigate({ href: target });
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Algo ha fallado";
-      toast.error(msg.includes("Invalid login") ? "Email o contraseña incorrectos" : msg);
+      const msg = err instanceof Error ? err.message : t("Algo ha fallado");
+      toast.error(msg.includes("Invalid login") ? t("Email o contraseña incorrectos") : msg);
     } finally {
       setLoading(false);
     }
   }
-
   async function oauth() {
     if (loading) return;
     setLoading(true);
@@ -105,11 +108,10 @@ function AuthPage() {
       });
       if (error) throw error;
     } catch {
-      toast.error("No se pudo iniciar sesión con Google. Inténtalo de nuevo.");
+      toast.error(t("No se pudo iniciar sesión con Google. Inténtalo de nuevo."));
       setLoading(false);
     }
   }
-
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
       <Link to="/" className="mb-8">
@@ -119,10 +121,11 @@ function AuthPage() {
         {checkEmail ? (
           <div className="text-center">
             <p className="text-5xl">📬</p>
-            <h1 className="mt-4 text-3xl font-extrabold">Revisa tu email</h1>
+            <h1 className="mt-4 text-3xl font-extrabold">{t("Revisa tu email")}</h1>
             <p className="mt-3 text-muted-foreground">
-              Te hemos enviado un enlace a <strong className="text-foreground">{email}</strong> para
-              confirmar tu cuenta.
+              {t("Te hemos enviado un enlace a ")}
+              <strong className="text-foreground">{email}</strong>
+              {t(" para confirmar tu cuenta.")}
             </p>
             <Button
               variant="outline"
@@ -132,46 +135,49 @@ function AuthPage() {
                 setMode("signin");
               }}
             >
-              Ya lo he confirmado
+              {t("Ya lo he confirmado")}
             </Button>
           </div>
         ) : (
           <>
             <h1 className="text-3xl font-extrabold">
-              {mode === "signup" ? "Únete a afín" : "Hola de nuevo"}
+              {mode === "signup" ? t("Únete a afín") : t("Hola de nuevo")}
             </h1>
             {mode === "signup" && (
               <p className="mt-3 text-sm text-muted-foreground">
-                Usamos tu correo y nombre para crear la cuenta y tus intereses para formar grupos.
-                Consulta el{" "}
+                {t(
+                  "Usamos tu correo y nombre para crear la cuenta y tus intereses para formar grupos. Consulta el",
+                )}{" "}
                 <Link className="underline" to="/privacidad">
-                  borrador de privacidad
+                  {t("borrador de privacidad")}
                 </Link>{" "}
-                y las{" "}
+                {t("y las")}{" "}
                 <Link className="underline" to="/normas">
-                  normas de convivencia
+                  {t("normas de convivencia")}
                 </Link>
-                . La información del responsable está pendiente de completar antes de abrir la beta
-                al público.
+                {t(
+                  ". La información del responsable está pendiente de completar antes de abrir la beta al público.",
+                )}
               </p>
             )}
             <p className="mt-2 text-muted-foreground">
               {mode === "signup"
-                ? "Crea tu cuenta y empieza a encontrar tu gente."
-                : "Entra para ver tus grupos."}
+                ? t("Crea tu cuenta y empieza a encontrar tu gente.")
+                : t("Entra para ver tus grupos.")}
             </p>
 
             {import.meta.env["VITE_GOOGLE_AUTH_ENABLED"] === "true" && (
               <>
                 <div className="mt-6 grid gap-3">
                   <Button variant="outline" size="lg" onClick={oauth} disabled={loading}>
-                    <GoogleIcon /> Continuar con Google
+                    <GoogleIcon />
+                    {t(" Continuar con Google")}
                   </Button>
                 </div>
 
                 <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  <span className="h-0.5 flex-1 bg-ink/15" /> o con email{" "}
                   <span className="h-0.5 flex-1 bg-ink/15" />
+                  {t(" o con email")} <span className="h-0.5 flex-1 bg-ink/15" />
                 </div>
               </>
             )}
@@ -179,19 +185,19 @@ function AuthPage() {
             <form onSubmit={onSubmit} className="grid gap-4">
               {mode === "signup" && (
                 <div className="grid gap-1.5">
-                  <Label htmlFor="name">Tu nombre</Label>
+                  <Label htmlFor="name">{t("Tu nombre")}</Label>
                   <Input
                     id="name"
                     required
                     maxLength={40}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Lucía"
+                    placeholder={t("Lucía")}
                   />
                 </div>
               )}
               <div className="grid gap-1.5">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t("Email")}</Label>
                 <Input
                   id="email"
                   type="email"
@@ -202,7 +208,7 @@ function AuthPage() {
                 />
               </div>
               <div className="grid gap-1.5">
-                <Label htmlFor="password">Contraseña</Label>
+                <Label htmlFor="password">{t("Contraseña")}</Label>
                 <Input
                   id="password"
                   type="password"
@@ -213,23 +219,23 @@ function AuthPage() {
                 />
               </div>
               <Button type="submit" size="lg" disabled={loading}>
-                {loading ? "Un momento…" : mode === "signup" ? "Crear cuenta" : "Entrar"}
+                {loading ? t("Un momento…") : mode === "signup" ? t("Crear cuenta") : t("Entrar")}
               </Button>
             </form>
 
             {mode === "signin" && (
               <Link to="/recuperar" className="mt-4 inline-block text-sm font-semibold underline">
-                He olvidado mi contraseña
+                {t("He olvidado mi contraseña")}
               </Link>
             )}
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              {mode === "signup" ? "¿Ya tienes cuenta?" : "¿Aún no tienes cuenta?"}{" "}
+              {mode === "signup" ? t("¿Ya tienes cuenta?") : t("¿Aún no tienes cuenta?")}{" "}
               <button
                 type="button"
                 className="font-semibold text-primary underline-offset-4 hover:underline"
                 onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
               >
-                {mode === "signup" ? "Entra" : "Regístrate"}
+                {mode === "signup" ? t("Entra") : t("Regístrate")}
               </button>
             </p>
           </>
@@ -238,8 +244,8 @@ function AuthPage() {
     </div>
   );
 }
-
 function GoogleIcon() {
+  useLanguage();
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path

@@ -1,3 +1,5 @@
+import { topicText, getLanguage } from "@/i18n";
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -6,22 +8,23 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Interest } from "@/lib/queries";
 import { progressLabel } from "@/lib/groups";
-
 type Props = {
   userId: string;
   interests: Interest[];
-  reactions: { interest_id: string; reaction: string }[];
-  groups: { id: string; interest_id: string }[];
+  reactions: {
+    interest_id: string;
+    reaction: string;
+  }[];
+  groups: {
+    id: string;
+    interest_id: string;
+  }[];
   counts: Record<string, number>;
   members: Record<string, number>;
   children?: React.ReactNode;
 };
 export function normalizeSearch(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("es")
-    .trim();
+  return value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLocaleLowerCase("es").trim();
 }
 export function InterestSearch({
   userId,
@@ -32,6 +35,7 @@ export function InterestSearch({
   members,
   children,
 }: Props) {
+  const language = useLanguage();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("all");
@@ -50,7 +54,16 @@ export function InterestSearch({
   const filtered = useMemo(() => {
     const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
     return interests.filter((i) => {
-      const text = normalizeSearch(`${i.name} ${i.description} ${i.category}`);
+      const text = normalizeSearch(
+        [
+          i.name,
+          i.description,
+          i.category,
+          topicText(i, "name"),
+          topicText(i, "description"),
+          t(i.category),
+        ].join(" "),
+      );
       return (
         terms.every((t) => text.includes(t)) &&
         (!category || i.category === category) &&
@@ -59,7 +72,7 @@ export function InterestSearch({
           (reaction === "unseen" ? !reacted.has(i.id) : reacted.get(i.id) === reaction))
       );
     });
-  }, [interests, query, category, status, reaction, byInterest, reacted]);
+  }, [interests, query, category, status, reaction, byInterest, reacted, language]);
   const hasFilters = !!query.trim() || !!category || status !== "all" || reaction !== "all";
   const showList = list || hasFilters;
   const change = () => setLimit(24);
@@ -72,17 +85,17 @@ export function InterestSearch({
   }
   return (
     <>
-      <section aria-label="Buscar y filtrar temas" className="sticker mb-6 p-4 sm:p-5">
-        <h2 className="font-bold text-xl">Encuentra tu tema</h2>
+      <section aria-label={t("Buscar y filtrar temas")} className="sticker mb-6 p-4 sm:p-5">
+        <h2 className="font-bold text-xl">{t("Encuentra tu tema")}</h2>
         <label htmlFor="topic-search" className="mt-3 block text-sm font-semibold">
-          Buscar por nombre, descripción o categoría
+          {t("Buscar por nombre, descripción o categoría")}
         </label>
         <div className="relative mt-2">
           <Search aria-hidden className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
           <Input
             id="topic-search"
             type="search"
-            placeholder="Por ejemplo: fotografía, ajedrez…"
+            placeholder={t("Por ejemplo: fotografía, ajedrez…")}
             className="pl-9"
             value={query}
             maxLength={160}
@@ -94,7 +107,7 @@ export function InterestSearch({
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <label className="grid gap-1 text-sm font-semibold">
-            Categoría
+            {t("Categoría")}
             <select
               className="min-w-0 rounded-xl border bg-background p-2 font-normal"
               value={category}
@@ -103,16 +116,16 @@ export function InterestSearch({
                 change();
               }}
             >
-              <option value="">Todas las categorías</option>
+              <option value="">{t("Todas las categorías")}</option>
               {categories.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {t(c)}
                 </option>
               ))}
             </select>
           </label>
           <label className="grid gap-1 text-sm font-semibold">
-            Estado del grupo
+            {t("Estado del grupo")}
             <select
               className="min-w-0 rounded-xl border bg-background p-2 font-normal"
               value={status}
@@ -121,13 +134,13 @@ export function InterestSearch({
                 change();
               }}
             >
-              <option value="all">Todos los estados</option>
-              <option value="active">Grupo activo</option>
-              <option value="forming">En formación</option>
+              <option value="all">{t("Todos los estados")}</option>
+              <option value="active">{t("Grupo activo")}</option>
+              <option value="forming">{t("En formación")}</option>
             </select>
           </label>
           <label className="grid gap-1 text-sm font-semibold">
-            Mi selección
+            {t("Mi selección")}
             <select
               className="min-w-0 rounded-xl border bg-background p-2 font-normal"
               value={reaction}
@@ -136,10 +149,10 @@ export function InterestSearch({
                 change();
               }}
             >
-              <option value="all">Todos los temas</option>
-              <option value="unseen">Sin ver</option>
-              <option value="like">Me interesan</option>
-              <option value="pass">Pasados</option>
+              <option value="all">{t("Todos los temas")}</option>
+              <option value="unseen">{t("Sin ver")}</option>
+              <option value="like">{t("Me interesan")}</option>
+              <option value="pass">{t("Pasados")}</option>
             </select>
           </label>
         </div>
@@ -150,7 +163,7 @@ export function InterestSearch({
             onClick={() => setList(true)}
             aria-pressed={showList}
           >
-            Ver lista de temas
+            {t("Ver lista de temas")}
           </Button>
           <Button
             variant={!showList ? "default" : "outline"}
@@ -161,7 +174,7 @@ export function InterestSearch({
             }}
             aria-pressed={!showList}
           >
-            Volver a tarjetas
+            {t("Volver a tarjetas")}
           </Button>
           {hasFilters && (
             <Button
@@ -172,26 +185,29 @@ export function InterestSearch({
                 setList(true);
               }}
             >
-              Limpiar filtros
+              {t("Limpiar filtros")}
             </Button>
           )}
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
-          Busca también entre los temas que ya viste. Abre uno para consultar sus detalles y decidir
-          si te interesa.
+          {t(
+            "Busca también entre los temas que ya viste. Abre uno para consultar sus detalles y decidir si te interesa.",
+          )}
         </p>
       </section>
       {showList ? (
-        <section aria-label="Resultados de temas">
+        <section aria-label={t("Resultados de temas")}>
           <p role="status" className="mb-4 text-sm font-semibold">
-            {filtered.length} {filtered.length === 1 ? "tema encontrado" : "temas encontrados"}
+            {filtered.length}{" "}
+            {filtered.length === 1 ? t("tema encontrado") : t("temas encontrados")}
           </p>
           {filtered.length === 0 ? (
             <div className="sticker p-6">
-              <h3 className="font-bold">No hay temas con esos filtros</h3>
+              <h3 className="font-bold">{t("No hay temas con esos filtros")}</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Prueba otra palabra o amplía la selección. También puedes crear tu propio grupo
-                desde el botón de arriba.
+                {t(
+                  "Prueba otra palabra o amplía la selección. También puedes crear tu propio grupo desde el botón de arriba.",
+                )}
               </p>
               <Button
                 className="mt-4"
@@ -201,7 +217,7 @@ export function InterestSearch({
                   setList(true);
                 }}
               >
-                Mostrar todos los temas
+                {t("Mostrar todos los temas")}
               </Button>
             </div>
           ) : (
@@ -212,35 +228,35 @@ export function InterestSearch({
                   return (
                     <li key={i.id} className="sticker flex min-w-0 flex-col p-5">
                       <p className="text-xs font-bold uppercase text-muted-foreground">
-                        {i.category}
+                        {t(i.category)}
                       </p>
                       <h3 className="mt-2 break-words text-xl font-bold">
                         <span aria-hidden>{i.emoji} </span>
-                        {i.name}
+                        {topicText(i, "name")}
                       </h3>
                       {group && <GroupCreator groupId={group.id} userId={userId} />}
                       <p className="mt-2 break-words text-sm text-muted-foreground">
-                        {i.description}
+                        {topicText(i, "description")}
                       </p>
                       <p className="mt-4 text-sm font-semibold">
                         {group
-                          ? `Grupo activo · ${members[group.id] ?? 0} miembros`
-                          : `En formación · ${progressLabel(counts[i.id] ?? 0)}`}
+                          ? t("Grupo activo · {0} miembros", members[group.id] ?? 0)
+                          : t("En formación · {0}", progressLabel(counts[i.id] ?? 0))}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {reacted.get(i.id) === "like"
-                          ? "✓ Te interesa"
+                          ? t("✓ Te interesa")
                           : reacted.get(i.id) === "pass"
-                            ? "Lo pasaste anteriormente"
-                            : "Aún sin decidir"}
+                            ? t("Lo pasaste anteriormente")
+                            : t("Aún sin decidir")}
                       </p>
                       <Button asChild variant="outline" className="mt-4 w-fit">
                         <Link
                           to="/intereses/$interestId"
                           params={{ interestId: i.id }}
-                          aria-label={`Ver tema ${i.name}`}
+                          aria-label={t("Ver tema {0}", topicText(i, "name"))}
                         >
-                          Ver tema
+                          {t("Ver tema")}
                         </Link>
                       </Button>
                     </li>
@@ -249,7 +265,9 @@ export function InterestSearch({
               </ul>
               {limit < filtered.length && (
                 <Button variant="outline" className="mt-5" onClick={() => setLimit((n) => n + 24)}>
-                  Mostrar más temas ({filtered.length - limit} restantes)
+                  {t("Mostrar más temas (")}
+                  {filtered.length - limit}
+                  {t(" restantes)")}
                 </Button>
               )}
             </>

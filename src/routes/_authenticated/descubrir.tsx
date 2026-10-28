@@ -1,3 +1,5 @@
+import { topicText } from "@/i18n";
+import { t, useLanguage } from "@/i18n";
 import { GroupCreator } from "@/components/GroupCreator";
 import { InterestSearch } from "@/components/InterestSearch";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -21,14 +23,20 @@ import {
   reactToInterest,
   type Interest,
 } from "@/lib/queries";
-
 export const Route = createFileRoute("/_authenticated/descubrir")({
   head: () => ({
     meta: [
-      { title: "Descubrir intereses — afín" },
-      { name: "description", content: "Di sí o no a cada tema y deja que afín forme tus grupos." },
-      { property: "og:title", content: "Descubrir intereses — afín" },
-      { property: "og:description", content: "Desliza temas y encuentra tu gente." },
+      {
+        get title() {
+          return t("Descubrir intereses — afín");
+        },
+      },
+      {
+        name: "description",
+        content: t("Di sí o no a cada tema y deja que afín forme tus grupos."),
+      },
+      { property: "og:title", content: t("Descubrir intereses — afín") },
+      { property: "og:description", content: t("Desliza temas y encuentra tu gente.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -45,8 +53,8 @@ export const Route = createFileRoute("/_authenticated/descubrir")({
   },
   component: Discover,
 });
-
 function Discover() {
+  useLanguage();
   const { user } = Route.useRouteContext();
   const qc = useQueryClient();
   const navigate = useNavigate();
@@ -56,7 +64,6 @@ function Discover() {
   const { data: groups } = useSuspenseQuery(groupsQuery);
   const { data: memberCounts } = useSuspenseQuery(memberCountsQuery);
   const [busy, setBusy] = useState(false);
-
   const reacted = useMemo(() => new Set(reactions.map((r) => r.interest_id)), [reactions]);
   const likedCount = reactions.filter((r) => r.reaction === "like").length;
   const passedCount = reactions.length - likedCount;
@@ -64,7 +71,6 @@ function Discover() {
   const deck = useMemo(() => interests.filter((i) => !reacted.has(i.id)), [interests, reacted]);
   const current = deck[0];
   const next = deck[1];
-
   const react = useCallback(
     async (interest: Interest, reaction: "like" | "pass") => {
       if (busy) return;
@@ -81,14 +87,16 @@ function Discover() {
           if (g) {
             toast.success(
               hadGroup
-                ? `Te has unido a ${interest.emoji} ${g.name}`
-                : `¡Nace el grupo ${interest.emoji} ${g.name}!`,
+                ? t("Te has unido a {0} {1}", interest.emoji, g.name)
+                : t("¡Nace el grupo {0} {1}!", interest.emoji, g.name),
               {
                 description: hadGroup
-                  ? "Ya puedes saludar en el chat."
-                  : "Habéis coincidido suficientes personas. Entra a presentarte.",
+                  ? t("Ya puedes saludar en el chat.")
+                  : t("Habéis coincidido suficientes personas. Entra a presentarte."),
                 action: {
-                  label: "Ir al grupo",
+                  get label() {
+                    return t("Ir al grupo");
+                  },
                   onClick: () => navigate({ to: "/grupos/$groupId", params: { groupId: g.id } }),
                 },
               },
@@ -106,14 +114,13 @@ function Discover() {
           qc.invalidateQueries({ queryKey: ["my-memberships", user.id] }),
         ]);
       } catch (error) {
-        toast.error(reactionErrorMessage(error, "No se pudo guardar. Inténtalo de nuevo."));
+        toast.error(reactionErrorMessage(error, t("No se pudo guardar. Inténtalo de nuevo.")));
       } finally {
         setBusy(false);
       }
     },
     [busy, groupByInterest, qc, user.id, navigate],
   );
-
   async function resetPasses() {
     setBusy(true);
     try {
@@ -125,23 +132,23 @@ function Discover() {
       if (error) throw error;
       await qc.invalidateQueries({ queryKey: ["my-reactions", user.id] });
     } catch {
-      toast.error("No se pudieron recuperar los temas. Inténtalo de nuevo.");
+      toast.error(t("No se pudieron recuperar los temas. Inténtalo de nuevo."));
     } finally {
       setBusy(false);
     }
   }
-
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
       <section>
         <div className="mb-4 sm:mb-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-3xl font-extrabold sm:text-5xl">¿Te interesa?</h1>
+            <h1 className="text-3xl font-extrabold sm:text-5xl">{t("¿Te interesa?")}</h1>
             <CreateGroupButton userId={user.id} />
           </div>
           <p className="mt-1 text-sm text-muted-foreground sm:mt-2 sm:text-base">
-            Desliza o pulsa. Los temas sin grupo se convierten en uno al coincidir 3 personas.
-            También puedes crear el tuyo.
+            {t(
+              "Desliza o pulsa. Los temas sin grupo se convierten en uno al coincidir 3 personas. También puedes crear el tuyo.",
+            )}
           </p>
         </div>
 
@@ -177,18 +184,19 @@ function Discover() {
                 <Button
                   variant="outline"
                   size="icon-xl"
-                  aria-label="Pasar"
+                  aria-label={t("Pasar")}
                   disabled={busy}
                   onClick={() => react(current, "pass")}
                 >
                   <X />
                 </Button>
                 <span className="text-sm font-semibold text-muted-foreground">
-                  {deck.length} por ver
+                  {deck.length}
+                  {t(" por ver")}
                 </span>
                 <Button
                   size="icon-xl"
-                  aria-label="Me interesa"
+                  aria-label={t("Me interesa")}
                   disabled={busy}
                   onClick={() => react(current, "like")}
                 >
@@ -196,25 +204,29 @@ function Discover() {
                 </Button>
               </div>
               <p className="mt-4 hidden text-center text-xs text-muted-foreground sm:block">
-                Atajos: ← pasar · → me interesa
+                {t("Atajos: ← pasar · → me interesa")}
               </p>
             </div>
           ) : (
             <div className="sticker mx-auto max-w-md p-8 text-center">
               <p className="text-5xl">🎉</p>
-              <h2 className="mt-4 text-2xl font-bold">Has visto todos los temas</h2>
+              <h2 className="mt-4 text-2xl font-bold">{t("Has visto todos los temas")}</h2>
               <p className="mt-2 text-muted-foreground">
-                Consulta tus grupos para ver cuáles se han formado.
+                {t("Consulta tus grupos para ver cuáles se han formado.")}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Button asChild>
                   <Link to="/grupos">
-                    <Users /> Ver mis grupos
+                    <Users />
+                    {t(" Ver mis grupos")}
                   </Link>
                 </Button>
                 {passedCount > 0 && (
                   <Button variant="outline" onClick={resetPasses} disabled={busy}>
-                    <RotateCcw /> Repasar los {passedCount} que pasé
+                    <RotateCcw />
+                    {t(" Repasar los ")}
+                    {passedCount}
+                    {t(" que pasé")}
                   </Button>
                 )}
               </div>
@@ -228,24 +240,24 @@ function Discover() {
         <GroupAllowance userId={user.id} />
         <div className="sticker p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            Tu actividad
+            {t("Tu actividad")}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <Stat
               value={likedCount}
-              label="me interesan"
+              label={t("me interesan")}
               tone="bg-primary text-primary-foreground"
             />
             <Stat
               value={passedCount}
-              label="pasados"
+              label={t("pasados")}
               tone="bg-secondary text-secondary-foreground"
             />
           </div>
         </div>
         <div className="sticker p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            Grupos activos
+            {t("Grupos activos")}
           </p>
           <ul className="mt-3 grid gap-2">
             {groups.slice(0, 6).map((g) => {
@@ -264,7 +276,7 @@ function Discover() {
             })}
             {groups.length === 0 && (
               <li className="text-sm text-muted-foreground">
-                Todavía ninguno. ¡Sé de las primeras personas!
+                {t("Todavía ninguno. ¡Sé de las primeras personas!")}
               </li>
             )}
           </ul>
@@ -273,8 +285,8 @@ function Discover() {
     </div>
   );
 }
-
 function Stat({ value, label, tone }: { value: number; label: string; tone: string }) {
+  useLanguage();
   return (
     <div className={`rounded-xl border-2 border-ink p-3 ${tone}`}>
       <p className="font-display text-3xl font-extrabold">{value}</p>
@@ -282,7 +294,6 @@ function Stat({ value, label, tone }: { value: number; label: string; tone: stri
     </div>
   );
 }
-
 function SwipeCard({
   userId,
   interest,
@@ -295,15 +306,19 @@ function SwipeCard({
   userId: string;
   interest: Interest;
   likes: number;
-  group?: { id: string } | undefined;
+  group?:
+    | {
+        id: string;
+      }
+    | undefined;
   members: number;
   onDecide: (r: "like" | "pass") => void;
   disabled: boolean;
 }) {
+  useLanguage();
   const [dx, setDx] = useState(0);
   const start = useRef<number | null>(null);
   const progress = groupProgress(likes);
-
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (disabled || e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -320,7 +335,6 @@ function SwipeCard({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onDecide, disabled]);
-
   function end() {
     if (start.current === null) return;
     start.current = null;
@@ -328,7 +342,6 @@ function SwipeCard({
     else if (dx < -110) onDecide("pass");
     setDx(0);
   }
-
   return (
     <div
       className="sticker-lg absolute inset-0 flex cursor-grab touch-none select-none flex-col p-5 active:cursor-grabbing animate-pop-in sm:p-7"
@@ -352,35 +365,38 @@ function SwipeCard({
     >
       {dx > 40 && (
         <span className="absolute right-6 top-6 rotate-12 rounded-lg border-2 border-ink bg-primary px-3 py-1 font-display font-extrabold text-primary-foreground">
-          ME INTERESA
+          {t("ME INTERESA")}
         </span>
       )}
       {dx < -40 && (
         <span className="absolute left-6 top-6 -rotate-12 rounded-lg border-2 border-ink bg-secondary px-3 py-1 font-display font-extrabold">
-          PASO
+          {t("PASO")}
         </span>
       )}
       <span className="w-fit rounded-full border-2 border-ink bg-accent px-3 py-0.5 text-xs font-bold uppercase tracking-wider">
-        {interest.category}
+        {t(interest.category)}
       </span>
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <span className="text-7xl drop-shadow-sm sm:text-8xl">{interest.emoji}</span>
-        <h2 className="mt-3 text-3xl font-extrabold sm:mt-5 sm:text-4xl">{interest.name}</h2>
+        <h2 className="mt-3 text-3xl font-extrabold sm:mt-5 sm:text-4xl">
+          {topicText(interest, "name")}
+        </h2>
         {group && <GroupCreator groupId={group.id} userId={userId} />}
         <p className="mt-2 max-w-xs text-sm text-muted-foreground sm:mt-3 sm:text-base">
-          {interest.description}
+          {topicText(interest, "description")}
         </p>
       </div>
       <div className="rounded-xl border-2 border-ink bg-muted p-3">
         {group ? (
           <p className="text-sm font-semibold">
-            🟢 Grupo activo · {members} {members === 1 ? "miembro" : "miembros"}
+            {t("\uD83D\uDFE2 Grupo activo · ")}
+            {members} {members === 1 ? t("miembro") : t("miembros")}
           </p>
         ) : (
           <>
             <div className="flex items-center justify-between text-sm font-semibold">
               <span>
-                {likes} {likes === 1 ? "persona interesada" : "personas interesadas"}
+                {likes} {likes === 1 ? t("persona interesada") : t("personas interesadas")}
               </span>
             </div>
             <div className="mt-2 h-2.5 overflow-hidden rounded-full border-2 border-ink bg-card">
