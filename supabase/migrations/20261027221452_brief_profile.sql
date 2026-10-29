@@ -1,0 +1,5 @@
+-- Optional, explicitly chosen introduction; existing owner/co-member RLS remains unchanged.
+ALTER TABLE public.profiles
+ ADD COLUMN looking_for text[] NOT NULL DEFAULT '{}' CHECK (cardinality(looking_for) <= 8 AND array_position(looking_for,NULL) IS NULL AND looking_for <@ ARRAY['Conocer gente','Hacer planes','Compartir aficiones','Aprender en compañía','Practicar deporte','Conversar']::text[]),
+ ADD COLUMN interest_tags text[] NOT NULL DEFAULT '{}' CHECK (cardinality(interest_tags) <= 8 AND array_position(interest_tags,NULL) IS NULL AND interest_tags <@ ARRAY['Fotografía','Ajedrez','Lectura','Cine y series','Música','Senderismo','Deporte','Cocina','Viajes','Arte','Tecnología','Videojuegos','Juegos de mesa','Idiomas','Baile','Naturaleza','Manualidades','Voluntariado']::text[]),
+ ADD COLUMN availability text[] NOT NULL DEFAULT '{}' CHECK (cardinality(availability) <= 8 AND array_position(availability,NULL) IS NULL AND availability <@ ARRAY['Entre semana · mañanas','Entre semana · tardes','Entre semana · noches','Fines de semana · mañanas','Fines de semana · tardes','Fines de semana · noches','Horario flexible']::text[]);

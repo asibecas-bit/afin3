@@ -18,3 +18,4 @@ describe("group formation threshold", () => {
     expect(progressLabel(1)).toBe("Faltan 2 personas para formar el grupo");
   });
 });
+

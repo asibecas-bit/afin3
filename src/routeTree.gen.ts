@@ -12,9 +12,23 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ConfirmarRouteImport } from './routes/confirmar'
+import { Route as CuentaEliminadaRouteImport } from './routes/cuenta-eliminada'
+import { Route as NormasRouteImport } from './routes/normas'
+import { Route as PlanesRouteImport } from './routes/planes'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as RestablecerRouteImport } from './routes/restablecer'
+import { Route as AuthenticatedAdministracionRouteImport } from './routes/_authenticated/administracion'
+import { Route as AuthenticatedCuentaRouteImport } from './routes/_authenticated/cuenta'
 import { Route as AuthenticatedDescubrirRouteImport } from './routes/_authenticated/descubrir'
+import { Route as AuthenticatedInvitacionRouteImport } from './routes/_authenticated/invitacion'
+import { Route as AuthenticatedModeracionRouteImport } from './routes/_authenticated/moderacion'
+import { Route as AuthenticatedNotificacionesRouteImport } from './routes/_authenticated/notificaciones'
+import { Route as AuthenticatedSeguridadRouteImport } from './routes/_authenticated/seguridad'
 import { Route as AuthenticatedGruposIndexRouteImport } from './routes/_authenticated/grupos.index'
 import { Route as AuthenticatedGruposGroupIdRouteImport } from './routes/_authenticated/grupos.$groupId'
+import { Route as AuthenticatedInteresesInterestIdRouteImport } from './routes/_authenticated/intereses.$interestId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,9 +44,76 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfirmarRoute = ConfirmarRouteImport.update({
+  id: '/confirmar',
+  path: '/confirmar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuentaEliminadaRoute = CuentaEliminadaRouteImport.update({
+  id: '/cuenta-eliminada',
+  path: '/cuenta-eliminada',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NormasRoute = NormasRouteImport.update({
+  id: '/normas',
+  path: '/normas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanesRoute = PlanesRouteImport.update({
+  id: '/planes',
+  path: '/planes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestablecerRoute = RestablecerRouteImport.update({
+  id: '/restablecer',
+  path: '/restablecer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdministracionRoute =
+  AuthenticatedAdministracionRouteImport.update({
+    id: '/administracion',
+    path: '/administracion',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCuentaRoute = AuthenticatedCuentaRouteImport.update({
+  id: '/cuenta',
+  path: '/cuenta',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDescubrirRoute = AuthenticatedDescubrirRouteImport.update({
   id: '/descubrir',
   path: '/descubrir',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInvitacionRoute = AuthenticatedInvitacionRouteImport.update({
+  id: '/invitacion',
+  path: '/invitacion',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedModeracionRoute = AuthenticatedModeracionRouteImport.update({
+  id: '/moderacion',
+  path: '/moderacion',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNotificacionesRoute =
+  AuthenticatedNotificacionesRouteImport.update({
+    id: '/notificaciones',
+    path: '/notificaciones',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSeguridadRoute = AuthenticatedSeguridadRouteImport.update({
+  id: '/seguridad',
+  path: '/seguridad',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedGruposIndexRoute =
@@ -47,19 +128,53 @@ const AuthenticatedGruposGroupIdRoute =
     path: '/grupos/$groupId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedInteresesInterestIdRoute =
+  AuthenticatedInteresesInterestIdRouteImport.update({
+    id: '/intereses/$interestId',
+    path: '/intereses/$interestId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/confirmar': typeof ConfirmarRoute
+  '/cuenta-eliminada': typeof CuentaEliminadaRoute
+  '/normas': typeof NormasRoute
+  '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/recuperar': typeof RecuperarRoute
+  '/restablecer': typeof RestablecerRoute
+  '/administracion': typeof AuthenticatedAdministracionRoute
+  '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
+  '/invitacion': typeof AuthenticatedInvitacionRoute
+  '/moderacion': typeof AuthenticatedModeracionRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
+  '/seguridad': typeof AuthenticatedSeguridadRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos/': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/confirmar': typeof ConfirmarRoute
+  '/cuenta-eliminada': typeof CuentaEliminadaRoute
+  '/normas': typeof NormasRoute
+  '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/recuperar': typeof RecuperarRoute
+  '/restablecer': typeof RestablecerRoute
+  '/administracion': typeof AuthenticatedAdministracionRoute
+  '/cuenta': typeof AuthenticatedCuentaRoute
   '/descubrir': typeof AuthenticatedDescubrirRoute
+  '/invitacion': typeof AuthenticatedInvitacionRoute
+  '/moderacion': typeof AuthenticatedModeracionRoute
+  '/notificaciones': typeof AuthenticatedNotificacionesRoute
+  '/seguridad': typeof AuthenticatedSeguridadRoute
   '/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/grupos': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRoutesById {
@@ -67,22 +182,88 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/confirmar': typeof ConfirmarRoute
+  '/cuenta-eliminada': typeof CuentaEliminadaRoute
+  '/normas': typeof NormasRoute
+  '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/recuperar': typeof RecuperarRoute
+  '/restablecer': typeof RestablecerRoute
+  '/_authenticated/administracion': typeof AuthenticatedAdministracionRoute
+  '/_authenticated/cuenta': typeof AuthenticatedCuentaRoute
   '/_authenticated/descubrir': typeof AuthenticatedDescubrirRoute
+  '/_authenticated/invitacion': typeof AuthenticatedInvitacionRoute
+  '/_authenticated/moderacion': typeof AuthenticatedModeracionRoute
+  '/_authenticated/notificaciones': typeof AuthenticatedNotificacionesRoute
+  '/_authenticated/seguridad': typeof AuthenticatedSeguridadRoute
   '/_authenticated/grupos/$groupId': typeof AuthenticatedGruposGroupIdRoute
+  '/_authenticated/intereses/$interestId': typeof AuthenticatedInteresesInterestIdRoute
   '/_authenticated/grupos/': typeof AuthenticatedGruposIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/descubrir' | '/grupos/$groupId' | '/grupos/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/confirmar'
+    | '/cuenta-eliminada'
+    | '/normas'
+    | '/planes'
+    | '/privacidad'
+    | '/recuperar'
+    | '/restablecer'
+    | '/administracion'
+    | '/cuenta'
+    | '/descubrir'
+    | '/invitacion'
+    | '/moderacion'
+    | '/notificaciones'
+    | '/seguridad'
+    | '/grupos/$groupId'
+    | '/intereses/$interestId'
+    | '/grupos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/descubrir' | '/grupos/$groupId' | '/grupos'
+  to:
+    | '/'
+    | '/auth'
+    | '/confirmar'
+    | '/cuenta-eliminada'
+    | '/normas'
+    | '/planes'
+    | '/privacidad'
+    | '/recuperar'
+    | '/restablecer'
+    | '/administracion'
+    | '/cuenta'
+    | '/descubrir'
+    | '/invitacion'
+    | '/moderacion'
+    | '/notificaciones'
+    | '/seguridad'
+    | '/grupos/$groupId'
+    | '/intereses/$interestId'
+    | '/grupos'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/confirmar'
+    | '/cuenta-eliminada'
+    | '/normas'
+    | '/planes'
+    | '/privacidad'
+    | '/recuperar'
+    | '/restablecer'
+    | '/_authenticated/administracion'
+    | '/_authenticated/cuenta'
     | '/_authenticated/descubrir'
+    | '/_authenticated/invitacion'
+    | '/_authenticated/moderacion'
+    | '/_authenticated/notificaciones'
+    | '/_authenticated/seguridad'
     | '/_authenticated/grupos/$groupId'
+    | '/_authenticated/intereses/$interestId'
     | '/_authenticated/grupos/'
   fileRoutesById: FileRoutesById
 }
@@ -90,6 +271,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ConfirmarRoute: typeof ConfirmarRoute
+  CuentaEliminadaRoute: typeof CuentaEliminadaRoute
+  NormasRoute: typeof NormasRoute
+  PlanesRoute: typeof PlanesRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  RecuperarRoute: typeof RecuperarRoute
+  RestablecerRoute: typeof RestablecerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -115,11 +303,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/confirmar': {
+      id: '/confirmar'
+      path: '/confirmar'
+      fullPath: '/confirmar'
+      preLoaderRoute: typeof ConfirmarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cuenta-eliminada': {
+      id: '/cuenta-eliminada'
+      path: '/cuenta-eliminada'
+      fullPath: '/cuenta-eliminada'
+      preLoaderRoute: typeof CuentaEliminadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/normas': {
+      id: '/normas'
+      path: '/normas'
+      fullPath: '/normas'
+      preLoaderRoute: typeof NormasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planes': {
+      id: '/planes'
+      path: '/planes'
+      fullPath: '/planes'
+      preLoaderRoute: typeof PlanesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restablecer': {
+      id: '/restablecer'
+      path: '/restablecer'
+      fullPath: '/restablecer'
+      preLoaderRoute: typeof RestablecerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/administracion': {
+      id: '/_authenticated/administracion'
+      path: '/administracion'
+      fullPath: '/administracion'
+      preLoaderRoute: typeof AuthenticatedAdministracionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/cuenta': {
+      id: '/_authenticated/cuenta'
+      path: '/cuenta'
+      fullPath: '/cuenta'
+      preLoaderRoute: typeof AuthenticatedCuentaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/descubrir': {
       id: '/_authenticated/descubrir'
       path: '/descubrir'
       fullPath: '/descubrir'
       preLoaderRoute: typeof AuthenticatedDescubrirRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/invitacion': {
+      id: '/_authenticated/invitacion'
+      path: '/invitacion'
+      fullPath: '/invitacion'
+      preLoaderRoute: typeof AuthenticatedInvitacionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/moderacion': {
+      id: '/_authenticated/moderacion'
+      path: '/moderacion'
+      fullPath: '/moderacion'
+      preLoaderRoute: typeof AuthenticatedModeracionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notificaciones': {
+      id: '/_authenticated/notificaciones'
+      path: '/notificaciones'
+      fullPath: '/notificaciones'
+      preLoaderRoute: typeof AuthenticatedNotificacionesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/seguridad': {
+      id: '/_authenticated/seguridad'
+      path: '/seguridad'
+      fullPath: '/seguridad'
+      preLoaderRoute: typeof AuthenticatedSeguridadRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/grupos/': {
@@ -136,18 +415,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGruposGroupIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/intereses/$interestId': {
+      id: '/_authenticated/intereses/$interestId'
+      path: '/intereses/$interestId'
+      fullPath: '/intereses/$interestId'
+      preLoaderRoute: typeof AuthenticatedInteresesInterestIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdministracionRoute: typeof AuthenticatedAdministracionRoute
+  AuthenticatedCuentaRoute: typeof AuthenticatedCuentaRoute
   AuthenticatedDescubrirRoute: typeof AuthenticatedDescubrirRoute
+  AuthenticatedInvitacionRoute: typeof AuthenticatedInvitacionRoute
+  AuthenticatedModeracionRoute: typeof AuthenticatedModeracionRoute
+  AuthenticatedNotificacionesRoute: typeof AuthenticatedNotificacionesRoute
+  AuthenticatedSeguridadRoute: typeof AuthenticatedSeguridadRoute
   AuthenticatedGruposGroupIdRoute: typeof AuthenticatedGruposGroupIdRoute
+  AuthenticatedInteresesInterestIdRoute: typeof AuthenticatedInteresesInterestIdRoute
   AuthenticatedGruposIndexRoute: typeof AuthenticatedGruposIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdministracionRoute: AuthenticatedAdministracionRoute,
+  AuthenticatedCuentaRoute: AuthenticatedCuentaRoute,
   AuthenticatedDescubrirRoute: AuthenticatedDescubrirRoute,
+  AuthenticatedInvitacionRoute: AuthenticatedInvitacionRoute,
+  AuthenticatedModeracionRoute: AuthenticatedModeracionRoute,
+  AuthenticatedNotificacionesRoute: AuthenticatedNotificacionesRoute,
+  AuthenticatedSeguridadRoute: AuthenticatedSeguridadRoute,
   AuthenticatedGruposGroupIdRoute: AuthenticatedGruposGroupIdRoute,
+  AuthenticatedInteresesInterestIdRoute: AuthenticatedInteresesInterestIdRoute,
   AuthenticatedGruposIndexRoute: AuthenticatedGruposIndexRoute,
 }
 
@@ -158,6 +458,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ConfirmarRoute: ConfirmarRoute,
+  CuentaEliminadaRoute: CuentaEliminadaRoute,
+  NormasRoute: NormasRoute,
+  PlanesRoute: PlanesRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  RecuperarRoute: RecuperarRoute,
+  RestablecerRoute: RestablecerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

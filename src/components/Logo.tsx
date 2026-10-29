@@ -1,12 +1,13 @@
+import logoImg from "@/assets/afin3-logo-photo.webp";
+
 export function Logo() {
   return (
-    <span className="inline-flex items-center gap-2">
-      <span className="relative inline-flex size-9 items-center justify-center">
-        <span className="absolute left-0 top-1 size-5 rounded-full border-2 border-ink bg-primary" />
-        <span className="absolute right-0 top-1 size-5 rounded-full border-2 border-ink bg-accent" />
-        <span className="absolute bottom-0 left-2 size-5 rounded-full border-2 border-ink bg-sage" />
-      </span>
-      <span className="font-display text-2xl font-extrabold tracking-tight">afín</span>
-    </span>
+    <img
+      src={logoImg}
+      alt="afin3"
+      width={2170}
+      height={725}
+      className="block h-auto w-[88px] shrink-0 sm:w-32"
+    />
   );
 }
