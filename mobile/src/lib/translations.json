@@ -1,0 +1,250 @@
+{
+  "Invitación": {
+    "ca": "Invitació",
+    "en": "Invitation"
+  },
+  "No se pudo guardar": {
+    "ca": "No s’ha pogut desar",
+    "en": "Could not save"
+  },
+  "Reintentar limpieza de la foto anterior": {
+    "ca": "Torna a provar de netejar la foto anterior",
+    "en": "Retry previous photo cleanup"
+  },
+  "Nombre de usuario": {
+    "ca": "Nom d’usuari",
+    "en": "Display name"
+  },
+  "Puedes marcar hasta {0}": {
+    "ca": "Pots marcar-ne fins a {0}",
+    "en": "Choose up to {0}"
+  },
+  "Guardar perfil": {
+    "ca": "Desa el perfil",
+    "en": "Save profile"
+  },
+  "Perfil guardado": {
+    "ca": "Perfil desat",
+    "en": "Profile saved"
+  },
+  "{0} grupos apuntados": {
+    "ca": "{0} grups apuntats",
+    "en": "{0} group signups"
+  },
+  "Planes gratuitos durante el lanzamiento. Sin cobros automáticos.": {
+    "ca": "Plans gratuïts durant el llançament. Sense cobraments automàtics.",
+    "en": "Free plans during launch. No automatic charges."
+  },
+  "Notificaciones y seguridad en la web": {
+    "ca": "Notificacions i seguretat al web",
+    "en": "Notifications and safety on the website"
+  },
+  "Privacidad y eliminación de cuenta": {
+    "ca": "Privacitat i eliminació del compte",
+    "en": "Privacy and account deletion"
+  },
+  "Versión móvil de pruebas": {
+    "ca": "Versió mòbil de proves",
+    "en": "Mobile test version"
+  },
+  "Elige una foto de hasta 8 MB y permite el acceso a tus imágenes.": {
+    "ca": "Tria una foto de fins a 8 MB i permet l’accés a les teves imatges.",
+    "en": "Choose a photo up to 8 MB and allow access to your images."
+  },
+  "Revisa los datos del grupo": {
+    "ca": "Revisa les dades del grup",
+    "en": "Review the group details"
+  },
+  "Nombre: 3–80 caracteres. Descripción: 10–500. Categoría: 2–40.": {
+    "ca": "Nom: 3–80 caràcters. Descripció: 10–500. Categoria: 2–40.",
+    "en": "Name: 3–80 characters. Description: 10–500. Category: 2–40."
+  },
+  "No se pudo crear el grupo": {
+    "ca": "No s’ha pogut crear el grup",
+    "en": "Could not create the group"
+  },
+  "Esta primera versión móvil crea grupos online. Para indicar una zona, utiliza la web.": {
+    "ca": "Aquesta primera versió mòbil crea grups en línia. Per indicar una zona, utilitza el web.",
+    "en": "This first mobile version creates online groups. Use the website to choose a location."
+  },
+  "Descripción": {
+    "ca": "Descripció",
+    "en": "Description"
+  },
+  "El grupo solo será visible para sus miembros y su administrador. Se entra por invitación.": {
+    "ca": "El grup només serà visible per als seus membres i el seu administrador. S’hi entra per invitació.",
+    "en": "Only members and the group administrator can see this group. Joining requires an invitation."
+  },
+  "Las personas registradas podrán descubrir el grupo y unirse.": {
+    "ca": "Les persones registrades podran descobrir el grup i unir-s’hi.",
+    "en": "Registered users can discover and join this group."
+  },
+  "Icono del grupo": {
+    "ca": "Icona del grup",
+    "en": "Group icon"
+  },
+  "Elegir icono del grupo": {
+    "ca": "Tria una icona del grup",
+    "en": "Choose group icon"
+  },
+  "Reintenta con los mismos datos para evitar duplicados. Para empezar de nuevo, vuelve atrás.": {
+    "ca": "Torna-ho a provar amb les mateixes dades per evitar duplicats. Per començar de nou, torna enrere.",
+    "en": "Retry with the same details to avoid duplicates. Go back to start again."
+  },
+  "Elige lo que te gusta. Con 3 personas nace un grupo.": {
+    "ca": "Tria el que t’agrada. Amb 3 persones neix un grup.",
+    "en": "Choose what you enjoy. With 3 people, a group is born."
+  },
+  "Tengo una invitación": {
+    "ca": "Tinc una invitació",
+    "en": "I have an invitation"
+  },
+  "Fotografía, cocina, ajedrez…": {
+    "ca": "Fotografia, cuina, escacs…",
+    "en": "Photography, cooking, chess…"
+  },
+  "En formación · {0}/3": {
+    "ca": "En formació · {0}/3",
+    "en": "Forming · {0}/3"
+  },
+  "No hay resultados": {
+    "ca": "No hi ha resultats",
+    "en": "No results"
+  },
+  "Mostrar más": {
+    "ca": "Mostra’n més",
+    "en": "Show more"
+  },
+  "No se pudo completar": {
+    "ca": "No s’ha pogut completar",
+    "en": "Could not complete"
+  },
+  "¿Quieres salir de este grupo?": {
+    "ca": "Vols sortir d’aquest grup?",
+    "en": "Do you want to leave this group?"
+  },
+  "Se enviará a revisión de moderación.": {
+    "ca": "S’enviarà a revisió de moderació.",
+    "en": "It will be sent for moderation review."
+  },
+  "Denuncia enviada": {
+    "ca": "Denúncia enviada",
+    "en": "Report submitted"
+  },
+  "Grupo automático": {
+    "ca": "Grup automàtic",
+    "en": "Automatic group"
+  },
+  "Únete para participar en el chat.": {
+    "ca": "Uneix-t’hi per participar al xat.",
+    "en": "Join to participate in the chat."
+  },
+  "Crear invitación": {
+    "ca": "Crea una invitació",
+    "en": "Create invitation"
+  },
+  "Chat del grupo": {
+    "ca": "Xat del grup",
+    "en": "Group chat"
+  },
+  "Mantén pulsado un mensaje para bloquear o denunciar. Se muestran los últimos 100 mensajes.": {
+    "ca": "Mantén premut un missatge per bloquejar o denunciar. Es mostren els últims 100 missatges.",
+    "en": "Long-press a message to block or report. The latest 100 messages are shown."
+  },
+  "Escribe un mensaje": {
+    "ca": "Escriu un missatge",
+    "en": "Write a message"
+  },
+  "Actividades, encuestas y más en la web": {
+    "ca": "Activitats, enquestes i més al web",
+    "en": "Activities, polls and more on the website"
+  },
+  "{0}/3 personas interesadas": {
+    "ca": "{0}/3 persones interessades",
+    "en": "{0}/3 interested people"
+  },
+  "Invitación no válida": {
+    "ca": "Invitació no vàlida",
+    "en": "Invalid invitation"
+  },
+  "No se pudo entrar": {
+    "ca": "No s’ha pogut entrar",
+    "en": "Could not join"
+  },
+  "Pega el enlace privado que te ha enviado el administrador del grupo. Cada invitación permite entrar a una persona.": {
+    "ca": "Enganxa l’enllaç privat que t’ha enviat l’administrador del grup. Cada invitació permet entrar a una persona.",
+    "en": "Paste the private link sent by the group administrator. Each invitation admits one person."
+  },
+  "Enlace de invitación": {
+    "ca": "Enllaç d’invitació",
+    "en": "Invitation link"
+  },
+  "Escribe un correo válido.": {
+    "ca": "Escriu un correu vàlid.",
+    "en": "Enter a valid email address."
+  },
+  "Completa tu nombre, una contraseña de al menos 8 caracteres y confirma que tienes 18 años o más.": {
+    "ca": "Escriu el teu nom, una contrasenya d’almenys 8 caràcters i confirma que tens 18 anys o més.",
+    "en": "Enter your name, a password of at least 8 characters, and confirm you are 18 or older."
+  },
+  "El código no es válido o ha caducado. Solicita uno nuevo.": {
+    "ca": "El codi no és vàlid o ha caducat. Demana’n un de nou.",
+    "en": "The code is invalid or expired. Request a new one."
+  },
+  "Revisa tu correo": {
+    "ca": "Revisa el teu correu",
+    "en": "Check your email"
+  },
+  "Utiliza el último código de ocho cifras que recibas.": {
+    "ca": "Utilitza l’últim codi de vuit xifres que rebis.",
+    "en": "Use the latest eight-digit code you receive."
+  },
+  "Correo electrónico": {
+    "ca": "Correu electrònic",
+    "en": "Email address"
+  },
+  "Introduce el código de ocho cifras que recibiste por correo.": {
+    "ca": "Introdueix el codi de vuit xifres que has rebut per correu.",
+    "en": "Enter the eight-digit code you received by email."
+  },
+  "Ya tengo cuenta": {
+    "ca": "Ja tinc un compte",
+    "en": "I already have an account"
+  },
+  "Recuperar contraseña": {
+    "ca": "Recupera la contrasenya",
+    "en": "Reset password"
+  },
+  "Normas": {
+    "ca": "Normes",
+    "en": "Community rules"
+  },
+  "No se pudo cargar. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut carregar. Torna-ho a provar.",
+    "en": "Could not load. Please try again."
+  },
+  "La invitación no es válida, ya se utilizó o ha caducado.": {
+    "ca": "La invitació no és vàlida, ja s’ha utilitzat o ha caducat.",
+    "en": "The invitation is invalid, already used or expired."
+  },
+  "Confirma tu correo con el código que recibiste.": {
+    "ca": "Confirma el correu amb el codi que has rebut.",
+    "en": "Confirm your email using the code you received."
+  },
+  "Correo o contraseña incorrectos.": {
+    "ca": "Correu o contrasenya incorrectes.",
+    "en": "Incorrect email or password."
+  },
+  "No se pudo completar la operación. Inténtalo de nuevo.": {
+    "ca": "No s’ha pogut completar l’operació. Torna-ho a provar.",
+    "en": "Could not complete the operation. Please try again."
+  },
+  "Permite el acceso a tus fotos en los ajustes del teléfono.": {
+    "ca": "Permet l’accés a les teves fotos als ajustos del telèfon.",
+    "en": "Allow photo access in your phone settings."
+  },
+  "La imagen es demasiado grande. Elige otra foto de hasta 8 MB.": {
+    "ca": "La imatge és massa gran. Tria una altra foto de fins a 8 MB.",
+    "en": "The image is too large. Choose another photo up to 8 MB."
+  }
+}
