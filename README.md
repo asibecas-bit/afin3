@@ -24,7 +24,7 @@ Variables públicas del cliente: `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABL
 - `/cuenta`: perfil editable y consulta de la suscripción propia. La página muestra un error si no puede consultar el plan.
 - `/recuperar` y `/restablecer`: solicitud de enlace y actualización de contraseña.
 
-Todas las cuentas nuevas y existentes reciben el plan `free` mediante la migración `drizzle/migrations/0003_account_subscriptions.sql`. La suscripción está separada del perfil y no admite escrituras de usuarios autenticados. Solo un proceso privilegiado futuro podrá gestionar planes de pago.
+Las cuentas nuevas reciben el plan `free` de forma predeterminada. El esquema activo de suscripciones se define en `supabase/migrations/20261026184410_independent_afin_backend.sql`. La suscripción está separada del perfil y los usuarios autenticados la consultan sin escribir directamente en la tabla. Cambiar a un plan gratuito de lanzamiento requiere la RPC `choose_free_launch_plan`.
 
 ## Antes de activar estos cambios en producción
 

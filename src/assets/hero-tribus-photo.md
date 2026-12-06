@@ -1,6 +1,6 @@
 # afín photographic hero
 
-Asset: `hero-tribus-photo.webp`, 1536 × 1024. Generated using the built-in image generation tool, with the previous illustration as a style-transfer reference. This is synthetic imagery, not photographs of actual afín members. Original illustration retained as `hero-tribus.jpg`. Exported to WebP quality 82 for the website.
+Asset: `hero-tribus-photo.webp`, 1536 × 1024. Generated using the built-in image generation tool, with the previous illustration as a style-transfer reference. This is synthetic imagery, not photographs of actual afín members. Exported to WebP quality 82 for the website.
 
 Prompt:
 
