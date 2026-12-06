@@ -18,7 +18,7 @@ export default defineConfig(({ command }) => ({
       ? [
           // Vercel sets VERCEL=1 during builds; its preset writes .vercel/output
           // (Build Output API). Elsewhere (Lovable) keep the Cloudflare worker build.
-          process.env.VERCEL
+          process.env["VERCEL"]
             ? nitro({ preset: "vercel" })
             : nitro({
                 preset: "cloudflare-module",
