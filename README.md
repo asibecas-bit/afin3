@@ -1,6 +1,6 @@
 # afín — Kindred Interest Circles
 
-Aplicación para descubrir aficiones, formar grupos automáticamente cuando coinciden tres personas y conversar en sus chats.
+Este repositorio contiene la aplicación web de afin3 y sus migraciones y funciones de Supabase. En la web puedes descubrir aficiones, formar grupos automáticamente cuando coinciden tres personas y conversar en sus chats.
 
 ## Desarrollo desde el repositorio
 
